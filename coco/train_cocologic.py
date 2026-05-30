@@ -69,12 +69,13 @@ def compute_balanced_geom_mean_acc(outputs, labels, num_classes=10):
     return geom_mean
 
 
-def build_dataloader(json_path, batch_size, shuffle=True, num_workers=1, use_logic_augmented_features=False, use_rule_components=False, use_clip_features=False, debug=False):
+def build_dataloader(json_path, batch_size, shuffle=True, num_workers=1, use_logic_augmented_features=False, use_rule_components=False, use_clip_features=False, use_logic_augmented_clip=False, debug=False):
     dataset = CocoLogicDataset(
         json_path=json_path,
         use_logic_augmented_features=use_logic_augmented_features,
         use_rule_components=use_rule_components,
         use_clip_features=use_clip_features,
+        use_logic_augmented_clip=use_logic_augmented_clip,
         debug=debug,
     )
     return DataLoader(
@@ -112,7 +113,11 @@ def train(
     hidden_dims=(256, 128),
     dropout=0.0,
     use_logic_augmented_features=False,
-    use_rule_components=False,    use_clip_features=False,    debug=False,    patience=None,
+    use_rule_components=False,
+    use_clip_features=False,
+    use_logic_augmented_clip=False,
+    debug=False,
+    patience=None,
 ):
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -123,6 +128,7 @@ def train(
         use_logic_augmented_features=use_logic_augmented_features,
         use_rule_components=use_rule_components,
         use_clip_features=use_clip_features,
+        use_logic_augmented_clip=use_logic_augmented_clip,
         debug=debug,
     )
     val_loader = build_dataloader(
@@ -132,6 +138,7 @@ def train(
         use_logic_augmented_features=use_logic_augmented_features,
         use_rule_components=use_rule_components,
         use_clip_features=use_clip_features,
+        use_logic_augmented_clip=use_logic_augmented_clip,
         debug=debug,
     )
 
@@ -256,6 +263,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Use precomputed CLIP similarity features as input instead of category counts.",
     )
+    parser.add_argument(
+        "--use_logic_augmented_clip",
+        action="store_true",
+        help="When using CLIP features, append logic-derived features (6 additional dimensions).",
+    )
     
     parser.add_argument(
         "--debug",
@@ -282,6 +294,7 @@ if __name__ == "__main__":
     print("Using logic augmented features:", args.use_logic_augmented_features)
     print("Using rule components:", args.use_rule_components)
     print("Using CLIP features:", args.use_clip_features)
+    print("Using logic augmented CLIP:", args.use_logic_augmented_clip)
 
     if args.lr_list:
         lrs = [float(x.strip()) for x in args.lr_list.split(',')]
@@ -302,6 +315,7 @@ if __name__ == "__main__":
                 use_logic_augmented_features=args.use_logic_augmented_features,
                 use_rule_components=args.use_rule_components,
                 use_clip_features=args.use_clip_features,
+                use_logic_augmented_clip=args.use_logic_augmented_clip,
                 debug=args.debug,
                 patience=args.patience,
             )
@@ -323,6 +337,7 @@ if __name__ == "__main__":
             use_logic_augmented_features=args.use_logic_augmented_features,
             use_rule_components=args.use_rule_components,
             use_clip_features=args.use_clip_features,
+            use_logic_augmented_clip=args.use_logic_augmented_clip,
             debug=args.debug,
             patience=args.patience,
         )

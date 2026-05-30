@@ -1,6 +1,6 @@
 import torch, splice
 
-w=torch.load('embeddings/splice/n01443537/n01443537_2.pth').flatten()
+w=torch.load('imagenet_clip/raw_clip_concepts/n01443537/n01443537_2.pth').flatten()
 voc=splice.get_vocabulary('laion',10000)
 
 # collect non-zero concepts

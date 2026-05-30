@@ -9,7 +9,7 @@ import torch.optim as optim
 from torch.utils.data import DataLoader
 
 sys.path.insert(0, os.path.dirname(__file__))
-from cocologic_dataset import CocoLogicDataset, collate_cocologic
+from cocologic_dataset_old import CocoLogicDataset, collate_cocologic
 
 class RulePredictor(nn.Module):
     def __init__(self, input_dim: int, output_dim: int):
@@ -36,12 +36,14 @@ class MLPRulePredictor(nn.Module):
     def forward(self, x):
         return self.net(x)
 
-def build_dataloader(json_path, batch_size, shuffle=True, num_workers=1, use_logic_augmented_features=False, use_rule_components=False, use_clip_features=False, debug=False):
+def build_dataloader(json_path, batch_size, shuffle=True, num_workers=1, use_logic_augmented_features=False, use_rule_components=False, use_clip_features=False, use_splice_features=False, use_logic_augmented_clip=False, debug=False):
     dataset = CocoLogicDataset(
         json_path=json_path,
         use_logic_augmented_features=use_logic_augmented_features,
         use_rule_components=use_rule_components,
         use_clip_features=use_clip_features,
+        use_splice_features=use_splice_features,
+        use_logic_augmented_clip=use_logic_augmented_clip,
         debug=debug,
     )
     return DataLoader(
@@ -71,7 +73,7 @@ def compute_class_weights(dataloader, device):
     """Berechnet die pos_weights für BCEWithLogitsLoss basierend auf dem Trainingsset."""
     print("Computing class weights from training set...")
     all_labels = []
-    for _, labels in dataloader:
+    for _, labels, _ in dataloader:
         all_labels.append(labels)
     all_labels = torch.cat(all_labels, dim=0) # Shape: (Total_Samples, Num_Classes)
     
@@ -87,7 +89,8 @@ def compute_class_weights(dataloader, device):
 def train(
     train_json, val_json, batch_size=128, lr=1e-3, epochs=10, device=None, model_type="linear",
     hidden_dims=(256, 128), dropout=0.0, use_logic_augmented_features=False,
-    use_rule_components=False, use_clip_features=False, debug=False,
+    use_rule_components=False, use_clip_features=False, use_splice_features=False, debug=False,
+    use_logic_augmented_clip=False,
     patience=10 # Early Stopping Parameter
 ):
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -96,12 +99,36 @@ def train(
         train_json, batch_size=batch_size, shuffle=True,
         use_logic_augmented_features=use_logic_augmented_features,
         use_rule_components=use_rule_components, use_clip_features=use_clip_features, debug=debug,
+        use_splice_features=use_splice_features,
+        use_logic_augmented_clip=use_logic_augmented_clip,
     )
     val_loader = build_dataloader(
         val_json, batch_size=batch_size, shuffle=False,
         use_logic_augmented_features=use_logic_augmented_features,
         use_rule_components=use_rule_components, use_clip_features=use_clip_features, debug=debug,
+        use_splice_features=use_splice_features,
+        use_logic_augmented_clip=use_logic_augmented_clip,
     )
+
+    # Populate logic activation counts by iterating through datasets
+    if use_logic_augmented_clip:
+        print("Computing logic activation statistics for training set...")
+        train_dataset = train_loader.dataset
+        train_dataset.track_logic_activations = True
+        train_dataset.reset_logic_activation_counts()
+        for idx in range(len(train_dataset)):
+            train_dataset[idx]  # This calls __getitem__ and accumulates counts
+        train_dataset.get_logic_activation_stats()
+        train_dataset.track_logic_activations = False
+        
+        print("Computing logic activation statistics for validation set...")
+        val_dataset = val_loader.dataset
+        val_dataset.track_logic_activations = True
+        val_dataset.reset_logic_activation_counts()
+        for idx in range(len(val_dataset)):
+            val_dataset[idx]
+        val_dataset.get_logic_activation_stats()
+        val_dataset.track_logic_activations = False
 
     sample_item = next(iter(train_loader))
     input_dim = sample_item[0].shape[1]
@@ -124,7 +151,7 @@ def train(
     for epoch in range(1, epochs + 1):
         model.train()
         running_loss = 0.0
-        for categories, labels in train_loader:
+        for categories, labels, _ in train_loader:
             categories = categories.to(device)
             labels = labels.to(device)
             optimizer.zero_grad()
@@ -141,17 +168,15 @@ def train(
         
         all_preds = []
         all_labels = []
+        all_neg_types = []
 
-        counter = 0
         
         with torch.no_grad():
-            for categories, labels in val_loader:
+            for categories, labels, neg_types in val_loader:
                 categories = categories.to(device)
                 labels = labels.to(device)
+                neg_types = neg_types.to(device)
                 outputs = model(categories)
-                # if counter < 2:
-                #     print(outputs.mean().item())
-                #     counter += 1
                 loss = criterion(outputs, labels)
                 val_loss += loss.item() * categories.size(0)
                 
@@ -159,17 +184,22 @@ def train(
                 predictions = (outputs >= 0.0).float() # Äquivalent zu sigmoid(outputs) >= 0.5 # > 0.5
                 all_preds.append(predictions)
                 all_labels.append(labels)
+                all_neg_types.append(neg_types)
 
         avg_val_loss = val_loss / len(val_loader.dataset)
         
         # 2. Balanced Accuracy pro Klasse berechnen
         all_preds = torch.cat(all_preds, dim=0)
         all_labels = torch.cat(all_labels, dim=0)
+        all_neg_types = torch.cat(all_neg_types, dim=0)
         
         balanced_accs = []
+        hard_neg_accs = []
+        hard_neg_counts = []
         for c in range(output_dim):
             preds_c = all_preds[:, c]
             labels_c = all_labels[:, c]
+            neg_types_c = all_neg_types[:, c]
             
             tp = ((preds_c == 1) & (labels_c == 1)).sum().float()
             tn = ((preds_c == 0) & (labels_c == 0)).sum().float()
@@ -181,15 +211,55 @@ def train(
             
             b_acc = (sensitivity + specificity) / 2.0
             balanced_accs.append(b_acc.item())
+
+            # Hard negative accuracy for this rule
+            hard_neg_mask = neg_types_c != 0
+            num_hard = hard_neg_mask.sum().item()
+            hard_neg_counts.append(int(num_hard))
+            if num_hard > 0:
+                hard_neg_preds = preds_c[hard_neg_mask]
+                hard_neg_labels = labels_c[hard_neg_mask]
+                hard_neg_correct = (hard_neg_preds == hard_neg_labels).sum().float()
+                hard_neg_accs.append((hard_neg_correct / num_hard).item())
+            else:
+                hard_neg_accs.append(0.0)
             
         # 3. Geometric Mean über alle Balanced Accuracies
         b_accs_arr = np.array(balanced_accs)
         geom_mean = np.exp(np.mean(np.log(np.clip(b_accs_arr, 1e-8, 1.0)))) * 100.0
 
+        # Per-rule balanced accuracy
+        rule_names = [
+            "R1:SignalRide", "R2:DoubleSrv", "R3:HerdAlone", "R4:DogOrCar",
+            "R5:ThreeKind", "R6:CarMajor", "R7:EmptySeat", "R8:SingleMode",
+            "R9:PersTrans", "R10:SurfTrip",
+        ]
+        # Split names into two groups
+        first_half = rule_names[:5]
+        second_half = rule_names[5:]
+
+        # Create two strings and join them with a newline
+        line1 = "  ".join(f"{name}={balanced_accs[i]*100:.1f}%" for i, name in enumerate(first_half))
+        line2 = "  ".join(f"{name}={balanced_accs[i+5]*100:.1f}%" for i, name in enumerate(second_half))
+
+        per_rule_str = f"{line1}\n{line2}"
+        
+
         print(
             f"Epoch {epoch:03d}/{epochs:03d}: train_loss={avg_train_loss:.4f}, "
             f"val_loss={avg_val_loss:.4f}, Geom. Mean Bal. Acc={geom_mean:.2f}%"
         )
+
+        print("Per-Rule Balanced Accuracy:")
+        print(per_rule_str)
+
+        line1_hard_neg = "  ".join(f"{name}={hard_neg_accs[i]*100:.1f}%" for i, name in enumerate(first_half))
+        line2_hard_neg = "  ".join(f"{name}={hard_neg_accs[i+5]*100:.1f}%" for i, name in enumerate(second_half))
+
+        per_rule_str_hard_neg = f"{line1_hard_neg}\n{line2_hard_neg}"
+        print("Hard Negatives Accuracy:")
+        print(per_rule_str_hard_neg)
+        print()
         
         # 4. Early Stopping Logik
         if geom_mean > best_geom_mean:
@@ -237,6 +307,15 @@ if __name__ == "__main__":
         help="Use precomputed CLIP similarity features as input.",
     )
     parser.add_argument(
+        "--use_logic_augmented_clip",
+        action="store_true",
+        help="When using CLIP features, append logic-derived features (6/16 additional dimensions).",
+    )
+    parser.add_argument(
+        "--use_splice_features", action="store_true",
+        help="Use precomputed SpLiCE sparse concept features as input.",
+    )
+    parser.add_argument(
         "--debug", action="store_true",
         help="Print debug information.",
     )
@@ -255,6 +334,8 @@ if __name__ == "__main__":
     print("Using logic augmented features:", args.use_logic_augmented_features)
     print("Using rule components:", args.use_rule_components)
     print("Using CLIP features:", args.use_clip_features)
+    print("Using logic augmented CLIP:", args.use_logic_augmented_clip)
+    print("Using SpLiCE features:", args.use_splice_features)
 
     train(
         train_json=train_json, val_json=val_json, batch_size=args.batch_size,
@@ -262,5 +343,7 @@ if __name__ == "__main__":
         model_type=args.model_type, hidden_dims=hidden_dims,
         dropout=args.dropout, use_logic_augmented_features=args.use_logic_augmented_features,
         use_rule_components=args.use_rule_components, use_clip_features=args.use_clip_features,
+        use_logic_augmented_clip=args.use_logic_augmented_clip,
+        use_splice_features=args.use_splice_features,
         debug=args.debug,
     )

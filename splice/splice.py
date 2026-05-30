@@ -19,7 +19,24 @@ SUPPORTED_MODELS = {
 SUPPORTED_VOCAB = [
     "laion",
     "laion_bigrams",
-    "mscoco"
+    "mscoco",
+    "coco_logic"
+]
+
+COCO_LOGIC_VOCAB = [
+    'person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train',
+    'truck', 'boat', 'traffic light', 'fire hydrant', 'stop sign',
+    'parking meter', 'bench', 'bird', 'cat', 'dog', 'horse', 'sheep',
+    'cow', 'elephant', 'bear', 'zebra', 'giraffe', 'backpack', 'umbrella',
+    'handbag', 'tie', 'suitcase', 'frisbee', 'skis', 'snowboard',
+    'sports ball', 'kite', 'baseball bat', 'baseball glove', 'skateboard',
+    'surfboard', 'tennis racket', 'bottle', 'wine glass', 'cup', 'fork',
+    'knife', 'spoon', 'bowl', 'banana', 'apple', 'sandwich', 'orange',
+    'broccoli', 'carrot', 'hot dog', 'pizza', 'donut', 'cake', 'chair',
+    'couch', 'potted plant', 'bed', 'dining table', 'toilet', 'tv',
+    'laptop', 'mouse', 'remote', 'keyboard', 'cell phone', 'microwave',
+    'oven', 'toaster', 'sink', 'refrigerator', 'book', 'clock', 'vase',
+    'scissors', 'teddy bear', 'hair drier', 'toothbrush',
 ]
 
 def available_models():
@@ -94,7 +111,26 @@ def load(name: str, vocabulary: str, vocabulary_size: int = -1, device = "cuda" 
     else:
         raise RuntimeError(f"Library {name} not supported. Try manual construction instead.")
     print("a2")
-    if vocabulary in SUPPORTED_VOCAB:
+    if vocabulary == "coco_logic":
+        # --- coco_logic: self-contained branch ---
+        concepts = []
+        vocab = list(COCO_LOGIC_VOCAB)
+        concept_root = download_root or os.path.expanduser("~/.cache/splice/")
+        os.makedirs(os.path.join(concept_root, "embeddings"), exist_ok=True)
+        concept_path = os.path.join(concept_root, f"embeddings/{name}_{vocabulary}_full_embeddings.pt")
+        if os.path.isfile(concept_path):
+            concepts = torch.load(concept_path, map_location=torch.device(device))
+        else:
+            for word in vocab:
+                tokens = tokenizer(word).to(device)
+                with torch.no_grad():
+                    concept_embedding = clip_backbone.encode_text(tokens)
+                concepts.append(concept_embedding)
+            
+            concepts = torch.nn.functional.normalize(torch.stack(concepts).squeeze(), dim=1)
+            concepts = torch.nn.functional.normalize(concepts-torch.mean(concepts, dim=0), dim=1)
+            torch.save(concepts, concept_path)
+    elif vocabulary in SUPPORTED_VOCAB:
         concepts = []
         vocab = []
         print("a3")
@@ -175,6 +211,10 @@ def get_vocabulary(name: str, vocabulary_size: int, download_root = None):
         _description_
     """
     if name in SUPPORTED_VOCAB:
+        if name == "coco_logic":
+            vocab = list(COCO_LOGIC_VOCAB)
+            return vocab
+
         vocab_path = _download(GITHUB_HOST_LINK + "vocab/" + name + ".txt", download_root or os.path.expanduser("~/.cache/splice/"), "vocab")
 
         vocab = []

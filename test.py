@@ -1,4 +1,5 @@
 import torch
+import torch.nn.functional as F
 import splice
 import os
 import pandas as pd
@@ -6,9 +7,9 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 # Configuration
-directories = ['n02085620', 'n02123159', 'n01443537', 'n01534433', 'n02132136']
-base_path = 'embeddings/splice'
-output_folder = 'concept_plots'
+directories = ['n01443537', 'n01534433', 'n02085620', 'n02088364', 'n02099601', 'n02099712', 'n02106662', 'n02108915', 'n02123045', 'n02123159', 'n02123394', 'n02123597', 'n02124075', 'n02132136']
+base_path = 'imagenet_clip/raw_clip_concepts'
+output_folder = 'concept_plots_normalized_softmax'
 plot_topk = 20 # Number of concepts to show in the bar plot
 
 # Create the output directory
@@ -40,10 +41,10 @@ for dir_name in directories:
         sum_weights += w
         
     # Calculate the mean weight across all images in this class
-    mean_weights = sum_weights / len(files)
-    
+    mean_weights = sum_weights / len(files) # sum_weights.sum() # len(files)
+    concept_probs = F.softmax(mean_weights, dim=0) 
     # Sort the mean weights in descending order
-    sorted_weights, sorted_indices = torch.sort(mean_weights, descending=True)
+    sorted_weights, sorted_indices = torch.sort(concept_probs, descending=True)
     
     concept_names = []
     concept_weights = []

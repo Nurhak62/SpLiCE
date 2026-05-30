@@ -161,3 +161,25 @@ cython_debug/
 
 .devcontainer/
 embeddings/
+imagenet_clip/
+concept_distribution/
+coco/clip_features/
+coco/clip_features_works/
+c-radio_v4_features_80/
+c-radio_v4_features_rule1_correct_4/
+c-radio_v4_features_rule1_random_4/
+clip_features/
+clip_features_rule1_4/
+clip_features_rule1_76/
+clip_features_rule1_random/
+clip_features_rule1_random_animals/
+siglip_features_80/
+siglip_features_rule1_correct_4/
+siglip_features_rule1_random_4/
+splice_features/
+splice_features_bigrams/
+splice_features_test/
+train/
+train_val/
+concept_distribution_clip/
+concept_distribution_splice/
