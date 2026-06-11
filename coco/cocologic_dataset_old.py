@@ -10,7 +10,7 @@ from torch.utils.data import Dataset
 # === GLOBAL CONFIG ===
 # Thresholding method for CLIP concept activation.
 # Options: "mean" or "percentile_80"
-CLIP_THRESHOLD_METHOD = "mean"
+CLIP_THRESHOLD_METHOD = "percentile_80"
 
 
 class CocoLogicDataset(Dataset):
@@ -32,6 +32,7 @@ class CocoLogicDataset(Dataset):
         use_logic_augmented_clip: bool = False,
         use_splice_features: bool = False,
         debug: bool = False,
+        splice_features_dir: Optional[str] = None,
     ):
         with open(json_path, "r") as f:
             data = json.load(f)
@@ -60,12 +61,19 @@ class CocoLogicDataset(Dataset):
             _ = self._get_clip_means()
         print(self.clip_features_dir)
         if self.use_splice_features:
-            if 'train' in json_path:
-                self.splice_features_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams/train'
-            elif 'test' in json_path or 'val' in json_path:
-                self.splice_features_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams/val'
+            if splice_features_dir is not None:
+                if splice_features_dir.endswith('/train') or splice_features_dir.endswith('/val'):
+                    self.splice_features_dir = splice_features_dir
+                else:
+                    split = 'train' if 'train' in json_path else 'val'
+                    self.splice_features_dir = os.path.join(splice_features_dir, split)
             else:
-                raise ValueError("Cannot determine split from json_path")
+                if 'train' in json_path:
+                    self.splice_features_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams/train'
+                elif 'test' in json_path or 'val' in json_path:
+                    self.splice_features_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams/val'
+                else:
+                    raise ValueError("Cannot determine split from json_path")
         self.items = []
         self.debug_count = 0
 
@@ -318,12 +326,14 @@ class CocoLogicDataset(Dataset):
             return self._cached_splice_means
 
         # Use the train directory for threshold computation
-        train_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams/train'
-        
-        # Fallback for paths outside standard workspace
-        if not os.path.exists('/workspaces/SpLiCE'):
-            base_dir = os.path.dirname(os.path.dirname(__file__))
-            train_dir = os.path.join(base_dir, 'coco', 'splice_features_bigrams', 'train')
+        if self.splice_features_dir is not None:
+            train_dir = self.splice_features_dir.replace('/val', '/train')
+        else:
+            train_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams/train'
+            # Fallback for paths outside standard workspace
+            if not os.path.exists('/workspaces/SpLiCE'):
+                base_dir = os.path.dirname(os.path.dirname(__file__))
+                train_dir = os.path.join(base_dir, 'coco', 'splice_features_bigrams', 'train')
 
         # Compute thresholds from training data
         print(f"Computing SpLiCE concept thresholds (method='{CLIP_THRESHOLD_METHOD}') from training data...")

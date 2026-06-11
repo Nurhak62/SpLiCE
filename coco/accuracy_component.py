@@ -91,6 +91,7 @@ def compute_clip_thresholds(clip_train_dir: str, method: str = "mean") -> torch.
     elif method == "percentile_90":
         thresholds = np.percentile(all_concepts, 90, axis=0)
     else:
+        print("x")
         thresholds = np.mean(all_concepts, axis=0)
 
     print(f"Computed CLIP thresholds (method='{method}') from {len(files)} training files.")

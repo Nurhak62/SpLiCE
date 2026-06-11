@@ -2,6 +2,7 @@ import torch
 from .model import SPLICE
 import os
 import urllib
+import hashlib
 
 GITHUB_HOST_LINK = "https://raw.githubusercontent.com/AI4LIFE-GROUP/SpLiCE/main/data/"
 
@@ -76,6 +77,14 @@ def _download(url: str, root: str, subfolder: str):
             output.write(buffer)
     return download_target
 
+def _get_file_hash(filepath: str) -> str:
+    """Computes a short hash of the file contents to version the cache."""
+    h = hashlib.sha256()
+    with open(filepath, 'rb') as f:
+        while chunk := f.read(8192):
+            h.update(chunk)
+    return h.hexdigest()[:8]
+
 def load(name: str, vocabulary: str, vocabulary_size: int = -1, device = "cuda" if torch.cuda.is_available() else "cpu", download_root = None, **kwargs):
     """load SpLiCE
 
@@ -130,11 +139,20 @@ def load(name: str, vocabulary: str, vocabulary_size: int = -1, device = "cuda" 
             concepts = torch.nn.functional.normalize(torch.stack(concepts).squeeze(), dim=1)
             concepts = torch.nn.functional.normalize(concepts-torch.mean(concepts, dim=0), dim=1)
             torch.save(concepts, concept_path)
-    elif vocabulary in SUPPORTED_VOCAB:
+    elif vocabulary in SUPPORTED_VOCAB or os.path.isfile(vocabulary):
         concepts = []
         vocab = []
         print("a3")
-        vocab_path = _download(GITHUB_HOST_LINK + "vocab/" + vocabulary + ".txt", download_root or os.path.expanduser("~/.cache/splice/"), "vocab")
+        if os.path.isfile(vocabulary):
+            vocab_path = os.path.abspath(vocabulary)
+            vocabulary_name = os.path.splitext(os.path.basename(vocab_path))[0]
+        else:
+            local_vocab_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "vocab", f"{vocabulary}.txt"))
+            if os.path.isfile(local_vocab_path):
+                vocab_path = local_vocab_path
+            else:
+                vocab_path = _download(GITHUB_HOST_LINK + "vocab/" + vocabulary + ".txt", download_root or os.path.expanduser("~/.cache/splice/"), "vocab")
+            vocabulary_name = vocabulary
         print("a4")
         concept_root = download_root or os.path.expanduser("~/.cache/splice/")
         print("a5")
@@ -145,12 +163,30 @@ def load(name: str, vocabulary: str, vocabulary_size: int = -1, device = "cuda" 
         else:
             vocabulary_size_name = vocabulary_size
         print("a7")
-        concept_path = os.path.join(concept_root, f"embeddings/{name}_{vocabulary}_{vocabulary_size_name}_embeddings.pt")
+        v_hash = _get_file_hash(vocab_path)
+        concept_path = os.path.join(concept_root, f"embeddings/{name}_{vocabulary_name}_{v_hash}_{vocabulary_size_name}_embeddings.pt")
+        old_concept_path = os.path.join(concept_root, f"embeddings/{name}_{vocabulary_name}_{vocabulary_size_name}_embeddings.pt")
         print("a8")
+        loaded = False
         if os.path.isfile(concept_path):
             concepts = torch.load(concept_path, map_location=torch.device(device))
+            loaded = True
             print("a9")
-        else:
+        elif os.path.isfile(old_concept_path):
+            # Try to migrate from old unhashed cache if the concept count matches the vocabulary length
+            temp_concepts = torch.load(old_concept_path, map_location=torch.device(device))
+            with open(vocab_path, "r", encoding="utf-8") as f:
+                vocab_len = len([line for line in f if line.strip()])
+            if vocabulary_size > 0:
+                vocab_len = min(vocab_len, vocabulary_size)
+            if temp_concepts.shape[0] == vocab_len:
+                concepts = temp_concepts
+                loaded = True
+                # Save to new hashed path to avoid checking again next time
+                torch.save(concepts, concept_path)
+                print("a9 (migrated from old cache)")
+        
+        if not loaded:
             with open(vocab_path, "r", encoding="utf-8") as f:
                 lines = f.readlines()
                 if vocabulary_size > 0:
@@ -210,12 +246,19 @@ def get_vocabulary(name: str, vocabulary_size: int, download_root = None):
     _type_
         _description_
     """
-    if name in SUPPORTED_VOCAB:
+    if name in SUPPORTED_VOCAB or os.path.isfile(name):
         if name == "coco_logic":
             vocab = list(COCO_LOGIC_VOCAB)
             return vocab
 
-        vocab_path = _download(GITHUB_HOST_LINK + "vocab/" + name + ".txt", download_root or os.path.expanduser("~/.cache/splice/"), "vocab")
+        if os.path.isfile(name):
+            vocab_path = os.path.abspath(name)
+        else:
+            local_vocab_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "vocab", f"{name}.txt"))
+            if os.path.isfile(local_vocab_path):
+                vocab_path = local_vocab_path
+            else:
+                vocab_path = _download(GITHUB_HOST_LINK + "vocab/" + name + ".txt", download_root or os.path.expanduser("~/.cache/splice/"), "vocab")
 
         vocab = []
         with open(vocab_path, "r", encoding="utf-8") as f:

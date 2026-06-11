@@ -26,6 +26,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader
 
+CLIP_THRESHOLD_METHOD = "percentile_90"  # Options: "mean", "percentile_80", "percentile_90"
 
 # ──────────────────────────────────────────────────────────────────────
 # Dataset: loads 4-dim CLIP features + Rule 1 label only
@@ -74,7 +75,7 @@ class Rule1Dataset(Dataset):
         Returns:
             Tensor of shape (80,) with threshold values for each CLIP concept.
         """
-        CLIP_THRESHOLD_METHOD = "percentile_80"
+        
         if self._cached_clip_means is not None:
             return self._cached_clip_means
 
@@ -120,6 +121,29 @@ class Rule1Dataset(Dataset):
             self._cached_clip_maxs = torch.ones(4).float()
         
         return self._cached_clip_means
+    
+    # def add_logic_to_clip(self, clip_concepts):
+    #     idx_bicycle = 1
+    #     idx_bus = 2
+    #     idx_train = 3
+    #     idx_traffic_light = 0
+    #     # Keep the features continuous (do NOT use thresholds or active masks)
+    #     t_light = clip_concepts[..., idx_traffic_light]
+    #     bicycle = clip_concepts[..., idx_bicycle]
+    #     bus     = clip_concepts[..., idx_bus]
+    #     train   = clip_concepts[..., idx_train]
+        
+    #     # Continuous Product T-Norm (Fuzzy AND operation)
+    #     r1_p1_soft = t_light * bicycle
+    #     r1_p2_soft = t_light * bus
+    #     r1_p3_soft = t_light * train
+        
+    #     # Stack all 7 continuous interaction features
+    #     soft_logic_features = torch.stack([
+    #         r1_p1_soft, r1_p2_soft, r1_p3_soft          # Positive conditions
+    #     ], dim=-1)
+        
+    #     return torch.cat([clip_concepts, soft_logic_features], dim=-1)
     
     def add_logic_to_clip(self, clip_concepts):
             """Append logic constraints to the CLIP concept vector.
@@ -205,7 +229,7 @@ class Rule1Dataset(Dataset):
             ], dim=-1)
                 
             # Append to concept vector (dim=-1 handles both single and batch cases)
-            return torch.cat([clip_concepts, logic_features], dim=-1)
+            return torch.cat([clip_concepts, logic_features], dim=-1) # torch.cat([clip_concepts, logic_features], dim=-1)
 
     def __len__(self):
         return len(self.items)
@@ -242,6 +266,36 @@ class LinearPredictor(nn.Module):
     def forward(self, x):
         return self.linear(x)
 
+
+class FocalLoss(nn.Module):                                                                                       
+        def __init__(self, alpha=0.25, gamma=2.0, reduction='mean'):                                                  
+            super().__init__()                                                                                        
+            self.alpha = alpha                                                                                        
+            self.gamma = gamma                                                                                        
+            self.reduction = reduction                                                                                
+                                                                                                                      
+        def forward(self, inputs, targets):                                                                           
+            # Compute standard binary cross entropy loss with logits for stability                                    
+            bce_loss = nn.functional.binary_cross_entropy_with_logits(inputs, targets, reduction='none')              
+            probs = torch.sigmoid(inputs)                                                                             
+                                                                                                                      
+            # Calculate p_t                                                                                           
+            p_t = probs * targets + (1 - probs) * (1 - targets)                                                       
+            focal_weight = (1 - p_t) ** self.gamma                                                                    
+                                                                                                                      
+            # Apply class-balancing weight                                                                            
+            if self.alpha is not None:                                                                                
+                alpha_t = self.alpha * targets + (1 - self.alpha) * (1 - targets)                                     
+                loss = alpha_t * focal_weight * bce_loss                                                              
+            else:                                                                                                     
+                loss = focal_weight * bce_loss                                                                        
+                                                                                                                      
+            if self.reduction == 'mean':                                                                              
+                return loss.mean()                                                                                    
+            elif self.reduction == 'sum':                                                                             
+                return loss.sum()                                                                                     
+            else:                                                                                                     
+                return loss 
 
 # ──────────────────────────────────────────────────────────────────────
 # Training & Evaluation
@@ -351,7 +405,7 @@ def evaluate(model, dataloader, criterion, device):
 
 def train(
     train_json, val_json, clip_train_dir, clip_val_dir,
-    batch_size=64, lr=1e-3, epochs=150, device=None, patience=100
+    batch_size=64, lr=1e-3, epochs=200, device=None, patience=10
 ):
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -377,7 +431,7 @@ def train(
 
     # Model
     model = LinearPredictor(input_dim=input_dim).to(device)
-    print(f"Model: Linear(4 → 1)")
+    print(f"Model: Linear({input_dim} → {output_dim})")
     print(f"Parameters: {sum(p.numel() for p in model.parameters())}")
 
     # Loss with class weighting
@@ -385,7 +439,21 @@ def train(
     criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
     optimizer = optim.Adam(model.parameters(), lr=lr)
 
+    # # Focal Loss
+    # all_labels = torch.tensor([item["rule1_label"] for item in train_loader.dataset.items], dtype=torch.float32)  
+    # num_pos = all_labels.sum().item()
+    # num_neg = all_labels.shape[0] - num_pos
+    # alpha = num_neg / (num_pos + num_neg) if (num_pos + num_neg) > 0 else 0.5
+    # alpha = 0.5
+    # gamma = 2.0
+    # # print("Alpha = 0.5")
+    # # print("Gamma = 3.0")
+    # #print(f"Rule 1 class distribution: pos={int(num_pos)}, neg={int(num_neg)} -> Focal Loss alpha={alpha:.4f}")   
+    # criterion = FocalLoss(alpha=alpha, gamma=gamma, reduction='mean')
+    # optimizer = optim.Adam(model.parameters(), lr=lr)
+
     best_balanced_acc = 0.0
+    best_val_loss = float('inf')
     patience_counter = 0
 
     print(f"\n{'='*80}")
@@ -422,9 +490,14 @@ def train(
             f"HardNeg.Acc={val_metrics['hard_neg_acc']*100:.1f}%"
         )
 
-        # Early stopping
+        # Track the best accuracy achieved (for reporting)                                                        
         if val_metrics["balanced_acc"] > best_balanced_acc:
             best_balanced_acc = val_metrics["balanced_acc"]
+
+        # Early stopping based on Validation Loss
+        val_loss = val_metrics["loss"]
+        if val_loss < best_val_loss:
+            best_val_loss = val_loss
             patience_counter = 0
         else:
             patience_counter += 1
@@ -468,8 +541,8 @@ def train(
         bias = model.linear.bias.squeeze().cpu().numpy()
         concept_names = ['traffic light', 'bicycle', 'bus', 'train']
         print(f"  Learned Linear Weights:")
-        for name, w in zip(concept_names, weights):
-            print(f"    {name:>15s}: {w:+.4f}")
+        for idx, weight in enumerate(weights):
+            print(f"    {idx}: {weight:+.4f}")
         print(f"    {'bias':>15s}: {bias:+.4f}")
 
     print()
@@ -480,50 +553,55 @@ def train(
 # ──────────────────────────────────────────────────────────────────────
 # CLI
 # ──────────────────────────────────────────────────────────────────────
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Shortcut Learning Test: Train linear predictor on 4 Rule 1 CLIP features."
-    )
-    parser.add_argument("--train_json", type=str,
-                        default="/workspaces/SpLiCE/coco/cocologic_train_final.json")
-    parser.add_argument("--val_json", type=str,
-                        default="/workspaces/SpLiCE/coco/cocologic_test_final.json")
-    parser.add_argument("--clip_features_dir", type=str,
-                        default="/workspaces/SpLiCE/coco/clip_features_rule1_4",
-                        help="Base directory with train/ and val/ subdirs containing 4-dim .npy features.")
-    parser.add_argument("--batch_size", type=int, default=64)
-    parser.add_argument("--lr", type=float, default=0.001)
-    parser.add_argument("--epochs", type=int, default=150)
-    parser.add_argument("--patience", type=int, default=100)
-    parser.add_argument("--device", type=str, default=None)
-    args = parser.parse_args()
+# if __name__ == "__main__":
+parser = argparse.ArgumentParser(
+    description="Shortcut Learning Test: Train linear predictor on 4 Rule 1 CLIP features."
+)
+parser.add_argument("--train_json", type=str,
+                    default="/workspaces/SpLiCE/coco/cocologic_train_final.json")
+parser.add_argument("--val_json", type=str,
+                    default="/workspaces/SpLiCE/coco/cocologic_test_final.json")
+parser.add_argument("--clip_features_dir", type=str,
+                    default="/workspaces/SpLiCE/coco/clip_features_rule1_4",
+                    help="Base directory with train/ and val/ subdirs containing 4-dim .npy features.")
+parser.add_argument("--batch_size", type=int, default=64)
+parser.add_argument("--lr", type=float, default=0.001)
+parser.add_argument("--epochs", type=int, default=100)
+parser.add_argument("--patience", type=int, default=20)
+parser.add_argument("--device", type=str, default=None)
+args = parser.parse_args()
 
-    clip_train_dir = os.path.join(args.clip_features_dir, "train")
-    clip_val_dir = os.path.join(args.clip_features_dir, "val")
+clip_train_dir = os.path.join(args.clip_features_dir, "train")
+clip_val_dir = os.path.join(args.clip_features_dir, "val")
 
-    print("=" * 80)
-    print("  Shortcut Learning Experiment – Rule 1 (Signal and Ride)")
-    print("=" * 80)
-    print(f"  Train JSON:     {args.train_json}")
-    print(f"  Val JSON:       {args.val_json}")
-    print(f"  CLIP train dir: {clip_train_dir}")
-    print(f"  CLIP val dir:   {clip_val_dir}")
-    print(f"  Device:         {args.device or ('cuda' if torch.cuda.is_available() else 'cpu')}")
-    print(f"  Epochs:         {args.epochs}")
-    print(f"  LR:             {args.lr}")
-    print(f"  Batch size:     {args.batch_size}")
-    print(f"  Patience:       {args.patience}")
-    print("percentile 80")
-    print()
+print("=" * 80)
+print("  Shortcut Learning Experiment – Rule 1 (Signal and Ride)")
+print("=" * 80)
+print(f"  Train JSON:     {args.train_json}")
+print(f"  Val JSON:       {args.val_json}")
+print(f"  CLIP train dir: {clip_train_dir}")
+print(f"  CLIP val dir:   {clip_val_dir}")
+print(f"  Device:         {args.device or ('cuda' if torch.cuda.is_available() else 'cpu')}")
+print(f"  Epochs:         {args.epochs}")
+print(f"  LR:             {args.lr}")
+print(f"  Batch size:     {args.batch_size}")
+print(f"  Patience:       {args.patience}")
+#print("  No Rule Components")
+#print(f"  Threshold method: {CLIP_THRESHOLD_METHOD}")
+#print("FOCAL LOSS")
+print("SOFT LOGIC")
+#print("Features + Rule Components (7-dim):")
+print("Logic Rule Components only")
+print()
 
-    train(
-        train_json=args.train_json,
-        val_json=args.val_json,
-        clip_train_dir=clip_train_dir,
-        clip_val_dir=clip_val_dir,
-        batch_size=args.batch_size,
-        lr=args.lr,
-        epochs=args.epochs,
-        device=args.device,
-        patience=args.patience,
-    )
+train(
+    train_json=args.train_json,
+    val_json=args.val_json,
+    clip_train_dir=clip_train_dir,
+    clip_val_dir=clip_val_dir,
+    batch_size=args.batch_size,
+    lr=args.lr,
+    epochs=args.epochs,
+    device=args.device,
+    patience=args.patience,
+)

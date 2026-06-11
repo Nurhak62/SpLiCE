@@ -1,4 +1,5 @@
 import os
+os.environ["CUDA_VISIBLE_DEVICES"] = "3"
 import json
 import torch
 from PIL import Image
@@ -7,7 +8,7 @@ import splice
 
 # Configuration
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
-output_base_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams'
+output_base_dir = '/workspaces/SpLiCE/coco/splice_features_bigrams_l1_015'
 
 # Paths (same JSON files as clip_coco.py)
 train_json = '/workspaces/SpLiCE/coco/cocologic_train_final.json'
@@ -20,7 +21,7 @@ model = splice.load(
     name="open_clip:ViT-B-32",
     vocabulary="laion_bigrams", # mscoco
     device=device,
-    l1_penalty=0.25,
+    l1_penalty=0.15,
     return_weights=True
 )
 preprocess = splice.get_preprocess("open_clip:ViT-B-32")

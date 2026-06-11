@@ -1,0 +1,4808 @@
+{
+  "F1-Score": [
+    {
+      "concept_name": "person",
+      "concept_index_80": 0,
+      "category_index_91": 1,
+      "threshold": 0.05705803186298611,
+      "train_metrics": {
+        "accuracy": 0.85344,
+        "balanced_accuracy": 0.8539043061423747,
+        "f1": 0.8566846593131503,
+        "precision": 0.8715479506565857,
+        "recall": 0.8423198215521883
+      },
+      "val_metrics": {
+        "accuracy": 0.8511428571428571,
+        "balanced_accuracy": 0.8514641398524647,
+        "f1": 0.8623513870541611,
+        "precision": 0.876947877485223,
+        "recall": 0.8482328482328483
+      }
+    },
+    {
+      "concept_name": "bicycle",
+      "concept_index_80": 1,
+      "category_index_91": 2,
+      "threshold": 0.06887196569529946,
+      "train_metrics": {
+        "accuracy": 0.94564,
+        "balanced_accuracy": 0.7769935713441259,
+        "f1": 0.6560364464692483,
+        "precision": 0.7709696609161214,
+        "recall": 0.5709251101321586
+      },
+      "val_metrics": {
+        "accuracy": 0.9705714285714285,
+        "balanced_accuracy": 0.747350785801694,
+        "f1": 0.5928853754940712,
+        "precision": 0.7211538461538461,
+        "recall": 0.5033557046979866
+      }
+    },
+    {
+      "concept_name": "car",
+      "concept_index_80": 2,
+      "category_index_91": 3,
+      "threshold": 0.05469649203703972,
+      "train_metrics": {
+        "accuracy": 0.84848,
+        "balanced_accuracy": 0.7866021453510399,
+        "f1": 0.5826355222565006,
+        "precision": 0.5000945715906941,
+        "recall": 0.6978094484032726
+      },
+      "val_metrics": {
+        "accuracy": 0.8597142857142858,
+        "balanced_accuracy": 0.7640115995019778,
+        "f1": 0.5770887166236004,
+        "precision": 0.5351437699680511,
+        "recall": 0.6261682242990654
+      }
+    },
+    {
+      "concept_name": "motorcycle",
+      "concept_index_80": 3,
+      "category_index_91": 4,
+      "threshold": 0.07914682146243915,
+      "train_metrics": {
+        "accuracy": 0.9756,
+        "balanced_accuracy": 0.8669964512765314,
+        "f1": 0.8275862068965517,
+        "precision": 0.9420849420849421,
+        "recall": 0.7379032258064516
+      },
+      "val_metrics": {
+        "accuracy": 0.984,
+        "balanced_accuracy": 0.8478593574401518,
+        "f1": 0.7985611510791367,
+        "precision": 0.9327731092436975,
+        "recall": 0.6981132075471698
+      }
+    },
+    {
+      "concept_name": "airplane",
+      "concept_index_80": 4,
+      "category_index_91": 5,
+      "threshold": 0.08090226797159306,
+      "train_metrics": {
+        "accuracy": 0.99792,
+        "balanced_accuracy": 0.9418630682171507,
+        "f1": 0.8984375,
+        "precision": 0.9126984126984127,
+        "recall": 0.8846153846153846
+      },
+      "val_metrics": {
+        "accuracy": 0.9974285714285714,
+        "balanced_accuracy": 0.9407415619190558,
+        "f1": 0.9090909090909091,
+        "precision": 0.9375,
+        "recall": 0.8823529411764706
+      }
+    },
+    {
+      "concept_name": "bus",
+      "concept_index_80": 5,
+      "category_index_91": 6,
+      "threshold": 0.08902978225945232,
+      "train_metrics": {
+        "accuracy": 0.97292,
+        "balanced_accuracy": 0.852343837342613,
+        "f1": 0.8042786932639491,
+        "precision": 0.9285714285714286,
+        "recall": 0.7093319734829169
+      },
+      "val_metrics": {
+        "accuracy": 0.982,
+        "balanced_accuracy": 0.8807286597984272,
+        "f1": 0.8215297450424929,
+        "precision": 0.8841463414634146,
+        "recall": 0.7671957671957672
+      }
+    },
+    {
+      "concept_name": "train",
+      "concept_index_80": 6,
+      "category_index_91": 7,
+      "threshold": 0.09436382904260573,
+      "train_metrics": {
+        "accuracy": 0.99512,
+        "balanced_accuracy": 0.9581299876639816,
+        "f1": 0.9324473975636767,
+        "precision": 0.9471316085489314,
+        "recall": 0.9182115594329335
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.963622056545572,
+        "f1": 0.9358974358974359,
+        "precision": 0.9419354838709677,
+        "recall": 0.9299363057324841
+      }
+    },
+    {
+      "concept_name": "truck",
+      "concept_index_80": 7,
+      "category_index_91": 8,
+      "threshold": 0.0611863851487517,
+      "train_metrics": {
+        "accuracy": 0.89136,
+        "balanced_accuracy": 0.7444392674823759,
+        "f1": 0.4883195177091183,
+        "precision": 0.4302788844621514,
+        "recall": 0.5644599303135889
+      },
+      "val_metrics": {
+        "accuracy": 0.8991428571428571,
+        "balanced_accuracy": 0.75,
+        "f1": 0.44929797191887677,
+        "precision": 0.36828644501278773,
+        "recall": 0.576
+      }
+    },
+    {
+      "concept_name": "boat",
+      "concept_index_80": 8,
+      "category_index_91": 9,
+      "threshold": 0.08287734170267004,
+      "train_metrics": {
+        "accuracy": 0.98984,
+        "balanced_accuracy": 0.7945660312999907,
+        "f1": 0.6939759036144578,
+        "precision": 0.8396501457725948,
+        "recall": 0.5913757700205339
+      },
+      "val_metrics": {
+        "accuracy": 0.992,
+        "balanced_accuracy": 0.8298958683238159,
+        "f1": 0.7543859649122807,
+        "precision": 0.8775510204081632,
+        "recall": 0.6615384615384615
+      }
+    },
+    {
+      "concept_name": "traffic light",
+      "concept_index_80": 9,
+      "category_index_91": 10,
+      "threshold": 0.06054651007086098,
+      "train_metrics": {
+        "accuracy": 0.92772,
+        "balanced_accuracy": 0.7906857964239176,
+        "f1": 0.5843110190936278,
+        "precision": 0.5469422911283376,
+        "recall": 0.6271604938271605
+      },
+      "val_metrics": {
+        "accuracy": 0.9291428571428572,
+        "balanced_accuracy": 0.8441249392818886,
+        "f1": 0.5355805243445693,
+        "precision": 0.41690962099125367,
+        "recall": 0.7486910994764397
+      }
+    },
+    {
+      "concept_name": "fire hydrant",
+      "concept_index_80": 10,
+      "category_index_91": 11,
+      "threshold": 0.08857023602497124,
+      "train_metrics": {
+        "accuracy": 0.99184,
+        "balanced_accuracy": 0.7324511266471441,
+        "f1": 0.6061776061776062,
+        "precision": 0.8674033149171271,
+        "recall": 0.4658753709198813
+      },
+      "val_metrics": {
+        "accuracy": 0.9902857142857143,
+        "balanced_accuracy": 0.7795750163251619,
+        "f1": 0.6851851851851852,
+        "precision": 0.8809523809523809,
+        "recall": 0.5606060606060606
+      }
+    },
+    {
+      "concept_name": "stop sign",
+      "concept_index_80": 11,
+      "category_index_91": 13,
+      "threshold": 0.11613131678833033,
+      "train_metrics": {
+        "accuracy": 0.9892,
+        "balanced_accuracy": 0.6425631109423935,
+        "f1": 0.4104803493449782,
+        "precision": 0.7230769230769231,
+        "recall": 0.2865853658536585
+      },
+      "val_metrics": {
+        "accuracy": 0.9908571428571429,
+        "balanced_accuracy": 0.733824564308482,
+        "f1": 0.5897435897435898,
+        "precision": 0.7931034482758621,
+        "recall": 0.46938775510204084
+      }
+    },
+    {
+      "concept_name": "parking meter",
+      "concept_index_80": 12,
+      "category_index_91": 14,
+      "threshold": 0.11595642396467243,
+      "train_metrics": {
+        "accuracy": 0.99464,
+        "balanced_accuracy": 0.6681960586106458,
+        "f1": 0.4596774193548387,
+        "precision": 0.7215189873417721,
+        "recall": 0.33727810650887574
+      },
+      "val_metrics": {
+        "accuracy": 0.994,
+        "balanced_accuracy": 0.7571997135922781,
+        "f1": 0.6037735849056604,
+        "precision": 0.7272727272727273,
+        "recall": 0.5161290322580645
+      }
+    },
+    {
+      "concept_name": "bench",
+      "concept_index_80": 13,
+      "category_index_91": 15,
+      "threshold": 0.07617855251193763,
+      "train_metrics": {
+        "accuracy": 0.96372,
+        "balanced_accuracy": 0.6513442524532028,
+        "f1": 0.4121840570317563,
+        "precision": 0.6103646833013435,
+        "recall": 0.3111545988258317
+      },
+      "val_metrics": {
+        "accuracy": 0.9637142857142857,
+        "balanced_accuracy": 0.6964688763014877,
+        "f1": 0.5019607843137255,
+        "precision": 0.6666666666666666,
+        "recall": 0.4025157232704403
+      }
+    },
+    {
+      "concept_name": "bird",
+      "concept_index_80": 14,
+      "category_index_91": 16,
+      "threshold": 0.07280648699802961,
+      "train_metrics": {
+        "accuracy": 0.98672,
+        "balanced_accuracy": 0.7422558064982724,
+        "f1": 0.6009615384615384,
+        "precision": 0.7836990595611285,
+        "recall": 0.4873294346978557
+      },
+      "val_metrics": {
+        "accuracy": 0.9902857142857143,
+        "balanced_accuracy": 0.8341574363135615,
+        "f1": 0.7424242424242424,
+        "precision": 0.8305084745762712,
+        "recall": 0.6712328767123288
+      }
+    },
+    {
+      "concept_name": "cat",
+      "concept_index_80": 15,
+      "category_index_91": 17,
+      "threshold": 0.08213688524249561,
+      "train_metrics": {
+        "accuracy": 0.99332,
+        "balanced_accuracy": 0.9333309227022636,
+        "f1": 0.8866259334691107,
+        "precision": 0.9044321329639889,
+        "recall": 0.8695073235685752
+      },
+      "val_metrics": {
+        "accuracy": 0.9937142857142857,
+        "balanced_accuracy": 0.9497035777086256,
+        "f1": 0.9026548672566371,
+        "precision": 0.9026548672566371,
+        "recall": 0.9026548672566371
+      }
+    },
+    {
+      "concept_name": "dog",
+      "concept_index_80": 16,
+      "category_index_91": 18,
+      "threshold": 0.07680812945406518,
+      "train_metrics": {
+        "accuracy": 0.97784,
+        "balanced_accuracy": 0.8823088665362906,
+        "f1": 0.8327294685990339,
+        "precision": 0.9054497701904136,
+        "recall": 0.7708216880939072
+      },
+      "val_metrics": {
+        "accuracy": 0.9865714285714285,
+        "balanced_accuracy": 0.9046731307731936,
+        "f1": 0.8597014925373134,
+        "precision": 0.9113924050632911,
+        "recall": 0.8135593220338984
+      }
+    },
+    {
+      "concept_name": "horse",
+      "concept_index_80": 17,
+      "category_index_91": 19,
+      "threshold": 0.08753112324313791,
+      "train_metrics": {
+        "accuracy": 0.99108,
+        "balanced_accuracy": 0.8560430034831445,
+        "f1": 0.7474518686296716,
+        "precision": 0.7819905213270142,
+        "recall": 0.7158351409978309
+      },
+      "val_metrics": {
+        "accuracy": 0.9922857142857143,
+        "balanced_accuracy": 0.8656447688564477,
+        "f1": 0.8029197080291971,
+        "precision": 0.8870967741935484,
+        "recall": 0.7333333333333333
+      }
+    },
+    {
+      "concept_name": "sheep",
+      "concept_index_80": 18,
+      "category_index_91": 20,
+      "threshold": 0.09833732855045246,
+      "train_metrics": {
+        "accuracy": 0.99276,
+        "balanced_accuracy": 0.9549675593284679,
+        "f1": 0.9340138534451331,
+        "precision": 0.9566840926064227,
+        "recall": 0.9123931623931624
+      },
+      "val_metrics": {
+        "accuracy": 0.9968571428571429,
+        "balanced_accuracy": 0.9328972868217054,
+        "f1": 0.9043478260869565,
+        "precision": 0.9454545454545454,
+        "recall": 0.8666666666666667
+      }
+    },
+    {
+      "concept_name": "cow",
+      "concept_index_80": 19,
+      "category_index_91": 21,
+      "threshold": 0.08758218228100298,
+      "train_metrics": {
+        "accuracy": 0.98792,
+        "balanced_accuracy": 0.9322479301806419,
+        "f1": 0.9075887392900857,
+        "precision": 0.9512508017960231,
+        "recall": 0.8677589233469866
+      },
+      "val_metrics": {
+        "accuracy": 0.9928571428571429,
+        "balanced_accuracy": 0.8892199118012245,
+        "f1": 0.8366013071895425,
+        "precision": 0.9014084507042254,
+        "recall": 0.7804878048780488
+      }
+    },
+    {
+      "concept_name": "elephant",
+      "concept_index_80": 20,
+      "category_index_91": 22,
+      "threshold": 0.0931450826356669,
+      "train_metrics": {
+        "accuracy": 0.9974,
+        "balanced_accuracy": 0.985550623452252,
+        "f1": 0.9807521468759254,
+        "precision": 0.9898386132695756,
+        "recall": 0.971830985915493
+      },
+      "val_metrics": {
+        "accuracy": 0.9991428571428571,
+        "balanced_accuracy": 0.987658593671952,
+        "f1": 0.9815950920245399,
+        "precision": 0.9876543209876543,
+        "recall": 0.975609756097561
+      }
+    },
+    {
+      "concept_name": "bear",
+      "concept_index_80": 21,
+      "category_index_91": 23,
+      "threshold": 0.11300486141072963,
+      "train_metrics": {
+        "accuracy": 0.99836,
+        "balanced_accuracy": 0.8373413490173109,
+        "f1": 0.7172413793103448,
+        "precision": 0.7647058823529411,
+        "recall": 0.6753246753246753
+      },
+      "val_metrics": {
+        "accuracy": 0.998,
+        "balanced_accuracy": 0.8681337788596744,
+        "f1": 0.8,
+        "precision": 0.875,
+        "recall": 0.7368421052631579
+      }
+    },
+    {
+      "concept_name": "zebra",
+      "concept_index_80": 22,
+      "category_index_91": 24,
+      "threshold": 0.09333732831693126,
+      "train_metrics": {
+        "accuracy": 0.99916,
+        "balanced_accuracy": 0.969291020155101,
+        "f1": 0.9534368070953437,
+        "precision": 0.9684684684684685,
+        "recall": 0.9388646288209607
+      },
+      "val_metrics": {
+        "accuracy": 0.9988571428571429,
+        "balanced_accuracy": 0.9593150759769299,
+        "f1": 0.9444444444444444,
+        "precision": 0.9714285714285714,
+        "recall": 0.918918918918919
+      }
+    },
+    {
+      "concept_name": "giraffe",
+      "concept_index_80": 23,
+      "category_index_91": 25,
+      "threshold": 0.09559663191049514,
+      "train_metrics": {
+        "accuracy": 0.9994,
+        "balanced_accuracy": 0.9705478785404149,
+        "f1": 0.9651972157772621,
+        "precision": 0.9904761904761905,
+        "recall": 0.9411764705882353
+      },
+      "val_metrics": {
+        "accuracy": 0.9991428571428571,
+        "balanced_accuracy": 0.9865532548876524,
+        "f1": 0.961038961038961,
+        "precision": 0.9487179487179487,
+        "recall": 0.9736842105263158
+      }
+    },
+    {
+      "concept_name": "backpack",
+      "concept_index_80": 24,
+      "category_index_91": 27,
+      "threshold": 0.041231293731438134,
+      "train_metrics": {
+        "accuracy": 0.91528,
+        "balanced_accuracy": 0.6565038323113231,
+        "f1": 0.315006468305304,
+        "precision": 0.27592067988668556,
+        "recall": 0.36699321778447624
+      },
+      "val_metrics": {
+        "accuracy": 0.9122857142857143,
+        "balanced_accuracy": 0.6533834586466165,
+        "f1": 0.2942528735632184,
+        "precision": 0.24615384615384617,
+        "recall": 0.3657142857142857
+      }
+    },
+    {
+      "concept_name": "umbrella",
+      "concept_index_80": 25,
+      "category_index_91": 28,
+      "threshold": 0.07803236566230147,
+      "train_metrics": {
+        "accuracy": 0.98284,
+        "balanced_accuracy": 0.7536936079494987,
+        "f1": 0.6373626373626373,
+        "precision": 0.8490990990990991,
+        "recall": 0.510148849797023
+      },
+      "val_metrics": {
+        "accuracy": 0.9825714285714285,
+        "balanced_accuracy": 0.7787863790966242,
+        "f1": 0.6995073891625616,
+        "precision": 0.9342105263157895,
+        "recall": 0.5590551181102362
+      }
+    },
+    {
+      "concept_name": "handbag",
+      "concept_index_80": 26,
+      "category_index_91": 31,
+      "threshold": 0.025480057066213146,
+      "train_metrics": {
+        "accuracy": 0.85128,
+        "balanced_accuracy": 0.6542662081335653,
+        "f1": 0.2805727554179567,
+        "precision": 0.20911450822036343,
+        "recall": 0.4262198706643151
+      },
+      "val_metrics": {
+        "accuracy": 0.8474285714285714,
+        "balanced_accuracy": 0.6740720558071551,
+        "f1": 0.2992125984251969,
+        "precision": 0.21880998080614203,
+        "recall": 0.4730290456431535
+      }
+    },
+    {
+      "concept_name": "tie",
+      "concept_index_80": 27,
+      "category_index_91": 32,
+      "threshold": 0.06577642753212629,
+      "train_metrics": {
+        "accuracy": 0.98392,
+        "balanced_accuracy": 0.6775381627597727,
+        "f1": 0.45081967213114754,
+        "precision": 0.6043956043956044,
+        "recall": 0.35947712418300654
+      },
+      "val_metrics": {
+        "accuracy": 0.9788571428571429,
+        "balanced_accuracy": 0.7408640571707,
+        "f1": 0.5542168674698795,
+        "precision": 0.6388888888888888,
+        "recall": 0.48936170212765956
+      }
+    },
+    {
+      "concept_name": "suitcase",
+      "concept_index_80": 28,
+      "category_index_91": 33,
+      "threshold": 0.08110758494996355,
+      "train_metrics": {
+        "accuracy": 0.98916,
+        "balanced_accuracy": 0.7172601814242765,
+        "f1": 0.5460636515912898,
+        "precision": 0.7276785714285714,
+        "recall": 0.43699731903485256
+      },
+      "val_metrics": {
+        "accuracy": 0.9868571428571429,
+        "balanced_accuracy": 0.7243314069309411,
+        "f1": 0.5818181818181818,
+        "precision": 0.8205128205128205,
+        "recall": 0.4507042253521127
+      }
+    },
+    {
+      "concept_name": "frisbee",
+      "concept_index_80": 29,
+      "category_index_91": 34,
+      "threshold": 0.11177549136425546,
+      "train_metrics": {
+        "accuracy": 0.99652,
+        "balanced_accuracy": 0.8932456893364327,
+        "f1": 0.8507718696397941,
+        "precision": 0.9253731343283582,
+        "recall": 0.7873015873015873
+      },
+      "val_metrics": {
+        "accuracy": 0.9948571428571429,
+        "balanced_accuracy": 0.8791304347826088,
+        "f1": 0.8085106382978723,
+        "precision": 0.8636363636363636,
+        "recall": 0.76
+      }
+    },
+    {
+      "concept_name": "skis",
+      "concept_index_80": 30,
+      "category_index_91": 35,
+      "threshold": 0.09981548093363851,
+      "train_metrics": {
+        "accuracy": 0.997,
+        "balanced_accuracy": 0.9346555814545887,
+        "f1": 0.8243559718969555,
+        "precision": 0.7822222222222223,
+        "recall": 0.8712871287128713
+      },
+      "val_metrics": {
+        "accuracy": 0.9982857142857143,
+        "balanced_accuracy": 0.9750315543051353,
+        "f1": 0.9285714285714286,
+        "precision": 0.9069767441860465,
+        "recall": 0.9512195121951219
+      }
+    },
+    {
+      "concept_name": "snowboard",
+      "concept_index_80": 31,
+      "category_index_91": 36,
+      "threshold": 0.11074927661993461,
+      "train_metrics": {
+        "accuracy": 0.9984,
+        "balanced_accuracy": 0.883359477631382,
+        "f1": 0.8165137614678899,
+        "precision": 0.8725490196078431,
+        "recall": 0.7672413793103449
+      },
+      "val_metrics": {
+        "accuracy": 0.9974285714285714,
+        "balanced_accuracy": 0.7852839931153184,
+        "f1": 0.64,
+        "precision": 0.7272727272727273,
+        "recall": 0.5714285714285714
+      }
+    },
+    {
+      "concept_name": "sports ball",
+      "concept_index_80": 32,
+      "category_index_91": 37,
+      "threshold": 0.07223087731368077,
+      "train_metrics": {
+        "accuracy": 0.9874,
+        "balanced_accuracy": 0.7937138350492486,
+        "f1": 0.5725915875169606,
+        "precision": 0.5523560209424084,
+        "recall": 0.5943661971830986
+      },
+      "val_metrics": {
+        "accuracy": 0.9725714285714285,
+        "balanced_accuracy": 0.8246287006983377,
+        "f1": 0.6065573770491803,
+        "precision": 0.556390977443609,
+        "recall": 0.6666666666666666
+      }
+    },
+    {
+      "concept_name": "kite",
+      "concept_index_80": 33,
+      "category_index_91": 38,
+      "threshold": 0.1076654237891008,
+      "train_metrics": {
+        "accuracy": 0.99652,
+        "balanced_accuracy": 0.949503861695054,
+        "f1": 0.862992125984252,
+        "precision": 0.8277945619335347,
+        "recall": 0.9013157894736842
+      },
+      "val_metrics": {
+        "accuracy": 0.9965714285714286,
+        "balanced_accuracy": 0.9339140505022532,
+        "f1": 0.8695652173913043,
+        "precision": 0.8695652173913043,
+        "recall": 0.8695652173913043
+      }
+    },
+    {
+      "concept_name": "baseball bat",
+      "concept_index_80": 34,
+      "category_index_91": 39,
+      "threshold": 0.09016624170697046,
+      "train_metrics": {
+        "accuracy": 0.99832,
+        "balanced_accuracy": 0.9017193064693177,
+        "f1": 0.8541666666666666,
+        "precision": 0.9111111111111111,
+        "recall": 0.803921568627451
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.9085275456551896,
+        "f1": 0.8333333333333334,
+        "precision": 0.847457627118644,
+        "recall": 0.819672131147541
+      }
+    },
+    {
+      "concept_name": "baseball glove",
+      "concept_index_80": 35,
+      "category_index_91": 40,
+      "threshold": 0.06907331192481495,
+      "train_metrics": {
+        "accuracy": 0.99812,
+        "balanced_accuracy": 0.9520385021681478,
+        "f1": 0.8668555240793201,
+        "precision": 0.8315217391304348,
+        "recall": 0.9053254437869822
+      },
+      "val_metrics": {
+        "accuracy": 0.9945714285714286,
+        "balanced_accuracy": 0.9887645514837002,
+        "f1": 0.8571428571428571,
+        "precision": 0.76,
+        "recall": 0.9827586206896551
+      }
+    },
+    {
+      "concept_name": "skateboard",
+      "concept_index_80": 36,
+      "category_index_91": 41,
+      "threshold": 0.09557774412130307,
+      "train_metrics": {
+        "accuracy": 0.99748,
+        "balanced_accuracy": 0.9526493038046532,
+        "f1": 0.9294512877939529,
+        "precision": 0.9540229885057471,
+        "recall": 0.9061135371179039
+      },
+      "val_metrics": {
+        "accuracy": 0.9974285714285714,
+        "balanced_accuracy": 0.9584664089762602,
+        "f1": 0.9370629370629371,
+        "precision": 0.9571428571428572,
+        "recall": 0.9178082191780822
+      }
+    },
+    {
+      "concept_name": "surfboard",
+      "concept_index_80": 37,
+      "category_index_91": 42,
+      "threshold": 0.07703263006492225,
+      "train_metrics": {
+        "accuracy": 0.99384,
+        "balanced_accuracy": 0.9737764727571276,
+        "f1": 0.9563244469653999,
+        "precision": 0.9623287671232876,
+        "recall": 0.9503945885005637
+      },
+      "val_metrics": {
+        "accuracy": 0.994,
+        "balanced_accuracy": 0.9710338321615171,
+        "f1": 0.9302325581395349,
+        "precision": 0.9150326797385621,
+        "recall": 0.9459459459459459
+      }
+    },
+    {
+      "concept_name": "tennis racket",
+      "concept_index_80": 38,
+      "category_index_91": 43,
+      "threshold": 0.07329089730559943,
+      "train_metrics": {
+        "accuracy": 0.99904,
+        "balanced_accuracy": 0.9674399084058718,
+        "f1": 0.94,
+        "precision": 0.9447236180904522,
+        "recall": 0.9353233830845771
+      },
+      "val_metrics": {
+        "accuracy": 0.9988571428571429,
+        "balanced_accuracy": 0.9851469722674238,
+        "f1": 0.9801980198019802,
+        "precision": 0.99,
+        "recall": 0.9705882352941176
+      }
+    },
+    {
+      "concept_name": "bottle",
+      "concept_index_80": 39,
+      "category_index_91": 44,
+      "threshold": 0.04093531498271144,
+      "train_metrics": {
+        "accuracy": 0.86612,
+        "balanced_accuracy": 0.6989436047662736,
+        "f1": 0.41434820647419074,
+        "precision": 0.35792019347037485,
+        "recall": 0.49189862899875364
+      },
+      "val_metrics": {
+        "accuracy": 0.8274285714285714,
+        "balanced_accuracy": 0.6888107542826322,
+        "f1": 0.3911290322580645,
+        "precision": 0.3164763458401305,
+        "recall": 0.5118733509234829
+      }
+    },
+    {
+      "concept_name": "wine glass",
+      "concept_index_80": 40,
+      "category_index_91": 46,
+      "threshold": 0.03955559539263377,
+      "train_metrics": {
+        "accuracy": 0.9638,
+        "balanced_accuracy": 0.7403217898930226,
+        "f1": 0.4382371198013656,
+        "precision": 0.3879120879120879,
+        "recall": 0.5035663338088445
+      },
+      "val_metrics": {
+        "accuracy": 0.9514285714285714,
+        "balanced_accuracy": 0.7657734076561761,
+        "f1": 0.40559440559440557,
+        "precision": 0.31521739130434784,
+        "recall": 0.5686274509803921
+      }
+    },
+    {
+      "concept_name": "cup",
+      "concept_index_80": 41,
+      "category_index_91": 47,
+      "threshold": 0.04568462633716319,
+      "train_metrics": {
+        "accuracy": 0.82032,
+        "balanced_accuracy": 0.7007870243000708,
+        "f1": 0.4255754475703325,
+        "precision": 0.3501683501683502,
+        "recall": 0.5423728813559322
+      },
+      "val_metrics": {
+        "accuracy": 0.7694285714285715,
+        "balanced_accuracy": 0.6751545881770962,
+        "f1": 0.3486682808716707,
+        "precision": 0.254416961130742,
+        "recall": 0.5538461538461539
+      }
+    },
+    {
+      "concept_name": "fork",
+      "concept_index_80": 42,
+      "category_index_91": 48,
+      "threshold": 0.06922118358299106,
+      "train_metrics": {
+        "accuracy": 0.94968,
+        "balanced_accuracy": 0.7543116856733728,
+        "f1": 0.49027552674230146,
+        "precision": 0.4491462509279881,
+        "recall": 0.5396966993755575
+      },
+      "val_metrics": {
+        "accuracy": 0.9505714285714286,
+        "balanced_accuracy": 0.766144121144296,
+        "f1": 0.4709480122324159,
+        "precision": 0.4031413612565445,
+        "recall": 0.5661764705882353
+      }
+    },
+    {
+      "concept_name": "knife",
+      "concept_index_80": 43,
+      "category_index_91": 49,
+      "threshold": 0.050888454418383036,
+      "train_metrics": {
+        "accuracy": 0.91156,
+        "balanced_accuracy": 0.7045670361468387,
+        "f1": 0.364106988783434,
+        "precision": 0.2960710944808232,
+        "recall": 0.4727408513816281
+      },
+      "val_metrics": {
+        "accuracy": 0.9008571428571429,
+        "balanced_accuracy": 0.6773016467065869,
+        "f1": 0.2845360824742268,
+        "precision": 0.2123076923076923,
+        "recall": 0.43125
+      }
+    },
+    {
+      "concept_name": "spoon",
+      "concept_index_80": 44,
+      "category_index_91": 50,
+      "threshold": 0.05156519505118798,
+      "train_metrics": {
+        "accuracy": 0.91376,
+        "balanced_accuracy": 0.7996702691452362,
+        "f1": 0.384351798972016,
+        "precision": 0.2685554668794892,
+        "recall": 0.6757028112449799
+      },
+      "val_metrics": {
+        "accuracy": 0.8962857142857142,
+        "balanced_accuracy": 0.8234967909691338,
+        "f1": 0.35978835978835977,
+        "precision": 0.2372093023255814,
+        "recall": 0.7445255474452555
+      }
+    },
+    {
+      "concept_name": "bowl",
+      "concept_index_80": 45,
+      "category_index_91": 51,
+      "threshold": 0.05196834668397664,
+      "train_metrics": {
+        "accuracy": 0.90108,
+        "balanced_accuracy": 0.7125369570071436,
+        "f1": 0.4483604728976132,
+        "precision": 0.41563275434243174,
+        "recall": 0.48668280871670705
+      },
+      "val_metrics": {
+        "accuracy": 0.87,
+        "balanced_accuracy": 0.7175870948136953,
+        "f1": 0.4233206590621039,
+        "precision": 0.35157894736842105,
+        "recall": 0.5318471337579618
+      }
+    },
+    {
+      "concept_name": "banana",
+      "concept_index_80": 46,
+      "category_index_91": 52,
+      "threshold": 0.07330649341633898,
+      "train_metrics": {
+        "accuracy": 0.99348,
+        "balanced_accuracy": 0.7860775977255121,
+        "f1": 0.6930320150659134,
+        "precision": 0.8761904761904762,
+        "recall": 0.573208722741433
+      },
+      "val_metrics": {
+        "accuracy": 0.9917142857142857,
+        "balanced_accuracy": 0.8523114355231143,
+        "f1": 0.7851851851851852,
+        "precision": 0.8833333333333333,
+        "recall": 0.7066666666666667
+      }
+    },
+    {
+      "concept_name": "apple",
+      "concept_index_80": 47,
+      "category_index_91": 53,
+      "threshold": 0.06396123762419802,
+      "train_metrics": {
+        "accuracy": 0.98724,
+        "balanced_accuracy": 0.6859074317593344,
+        "f1": 0.3658051689860835,
+        "precision": 0.35384615384615387,
+        "recall": 0.3786008230452675
+      },
+      "val_metrics": {
+        "accuracy": 0.9782857142857143,
+        "balanced_accuracy": 0.7232563793325357,
+        "f1": 0.42424242424242425,
+        "precision": 0.39436619718309857,
+        "recall": 0.45901639344262296
+      }
+    },
+    {
+      "concept_name": "sandwich",
+      "concept_index_80": 48,
+      "category_index_91": 54,
+      "threshold": 0.08083514194330854,
+      "train_metrics": {
+        "accuracy": 0.98868,
+        "balanced_accuracy": 0.8224943464955042,
+        "f1": 0.6385696040868455,
+        "precision": 0.6265664160401002,
+        "recall": 0.6510416666666666
+      },
+      "val_metrics": {
+        "accuracy": 0.9851428571428571,
+        "balanced_accuracy": 0.8598102831309422,
+        "f1": 0.6941176470588235,
+        "precision": 0.6629213483146067,
+        "recall": 0.7283950617283951
+      }
+    },
+    {
+      "concept_name": "orange",
+      "concept_index_80": 49,
+      "category_index_91": 55,
+      "threshold": 0.08188829179815872,
+      "train_metrics": {
+        "accuracy": 0.99076,
+        "balanced_accuracy": 0.6262389532203128,
+        "f1": 0.37057220708446864,
+        "precision": 0.6868686868686869,
+        "recall": 0.2537313432835821
+      },
+      "val_metrics": {
+        "accuracy": 0.988,
+        "balanced_accuracy": 0.693884205537996,
+        "f1": 0.5531914893617021,
+        "precision": 0.9629629629629629,
+        "recall": 0.3880597014925373
+      }
+    },
+    {
+      "concept_name": "broccoli",
+      "concept_index_80": 50,
+      "category_index_91": 56,
+      "threshold": 0.07078759284887859,
+      "train_metrics": {
+        "accuracy": 0.99452,
+        "balanced_accuracy": 0.7803656752738408,
+        "f1": 0.6650366748166259,
+        "precision": 0.8143712574850299,
+        "recall": 0.5619834710743802
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.812210312862109,
+        "f1": 0.75,
+        "precision": 0.9375,
+        "recall": 0.625
+      }
+    },
+    {
+      "concept_name": "carrot",
+      "concept_index_80": 51,
+      "category_index_91": 57,
+      "threshold": 0.06566941399194434,
+      "train_metrics": {
+        "accuracy": 0.99076,
+        "balanced_accuracy": 0.6996336000721092,
+        "f1": 0.47619047619047616,
+        "precision": 0.5833333333333334,
+        "recall": 0.40229885057471265
+      },
+      "val_metrics": {
+        "accuracy": 0.9854285714285714,
+        "balanced_accuracy": 0.7282893746909997,
+        "f1": 0.49504950495049505,
+        "precision": 0.5319148936170213,
+        "recall": 0.46296296296296297
+      }
+    },
+    {
+      "concept_name": "hot dog",
+      "concept_index_80": 52,
+      "category_index_91": 58,
+      "threshold": 0.09299065462334122,
+      "train_metrics": {
+        "accuracy": 0.99704,
+        "balanced_accuracy": 0.8251946032628034,
+        "f1": 0.6991869918699187,
+        "precision": 0.7543859649122807,
+        "recall": 0.6515151515151515
+      },
+      "val_metrics": {
+        "accuracy": 0.994,
+        "balanced_accuracy": 0.7992774566473988,
+        "f1": 0.6956521739130435,
+        "precision": 0.8275862068965517,
+        "recall": 0.6
+      }
+    },
+    {
+      "concept_name": "pizza",
+      "concept_index_80": 53,
+      "category_index_91": 59,
+      "threshold": 0.07855463816312128,
+      "train_metrics": {
+        "accuracy": 0.99224,
+        "balanced_accuracy": 0.9630420702861004,
+        "f1": 0.9462901439645626,
+        "precision": 0.9644469525959368,
+        "recall": 0.928804347826087
+      },
+      "val_metrics": {
+        "accuracy": 0.9914285714285714,
+        "balanced_accuracy": 0.9362652341087814,
+        "f1": 0.8993288590604027,
+        "precision": 0.9241379310344827,
+        "recall": 0.8758169934640523
+      }
+    },
+    {
+      "concept_name": "donut",
+      "concept_index_80": 54,
+      "category_index_91": 60,
+      "threshold": 0.09594501959596702,
+      "train_metrics": {
+        "accuracy": 0.99664,
+        "balanced_accuracy": 0.8158938305623777,
+        "f1": 0.7358490566037735,
+        "precision": 0.8796992481203008,
+        "recall": 0.6324324324324324
+      },
+      "val_metrics": {
+        "accuracy": 0.9934285714285714,
+        "balanced_accuracy": 0.734572825090798,
+        "f1": 0.5818181818181818,
+        "precision": 0.7619047619047619,
+        "recall": 0.47058823529411764
+      }
+    },
+    {
+      "concept_name": "cake",
+      "concept_index_80": 55,
+      "category_index_91": 61,
+      "threshold": 0.0835437392424008,
+      "train_metrics": {
+        "accuracy": 0.99232,
+        "balanced_accuracy": 0.8472122979753729,
+        "f1": 0.7453580901856764,
+        "precision": 0.8005698005698005,
+        "recall": 0.6972704714640199
+      },
+      "val_metrics": {
+        "accuracy": 0.9885714285714285,
+        "balanced_accuracy": 0.8617251610488894,
+        "f1": 0.782608695652174,
+        "precision": 0.8470588235294118,
+        "recall": 0.7272727272727273
+      }
+    },
+    {
+      "concept_name": "chair",
+      "concept_index_80": 56,
+      "category_index_91": 62,
+      "threshold": 0.03728513817539912,
+      "train_metrics": {
+        "accuracy": 0.8428,
+        "balanced_accuracy": 0.7208532723775974,
+        "f1": 0.4438154542881404,
+        "precision": 0.36584227718152124,
+        "recall": 0.5640287769784172
+      },
+      "val_metrics": {
+        "accuracy": 0.7997142857142857,
+        "balanced_accuracy": 0.6883711780575539,
+        "f1": 0.4544747081712062,
+        "precision": 0.40054869684499317,
+        "recall": 0.5251798561151079
+      }
+    },
+    {
+      "concept_name": "couch",
+      "concept_index_80": 57,
+      "category_index_91": 63,
+      "threshold": 0.07580906681283442,
+      "train_metrics": {
+        "accuracy": 0.96856,
+        "balanced_accuracy": 0.8724315564600579,
+        "f1": 0.7565055762081785,
+        "precision": 0.7509225092250923,
+        "recall": 0.7621722846441947
+      },
+      "val_metrics": {
+        "accuracy": 0.9622857142857143,
+        "balanced_accuracy": 0.8498065028396564,
+        "f1": 0.6526315789473685,
+        "precision": 0.5933014354066986,
+        "recall": 0.7251461988304093
+      }
+    },
+    {
+      "concept_name": "potted plant",
+      "concept_index_80": 58,
+      "category_index_91": 64,
+      "threshold": 0.038942949760533516,
+      "train_metrics": {
+        "accuracy": 0.94192,
+        "balanced_accuracy": 0.6489757626012568,
+        "f1": 0.3163841807909605,
+        "precision": 0.3037974683544304,
+        "recall": 0.3300589390962672
+      },
+      "val_metrics": {
+        "accuracy": 0.93,
+        "balanced_accuracy": 0.6433590657165479,
+        "f1": 0.26426426426426425,
+        "precision": 0.21890547263681592,
+        "recall": 0.3333333333333333
+      }
+    },
+    {
+      "concept_name": "bed",
+      "concept_index_80": 59,
+      "category_index_91": 65,
+      "threshold": 0.08172141391791418,
+      "train_metrics": {
+        "accuracy": 0.9906,
+        "balanced_accuracy": 0.8552913286179876,
+        "f1": 0.7623862487360971,
+        "precision": 0.8177874186550976,
+        "recall": 0.7140151515151515
+      },
+      "val_metrics": {
+        "accuracy": 0.9891428571428571,
+        "balanced_accuracy": 0.8259427227681195,
+        "f1": 0.7710843373493976,
+        "precision": 0.9411764705882353,
+        "recall": 0.6530612244897959
+      }
+    },
+    {
+      "concept_name": "dining table",
+      "concept_index_80": 60,
+      "category_index_91": 67,
+      "threshold": 0.03039445006895161,
+      "train_metrics": {
+        "accuracy": 0.8974,
+        "balanced_accuracy": 0.8459537655189633,
+        "f1": 0.6590455935132261,
+        "precision": 0.5722530009233611,
+        "recall": 0.7768724537762457
+      },
+      "val_metrics": {
+        "accuracy": 0.88,
+        "balanced_accuracy": 0.8161694420687227,
+        "f1": 0.6060037523452158,
+        "precision": 0.5176282051282052,
+        "recall": 0.7307692307692307
+      }
+    },
+    {
+      "concept_name": "toilet",
+      "concept_index_80": 61,
+      "category_index_91": 70,
+      "threshold": 0.09743779805117475,
+      "train_metrics": {
+        "accuracy": 0.99716,
+        "balanced_accuracy": 0.9444436024894924,
+        "f1": 0.8652751423149905,
+        "precision": 0.8413284132841329,
+        "recall": 0.890625
+      },
+      "val_metrics": {
+        "accuracy": 0.9931428571428571,
+        "balanced_accuracy": 0.9099308441161997,
+        "f1": 0.8441558441558441,
+        "precision": 0.8666666666666667,
+        "recall": 0.8227848101265823
+      }
+    },
+    {
+      "concept_name": "tv",
+      "concept_index_80": 62,
+      "category_index_91": 72,
+      "threshold": 0.0702092402011813,
+      "train_metrics": {
+        "accuracy": 0.97484,
+        "balanced_accuracy": 0.8353472307590966,
+        "f1": 0.644431882419446,
+        "precision": 0.6076759061833689,
+        "recall": 0.6859205776173285
+      },
+      "val_metrics": {
+        "accuracy": 0.966,
+        "balanced_accuracy": 0.8253194464535416,
+        "f1": 0.636085626911315,
+        "precision": 0.6046511627906976,
+        "recall": 0.6709677419354839
+      }
+    },
+    {
+      "concept_name": "laptop",
+      "concept_index_80": 63,
+      "category_index_91": 73,
+      "threshold": 0.07218262075422283,
+      "train_metrics": {
+        "accuracy": 0.9886,
+        "balanced_accuracy": 0.8369300658725969,
+        "f1": 0.7192118226600985,
+        "precision": 0.7651991614255765,
+        "recall": 0.6784386617100372
+      },
+      "val_metrics": {
+        "accuracy": 0.9822857142857143,
+        "balanced_accuracy": 0.8463570568833727,
+        "f1": 0.75,
+        "precision": 0.808695652173913,
+        "recall": 0.6992481203007519
+      }
+    },
+    {
+      "concept_name": "mouse",
+      "concept_index_80": 64,
+      "category_index_91": 74,
+      "threshold": 0.06728983573421447,
+      "train_metrics": {
+        "accuracy": 0.9852,
+        "balanced_accuracy": 0.717316761621852,
+        "f1": 0.38943894389438943,
+        "precision": 0.34705882352941175,
+        "recall": 0.44360902255639095
+      },
+      "val_metrics": {
+        "accuracy": 0.9774285714285714,
+        "balanced_accuracy": 0.7826146108953067,
+        "f1": 0.4768211920529801,
+        "precision": 0.4044943820224719,
+        "recall": 0.5806451612903226
+      }
+    },
+    {
+      "concept_name": "remote",
+      "concept_index_80": 65,
+      "category_index_91": 75,
+      "threshold": 0.06995965068588754,
+      "train_metrics": {
+        "accuracy": 0.97016,
+        "balanced_accuracy": 0.7894370522006141,
+        "f1": 0.4805013927576602,
+        "precision": 0.40069686411149824,
+        "recall": 0.6
+      },
+      "val_metrics": {
+        "accuracy": 0.9522857142857143,
+        "balanced_accuracy": 0.7549481352524845,
+        "f1": 0.4261168384879725,
+        "precision": 0.3502824858757062,
+        "recall": 0.543859649122807
+      }
+    },
+    {
+      "concept_name": "keyboard",
+      "concept_index_80": 66,
+      "category_index_91": 76,
+      "threshold": 0.07218561566365744,
+      "train_metrics": {
+        "accuracy": 0.98824,
+        "balanced_accuracy": 0.7959379820103498,
+        "f1": 0.5303514376996805,
+        "precision": 0.47564469914040114,
+        "recall": 0.5992779783393501
+      },
+      "val_metrics": {
+        "accuracy": 0.9828571428571429,
+        "balanced_accuracy": 0.8484782185919876,
+        "f1": 0.6296296296296297,
+        "precision": 0.5666666666666667,
+        "recall": 0.7083333333333334
+      }
+    },
+    {
+      "concept_name": "cell phone",
+      "concept_index_80": 67,
+      "category_index_91": 77,
+      "threshold": 0.067871310249837,
+      "train_metrics": {
+        "accuracy": 0.97016,
+        "balanced_accuracy": 0.6761553038247348,
+        "f1": 0.4382530120481928,
+        "precision": 0.5553435114503816,
+        "recall": 0.3619402985074627
+      },
+      "val_metrics": {
+        "accuracy": 0.9651428571428572,
+        "balanced_accuracy": 0.7629985546310403,
+        "f1": 0.5878378378378378,
+        "precision": 0.6444444444444445,
+        "recall": 0.5403726708074534
+      }
+    },
+    {
+      "concept_name": "microwave",
+      "concept_index_80": 68,
+      "category_index_91": 78,
+      "threshold": 0.08183147007215,
+      "train_metrics": {
+        "accuracy": 0.9848,
+        "balanced_accuracy": 0.7273073851935904,
+        "f1": 0.4411764705882353,
+        "precision": 0.42134831460674155,
+        "recall": 0.46296296296296297
+      },
+      "val_metrics": {
+        "accuracy": 0.9794285714285714,
+        "balanced_accuracy": 0.7483196655410838,
+        "f1": 0.3898305084745763,
+        "precision": 0.3150684931506849,
+        "recall": 0.5111111111111111
+      }
+    },
+    {
+      "concept_name": "oven",
+      "concept_index_80": 69,
+      "category_index_91": 79,
+      "threshold": 0.07408452634223717,
+      "train_metrics": {
+        "accuracy": 0.9764,
+        "balanced_accuracy": 0.8408040273485942,
+        "f1": 0.6077127659574468,
+        "precision": 0.5382803297997645,
+        "recall": 0.6977099236641221
+      },
+      "val_metrics": {
+        "accuracy": 0.9714285714285714,
+        "balanced_accuracy": 0.8480007365629241,
+        "f1": 0.5867768595041323,
+        "precision": 0.4965034965034965,
+        "recall": 0.7171717171717171
+      }
+    },
+    {
+      "concept_name": "toaster",
+      "concept_index_80": 70,
+      "category_index_91": 80,
+      "threshold": 0.10765060371829416,
+      "train_metrics": {
+        "accuracy": 0.9976,
+        "balanced_accuracy": 0.5422525974859991,
+        "f1": 0.14285714285714285,
+        "precision": 0.45454545454545453,
+        "recall": 0.0847457627118644
+      },
+      "val_metrics": {
+        "accuracy": 0.9982857142857143,
+        "balanced_accuracy": 0.5714285714285714,
+        "f1": 0.25,
+        "precision": 1.0,
+        "recall": 0.14285714285714285
+      }
+    },
+    {
+      "concept_name": "sink",
+      "concept_index_80": 71,
+      "category_index_91": 81,
+      "threshold": 0.07507462623363027,
+      "train_metrics": {
+        "accuracy": 0.97884,
+        "balanced_accuracy": 0.8435651163884998,
+        "f1": 0.659807073954984,
+        "precision": 0.6240875912408759,
+        "recall": 0.6998635743519782
+      },
+      "val_metrics": {
+        "accuracy": 0.974,
+        "balanced_accuracy": 0.9018063230048261,
+        "f1": 0.7111111111111111,
+        "precision": 0.6256983240223464,
+        "recall": 0.8235294117647058
+      }
+    },
+    {
+      "concept_name": "refrigerator",
+      "concept_index_80": 72,
+      "category_index_91": 82,
+      "threshold": 0.06997952646088743,
+      "train_metrics": {
+        "accuracy": 0.98376,
+        "balanced_accuracy": 0.7881960624184341,
+        "f1": 0.5948103792415169,
+        "precision": 0.6056910569105691,
+        "recall": 0.5843137254901961
+      },
+      "val_metrics": {
+        "accuracy": 0.9802857142857143,
+        "balanced_accuracy": 0.834900884578493,
+        "f1": 0.6349206349206349,
+        "precision": 0.594059405940594,
+        "recall": 0.6818181818181818
+      }
+    },
+    {
+      "concept_name": "book",
+      "concept_index_80": 73,
+      "category_index_91": 84,
+      "threshold": 0.05671856503090064,
+      "train_metrics": {
+        "accuracy": 0.96212,
+        "balanced_accuracy": 0.7298003183630248,
+        "f1": 0.5110996386164172,
+        "precision": 0.5512249443207127,
+        "recall": 0.4764196342637151
+      },
+      "val_metrics": {
+        "accuracy": 0.9497142857142857,
+        "balanced_accuracy": 0.7186579651941098,
+        "f1": 0.4853801169590643,
+        "precision": 0.5123456790123457,
+        "recall": 0.46111111111111114
+      }
+    },
+    {
+      "concept_name": "clock",
+      "concept_index_80": 74,
+      "category_index_91": 85,
+      "threshold": 0.06658297675644946,
+      "train_metrics": {
+        "accuracy": 0.97952,
+        "balanced_accuracy": 0.7061607359434526,
+        "f1": 0.5362318840579711,
+        "precision": 0.7531806615776081,
+        "recall": 0.41631504922644164
+      },
+      "val_metrics": {
+        "accuracy": 0.9697142857142858,
+        "balanced_accuracy": 0.7226335936691729,
+        "f1": 0.5470085470085471,
+        "precision": 0.6881720430107527,
+        "recall": 0.45390070921985815
+      }
+    },
+    {
+      "concept_name": "vase",
+      "concept_index_80": 75,
+      "category_index_91": 86,
+      "threshold": 0.04858331489777995,
+      "train_metrics": {
+        "accuracy": 0.97232,
+        "balanced_accuracy": 0.6827568663353313,
+        "f1": 0.4383116883116883,
+        "precision": 0.5263157894736842,
+        "recall": 0.37552155771905427
+      },
+      "val_metrics": {
+        "accuracy": 0.9671428571428572,
+        "balanced_accuracy": 0.6870588235294117,
+        "f1": 0.40414507772020725,
+        "precision": 0.41935483870967744,
+        "recall": 0.39
+      }
+    },
+    {
+      "concept_name": "scissors",
+      "concept_index_80": 76,
+      "category_index_91": 87,
+      "threshold": 0.07301354573998517,
+      "train_metrics": {
+        "accuracy": 0.99608,
+        "balanced_accuracy": 0.7131669856682694,
+        "f1": 0.5196078431372549,
+        "precision": 0.6625,
+        "recall": 0.4274193548387097
+      },
+      "val_metrics": {
+        "accuracy": 0.9957142857142857,
+        "balanced_accuracy": 0.6938700619056736,
+        "f1": 0.4827586206896552,
+        "precision": 0.6363636363636364,
+        "recall": 0.3888888888888889
+      }
+    },
+    {
+      "concept_name": "teddy bear",
+      "concept_index_80": 77,
+      "category_index_91": 88,
+      "threshold": 0.08360189851933347,
+      "train_metrics": {
+        "accuracy": 0.9946,
+        "balanced_accuracy": 0.8287444470423193,
+        "f1": 0.7602131438721137,
+        "precision": 0.8991596638655462,
+        "recall": 0.6584615384615384
+      },
+      "val_metrics": {
+        "accuracy": 0.994,
+        "balanced_accuracy": 0.8643695341781188,
+        "f1": 0.7835051546391752,
+        "precision": 0.8444444444444444,
+        "recall": 0.7307692307692307
+      }
+    },
+    {
+      "concept_name": "hair drier",
+      "concept_index_80": 78,
+      "category_index_91": 89,
+      "threshold": 0.09817762968535412,
+      "train_metrics": {
+        "accuracy": 0.99936,
+        "balanced_accuracy": 0.6070428011114796,
+        "f1": 0.2727272727272727,
+        "precision": 0.375,
+        "recall": 0.21428571428571427
+      },
+      "val_metrics": {
+        "accuracy": 0.9982857142857143,
+        "balanced_accuracy": 0.7495706926159129,
+        "f1": 0.5,
+        "precision": 0.5,
+        "recall": 0.5
+      }
+    },
+    {
+      "concept_name": "toothbrush",
+      "concept_index_80": 79,
+      "category_index_91": 90,
+      "threshold": 0.0925551053278432,
+      "train_metrics": {
+        "accuracy": 0.99796,
+        "balanced_accuracy": 0.7526268143514921,
+        "f1": 0.6433566433566433,
+        "precision": 0.8846153846153846,
+        "recall": 0.5054945054945055
+      },
+      "val_metrics": {
+        "accuracy": 0.996,
+        "balanced_accuracy": 0.7307692307692308,
+        "f1": 0.631578947368421,
+        "precision": 1.0,
+        "recall": 0.46153846153846156
+      }
+    }
+  ],
+  "Balanced Accuracy": [
+    {
+      "concept_name": "person",
+      "concept_index_80": 0,
+      "category_index_91": 1,
+      "threshold": 0.05846063514988503,
+      "train_metrics": {
+        "accuracy": 0.85348,
+        "balanced_accuracy": 0.8548998093250586,
+        "f1": 0.85330983941372,
+        "precision": 0.8900584795321638,
+        "recall": 0.8194754249673102
+      },
+      "val_metrics": {
+        "accuracy": 0.8488571428571429,
+        "balanced_accuracy": 0.8513361809681607,
+        "f1": 0.8573739552440011,
+        "precision": 0.8907563025210085,
+        "recall": 0.8264033264033264
+      }
+    },
+    {
+      "concept_name": "bicycle",
+      "concept_index_80": 1,
+      "category_index_91": 2,
+      "threshold": 0.03654000799139899,
+      "train_metrics": {
+        "accuracy": 0.85024,
+        "balanced_accuracy": 0.8484467150285577,
+        "f1": 0.5064592670709201,
+        "precision": 0.36136192626034613,
+        "recall": 0.8462555066079295
+      },
+      "val_metrics": {
+        "accuracy": 0.8594285714285714,
+        "balanced_accuracy": 0.8560461767397891,
+        "f1": 0.34048257372654156,
+        "precision": 0.21273031825795644,
+        "recall": 0.8523489932885906
+      }
+    },
+    {
+      "concept_name": "car",
+      "concept_index_80": 2,
+      "category_index_91": 3,
+      "threshold": 0.04718435336956997,
+      "train_metrics": {
+        "accuracy": 0.80944,
+        "balanced_accuracy": 0.8069505209872144,
+        "f1": 0.561002580169554,
+        "precision": 0.43097833781679173,
+        "recall": 0.8033782000527844
+      },
+      "val_metrics": {
+        "accuracy": 0.8362857142857143,
+        "balanced_accuracy": 0.8015019463838238,
+        "f1": 0.5838779956427015,
+        "precision": 0.47743467933491684,
+        "recall": 0.7514018691588785
+      }
+    },
+    {
+      "concept_name": "motorcycle",
+      "concept_index_80": 3,
+      "category_index_91": 4,
+      "threshold": 0.04783365411127735,
+      "train_metrics": {
+        "accuracy": 0.91856,
+        "balanced_accuracy": 0.9069479716774866,
+        "f1": 0.6351254480286739,
+        "precision": 0.492769744160178,
+        "recall": 0.8931451612903226
+      },
+      "val_metrics": {
+        "accuracy": 0.9451428571428572,
+        "balanced_accuracy": 0.8904011339955837,
+        "f1": 0.5789473684210527,
+        "precision": 0.4444444444444444,
+        "recall": 0.8301886792452831
+      }
+    },
+    {
+      "concept_name": "airplane",
+      "concept_index_80": 4,
+      "category_index_91": 5,
+      "threshold": 0.06098492751140633,
+      "train_metrics": {
+        "accuracy": 0.99428,
+        "balanced_accuracy": 0.9799841427771905,
+        "f1": 0.7782945736434108,
+        "precision": 0.6519480519480519,
+        "recall": 0.9653846153846154
+      },
+      "val_metrics": {
+        "accuracy": 0.9908571428571429,
+        "balanced_accuracy": 0.9567251661464817,
+        "f1": 0.746031746031746,
+        "precision": 0.6266666666666667,
+        "recall": 0.9215686274509803
+      }
+    },
+    {
+      "concept_name": "bus",
+      "concept_index_80": 5,
+      "category_index_91": 6,
+      "threshold": 0.06471453061353467,
+      "train_metrics": {
+        "accuracy": 0.93512,
+        "balanced_accuracy": 0.905781604962731,
+        "f1": 0.6780468439857086,
+        "precision": 0.5550861228469288,
+        "recall": 0.8709841917389087
+      },
+      "val_metrics": {
+        "accuracy": 0.9337142857142857,
+        "balanced_accuracy": 0.912580959092587,
+        "f1": 0.5915492957746479,
+        "precision": 0.44327176781002636,
+        "recall": 0.8888888888888888
+      }
+    },
+    {
+      "concept_name": "train",
+      "concept_index_80": 6,
+      "category_index_91": 7,
+      "threshold": 0.07821229994595648,
+      "train_metrics": {
+        "accuracy": 0.99096,
+        "balanced_accuracy": 0.9800975461498087,
+        "f1": 0.8871128871128872,
+        "precision": 0.8184331797235023,
+        "recall": 0.9683751363140676
+      },
+      "val_metrics": {
+        "accuracy": 0.9857142857142858,
+        "balanced_accuracy": 0.9712756572817809,
+        "f1": 0.8571428571428571,
+        "precision": 0.7772020725388601,
+        "recall": 0.9554140127388535
+      }
+    },
+    {
+      "concept_name": "truck",
+      "concept_index_80": 7,
+      "category_index_91": 8,
+      "threshold": 0.044839936709833994,
+      "train_metrics": {
+        "accuracy": 0.7946,
+        "balanced_accuracy": 0.8076364692218351,
+        "f1": 0.42413367724571044,
+        "precision": 0.28560640386648545,
+        "recall": 0.8236062717770035
+      },
+      "val_metrics": {
+        "accuracy": 0.7988571428571428,
+        "balanced_accuracy": 0.803076923076923,
+        "f1": 0.36462093862815886,
+        "precision": 0.23543123543123542,
+        "recall": 0.808
+      }
+    },
+    {
+      "concept_name": "boat",
+      "concept_index_80": 8,
+      "category_index_91": 9,
+      "threshold": 0.05491634294062196,
+      "train_metrics": {
+        "accuracy": 0.94556,
+        "balanced_accuracy": 0.9118614177064494,
+        "f1": 0.3855530474040632,
+        "precision": 0.24710648148148148,
+        "recall": 0.8767967145790554
+      },
+      "val_metrics": {
+        "accuracy": 0.9597142857142857,
+        "balanced_accuracy": 0.9417422461090583,
+        "f1": 0.45977011494252873,
+        "precision": 0.30612244897959184,
+        "recall": 0.9230769230769231
+      }
+    },
+    {
+      "concept_name": "traffic light",
+      "concept_index_80": 9,
+      "category_index_91": 10,
+      "threshold": 0.03995348995398425,
+      "train_metrics": {
+        "accuracy": 0.85072,
+        "balanced_accuracy": 0.8469581805236502,
+        "f1": 0.4776035834266517,
+        "precision": 0.3332682164485251,
+        "recall": 0.8424691358024692
+      },
+      "val_metrics": {
+        "accuracy": 0.8394285714285714,
+        "balanced_accuracy": 0.8682128227157728,
+        "f1": 0.37969094922737306,
+        "precision": 0.24055944055944056,
+        "recall": 0.900523560209424
+      }
+    },
+    {
+      "concept_name": "fire hydrant",
+      "concept_index_80": 10,
+      "category_index_91": 11,
+      "threshold": 0.033492234940519325,
+      "train_metrics": {
+        "accuracy": 0.84992,
+        "balanced_accuracy": 0.861008170554505,
+        "f1": 0.13548387096774195,
+        "precision": 0.07344491631276542,
+        "recall": 0.8724035608308606
+      },
+      "val_metrics": {
+        "accuracy": 0.8311428571428572,
+        "balanced_accuracy": 0.8767979739150386,
+        "f1": 0.17110799438990182,
+        "precision": 0.09428129829984544,
+        "recall": 0.9242424242424242
+      }
+    },
+    {
+      "concept_name": "stop sign",
+      "concept_index_80": 11,
+      "category_index_91": 13,
+      "threshold": 0.04662018427569306,
+      "train_metrics": {
+        "accuracy": 0.84364,
+        "balanced_accuracy": 0.8410620511847142,
+        "f1": 0.12334604171338866,
+        "precision": 0.06656983781166788,
+        "recall": 0.8384146341463414
+      },
+      "val_metrics": {
+        "accuracy": 0.844,
+        "balanced_accuracy": 0.8907149066523161,
+        "f1": 0.14420062695924765,
+        "precision": 0.07809847198641766,
+        "recall": 0.9387755102040817
+      }
+    },
+    {
+      "concept_name": "parking meter",
+      "concept_index_80": 12,
+      "category_index_91": 14,
+      "threshold": 0.03829396765432759,
+      "train_metrics": {
+        "accuracy": 0.82232,
+        "balanced_accuracy": 0.8782324728180251,
+        "f1": 0.0664144598570828,
+        "precision": 0.034430159076051424,
+        "recall": 0.9349112426035503
+      },
+      "val_metrics": {
+        "accuracy": 0.8114285714285714,
+        "balanced_accuracy": 0.8569170254512316,
+        "f1": 0.0782122905027933,
+        "precision": 0.040875912408759124,
+        "recall": 0.9032258064516129
+      }
+    },
+    {
+      "concept_name": "bench",
+      "concept_index_80": 13,
+      "category_index_91": 15,
+      "threshold": 0.04261298821063224,
+      "train_metrics": {
+        "accuracy": 0.72284,
+        "balanced_accuracy": 0.6840847179059604,
+        "f1": 0.15920398009950248,
+        "precision": 0.09087131181604101,
+        "recall": 0.6418786692759295
+      },
+      "val_metrics": {
+        "accuracy": 0.698,
+        "balanced_accuracy": 0.7309988912294176,
+        "f1": 0.18754803996925443,
+        "precision": 0.10683012259194395,
+        "recall": 0.7672955974842768
+      }
+    },
+    {
+      "concept_name": "bird",
+      "concept_index_80": 14,
+      "category_index_91": 16,
+      "threshold": 0.04572094996312338,
+      "train_metrics": {
+        "accuracy": 0.917,
+        "balanced_accuracy": 0.8173573183718201,
+        "f1": 0.26077662985393657,
+        "precision": 0.15954664341761116,
+        "recall": 0.7134502923976608
+      },
+      "val_metrics": {
+        "accuracy": 0.9257142857142857,
+        "balanced_accuracy": 0.8749215536572984,
+        "f1": 0.3157894736842105,
+        "precision": 0.19543973941368079,
+        "recall": 0.821917808219178
+      }
+    },
+    {
+      "concept_name": "cat",
+      "concept_index_80": 15,
+      "category_index_91": 17,
+      "threshold": 0.059512859714294014,
+      "train_metrics": {
+        "accuracy": 0.97836,
+        "balanced_accuracy": 0.9501353275567145,
+        "f1": 0.71866874674987,
+        "precision": 0.5895904436860068,
+        "recall": 0.9201065246338216
+      },
+      "val_metrics": {
+        "accuracy": 0.9842857142857143,
+        "balanced_accuracy": 0.9704949429233587,
+        "f1": 0.7970479704797048,
+        "precision": 0.6835443037974683,
+        "recall": 0.9557522123893806
+      }
+    },
+    {
+      "concept_name": "dog",
+      "concept_index_80": 16,
+      "category_index_91": 18,
+      "threshold": 0.05761066053756969,
+      "train_metrics": {
+        "accuracy": 0.95496,
+        "balanced_accuracy": 0.9050675385957281,
+        "f1": 0.7290664100096247,
+        "precision": 0.6400506970849176,
+        "recall": 0.8468418110676356
+      },
+      "val_metrics": {
+        "accuracy": 0.97,
+        "balanced_accuracy": 0.9333875692613203,
+        "f1": 0.7505938242280285,
+        "precision": 0.6475409836065574,
+        "recall": 0.8926553672316384
+      }
+    },
+    {
+      "concept_name": "horse",
+      "concept_index_80": 17,
+      "category_index_91": 19,
+      "threshold": 0.05893001545646147,
+      "train_metrics": {
+        "accuracy": 0.95292,
+        "balanced_accuracy": 0.9291919569530251,
+        "f1": 0.41471904525111886,
+        "precision": 0.26903225806451614,
+        "recall": 0.9045553145336226
+      },
+      "val_metrics": {
+        "accuracy": 0.9788571428571429,
+        "balanced_accuracy": 0.9435523114355231,
+        "f1": 0.6476190476190476,
+        "precision": 0.5037037037037037,
+        "recall": 0.9066666666666666
+      }
+    },
+    {
+      "concept_name": "sheep",
+      "concept_index_80": 18,
+      "category_index_91": 20,
+      "threshold": 0.07697870370321619,
+      "train_metrics": {
+        "accuracy": 0.9798,
+        "balanced_accuracy": 0.9748968148061214,
+        "f1": 0.8435079020762318,
+        "precision": 0.7465715852989577,
+        "recall": 0.9693732193732194
+      },
+      "val_metrics": {
+        "accuracy": 0.9905714285714285,
+        "balanced_accuracy": 0.9624515503875969,
+        "f1": 0.7724137931034483,
+        "precision": 0.6588235294117647,
+        "recall": 0.9333333333333333
+      }
+    },
+    {
+      "concept_name": "cow",
+      "concept_index_80": 19,
+      "category_index_91": 21,
+      "threshold": 0.06753248936367895,
+      "train_metrics": {
+        "accuracy": 0.97052,
+        "balanced_accuracy": 0.9573394158558521,
+        "f1": 0.813747788728835,
+        "precision": 0.7161921708185054,
+        "recall": 0.9420713867758923
+      },
+      "val_metrics": {
+        "accuracy": 0.9882857142857143,
+        "balanced_accuracy": 0.9642459575561233,
+        "f1": 0.7897435897435897,
+        "precision": 0.6814159292035398,
+        "recall": 0.9390243902439024
+      }
+    },
+    {
+      "concept_name": "elephant",
+      "concept_index_80": 20,
+      "category_index_91": 22,
+      "threshold": 0.07417997381909339,
+      "train_metrics": {
+        "accuracy": 0.99432,
+        "balanced_accuracy": 0.9893372655806635,
+        "f1": 0.9593589009730967,
+        "precision": 0.9363128491620112,
+        "recall": 0.9835680751173709
+      },
+      "val_metrics": {
+        "accuracy": 0.9974285714285714,
+        "balanced_accuracy": 0.9867808874109806,
+        "f1": 0.9467455621301775,
+        "precision": 0.9195402298850575,
+        "recall": 0.975609756097561
+      }
+    },
+    {
+      "concept_name": "bear",
+      "concept_index_80": 21,
+      "category_index_91": 23,
+      "threshold": 0.08132362980880814,
+      "train_metrics": {
+        "accuracy": 0.98584,
+        "balanced_accuracy": 0.9799512368223999,
+        "f1": 0.2976190476190476,
+        "precision": 0.1756440281030445,
+        "recall": 0.974025974025974
+      },
+      "val_metrics": {
+        "accuracy": 0.9842857142857143,
+        "balanced_accuracy": 0.9920999712726228,
+        "f1": 0.40860215053763443,
+        "precision": 0.25675675675675674,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "zebra",
+      "concept_index_80": 22,
+      "category_index_91": 24,
+      "threshold": 0.07508702394001945,
+      "train_metrics": {
+        "accuracy": 0.9924,
+        "balanced_accuracy": 0.987511985331488,
+        "f1": 0.703125,
+        "precision": 0.5474452554744526,
+        "recall": 0.982532751091703
+      },
+      "val_metrics": {
+        "accuracy": 0.9968571428571429,
+        "balanced_accuracy": 0.9716735216302066,
+        "f1": 0.8641975308641975,
+        "precision": 0.7954545454545454,
+        "recall": 0.9459459459459459
+      }
+    },
+    {
+      "concept_name": "giraffe",
+      "concept_index_80": 23,
+      "category_index_91": 25,
+      "threshold": 0.07676765967705446,
+      "train_metrics": {
+        "accuracy": 0.99136,
+        "balanced_accuracy": 0.988914675413917,
+        "f1": 0.6687116564417178,
+        "precision": 0.505800464037123,
+        "recall": 0.9864253393665159
+      },
+      "val_metrics": {
+        "accuracy": 0.9948571428571429,
+        "balanced_accuracy": 0.9974003466204506,
+        "f1": 0.8085106382978723,
+        "precision": 0.6785714285714286,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "backpack",
+      "concept_index_80": 24,
+      "category_index_91": 27,
+      "threshold": 0.025529912357519058,
+      "train_metrics": {
+        "accuracy": 0.72604,
+        "balanced_accuracy": 0.7031153491694853,
+        "f1": 0.20793338730195443,
+        "precision": 0.12281420765027322,
+        "recall": 0.6774679728711379
+      },
+      "val_metrics": {
+        "accuracy": 0.7034285714285714,
+        "balanced_accuracy": 0.6896240601503759,
+        "f1": 0.18524332810047095,
+        "precision": 0.10737033666969972,
+        "recall": 0.6742857142857143
+      }
+    },
+    {
+      "concept_name": "umbrella",
+      "concept_index_80": 25,
+      "category_index_91": 28,
+      "threshold": 0.04650760210587648,
+      "train_metrics": {
+        "accuracy": 0.86368,
+        "balanced_accuracy": 0.8307107209547233,
+        "f1": 0.25654450261780104,
+        "precision": 0.152925877763329,
+        "recall": 0.7956698240866035
+      },
+      "val_metrics": {
+        "accuracy": 0.858,
+        "balanced_accuracy": 0.8202410994208291,
+        "f1": 0.28489208633093527,
+        "precision": 0.1742957746478873,
+        "recall": 0.7795275590551181
+      }
+    },
+    {
+      "concept_name": "handbag",
+      "concept_index_80": 26,
+      "category_index_91": 31,
+      "threshold": 0.013768080823526596,
+      "train_metrics": {
+        "accuracy": 0.67568,
+        "balanced_accuracy": 0.6913937285245544,
+        "f1": 0.22942406386618514,
+        "precision": 0.13683255866681782,
+        "recall": 0.7095825984714874
+      },
+      "val_metrics": {
+        "accuracy": 0.6451428571428571,
+        "balanced_accuracy": 0.6903321666524492,
+        "f1": 0.22375,
+        "precision": 0.13171449595290655,
+        "recall": 0.7427385892116183
+      }
+    },
+    {
+      "concept_name": "tie",
+      "concept_index_80": 27,
+      "category_index_91": 32,
+      "threshold": 0.042291085801287015,
+      "train_metrics": {
+        "accuracy": 0.86048,
+        "balanced_accuracy": 0.7429378553643589,
+        "f1": 0.14046328240512568,
+        "precision": 0.0791886635176438,
+        "recall": 0.6209150326797386
+      },
+      "val_metrics": {
+        "accuracy": 0.8397142857142857,
+        "balanced_accuracy": 0.8193706975175223,
+        "f1": 0.2109704641350211,
+        "precision": 0.12155591572123177,
+        "recall": 0.7978723404255319
+      }
+    },
+    {
+      "concept_name": "suitcase",
+      "concept_index_80": 28,
+      "category_index_91": 33,
+      "threshold": 0.046353471721102574,
+      "train_metrics": {
+        "accuracy": 0.90584,
+        "balanced_accuracy": 0.8096275247061493,
+        "f1": 0.18377253814147018,
+        "precision": 0.10553564317005178,
+        "recall": 0.710455764075067
+      },
+      "val_metrics": {
+        "accuracy": 0.8985714285714286,
+        "balanced_accuracy": 0.8240997457477439,
+        "f1": 0.2299349240780911,
+        "precision": 0.1358974358974359,
+        "recall": 0.7464788732394366
+      }
+    },
+    {
+      "concept_name": "frisbee",
+      "concept_index_80": 29,
+      "category_index_91": 34,
+      "threshold": 0.07488410604860118,
+      "train_metrics": {
+        "accuracy": 0.97644,
+        "balanced_accuracy": 0.9755333069694018,
+        "f1": 0.5103906899418121,
+        "precision": 0.34572072072072074,
+        "recall": 0.9746031746031746
+      },
+      "val_metrics": {
+        "accuracy": 0.9694285714285714,
+        "balanced_accuracy": 0.9647826086956521,
+        "f1": 0.4729064039408867,
+        "precision": 0.3137254901960784,
+        "recall": 0.96
+      }
+    },
+    {
+      "concept_name": "skis",
+      "concept_index_80": 30,
+      "category_index_91": 35,
+      "threshold": 0.07604145008570445,
+      "train_metrics": {
+        "accuracy": 0.99156,
+        "balanced_accuracy": 0.9859252862135959,
+        "f1": 0.6523887973640856,
+        "precision": 0.4888888888888889,
+        "recall": 0.9801980198019802
+      },
+      "val_metrics": {
+        "accuracy": 0.9934285714285714,
+        "balanced_accuracy": 0.996675339693553,
+        "f1": 0.780952380952381,
+        "precision": 0.640625,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "snowboard",
+      "concept_index_80": 31,
+      "category_index_91": 36,
+      "threshold": 0.07681795806140604,
+      "train_metrics": {
+        "accuracy": 0.98336,
+        "balanced_accuracy": 0.9658997056687859,
+        "f1": 0.34591194968553457,
+        "precision": 0.21153846153846154,
+        "recall": 0.9482758620689655
+      },
+      "val_metrics": {
+        "accuracy": 0.9791428571428571,
+        "balanced_accuracy": 0.9539586919104992,
+        "f1": 0.26262626262626265,
+        "precision": 0.15294117647058825,
+        "recall": 0.9285714285714286
+      }
+    },
+    {
+      "concept_name": "sports ball",
+      "concept_index_80": 32,
+      "category_index_91": 37,
+      "threshold": 0.038674787224414114,
+      "train_metrics": {
+        "accuracy": 0.92496,
+        "balanced_accuracy": 0.9161301752491007,
+        "f1": 0.25555555555555554,
+        "precision": 0.14872979214780602,
+        "recall": 0.9070422535211268
+      },
+      "val_metrics": {
+        "accuracy": 0.9031428571428571,
+        "balanced_accuracy": 0.9194864678783239,
+        "f1": 0.3802559414990859,
+        "precision": 0.23853211009174313,
+        "recall": 0.9369369369369369
+      }
+    },
+    {
+      "concept_name": "kite",
+      "concept_index_80": 33,
+      "category_index_91": 38,
+      "threshold": 0.07431646729100921,
+      "train_metrics": {
+        "accuracy": 0.97784,
+        "balanced_accuracy": 0.9790366647912297,
+        "f1": 0.5182608695652174,
+        "precision": 0.35224586288416077,
+        "recall": 0.9802631578947368
+      },
+      "val_metrics": {
+        "accuracy": 0.9754285714285714,
+        "balanced_accuracy": 0.9875506658946149,
+        "f1": 0.5168539325842697,
+        "precision": 0.3484848484848485,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "baseball bat",
+      "concept_index_80": 34,
+      "category_index_91": 39,
+      "threshold": 0.055594785105369846,
+      "train_metrics": {
+        "accuracy": 0.99268,
+        "balanced_accuracy": 0.9768303586577305,
+        "f1": 0.6163522012578616,
+        "precision": 0.4537037037037037,
+        "recall": 0.9607843137254902
+      },
+      "val_metrics": {
+        "accuracy": 0.9854285714285714,
+        "balanced_accuracy": 0.976482393375886,
+        "f1": 0.6982248520710059,
+        "precision": 0.5462962962962963,
+        "recall": 0.9672131147540983
+      }
+    },
+    {
+      "concept_name": "baseball glove",
+      "concept_index_80": 35,
+      "category_index_91": 40,
+      "threshold": 0.04903114009237958,
+      "train_metrics": {
+        "accuracy": 0.9938,
+        "balanced_accuracy": 0.9763097950428923,
+        "f1": 0.6764091858037579,
+        "precision": 0.5225806451612903,
+        "recall": 0.9585798816568047
+      },
+      "val_metrics": {
+        "accuracy": 0.9882857142857143,
+        "balanced_accuracy": 0.9940441603718768,
+        "f1": 0.7388535031847133,
+        "precision": 0.5858585858585859,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "skateboard",
+      "concept_index_80": 36,
+      "category_index_91": 41,
+      "threshold": 0.0731555969418887,
+      "train_metrics": {
+        "accuracy": 0.9864,
+        "balanced_accuracy": 0.9705751729767951,
+        "f1": 0.7199341021416804,
+        "precision": 0.578042328042328,
+        "recall": 0.9541484716157205
+      },
+      "val_metrics": {
+        "accuracy": 0.994,
+        "balanced_accuracy": 0.9835292659820682,
+        "f1": 0.8711656441717791,
+        "precision": 0.7888888888888889,
+        "recall": 0.9726027397260274
+      }
+    },
+    {
+      "concept_name": "surfboard",
+      "concept_index_80": 37,
+      "category_index_91": 42,
+      "threshold": 0.06326611623735372,
+      "train_metrics": {
+        "accuracy": 0.98772,
+        "balanced_accuracy": 0.9850607447180204,
+        "f1": 0.9190187285676602,
+        "precision": 0.8636588993554785,
+        "recall": 0.9819616685456595
+      },
+      "val_metrics": {
+        "accuracy": 0.9842857142857143,
+        "balanced_accuracy": 0.9788790879184674,
+        "f1": 0.8396501457725948,
+        "precision": 0.7384615384615385,
+        "recall": 0.972972972972973
+      }
+    },
+    {
+      "concept_name": "tennis racket",
+      "concept_index_80": 38,
+      "category_index_91": 43,
+      "threshold": 0.06537000100335522,
+      "train_metrics": {
+        "accuracy": 0.99896,
+        "balanced_accuracy": 0.9748017844564829,
+        "f1": 0.9362745098039216,
+        "precision": 0.9227053140096618,
+        "recall": 0.9502487562189055
+      },
+      "val_metrics": {
+        "accuracy": 0.9985714285714286,
+        "balanced_accuracy": 0.9897546422924672,
+        "f1": 0.975609756097561,
+        "precision": 0.970873786407767,
+        "recall": 0.9803921568627451
+      }
+    },
+    {
+      "concept_name": "bottle",
+      "concept_index_80": 39,
+      "category_index_91": 44,
+      "threshold": 0.02823480923393208,
+      "train_metrics": {
+        "accuracy": 0.70572,
+        "balanced_accuracy": 0.7514384021095761,
+        "f1": 0.3458700097803859,
+        "precision": 0.22002262443438914,
+        "recall": 0.8080598255089323
+      },
+      "val_metrics": {
+        "accuracy": 0.642,
+        "balanced_accuracy": 0.7019023400084033,
+        "f1": 0.3201302224633749,
+        "precision": 0.20150273224043716,
+        "recall": 0.7783641160949868
+      }
+    },
+    {
+      "concept_name": "wine glass",
+      "concept_index_80": 40,
+      "category_index_91": 46,
+      "threshold": 0.02268269078018431,
+      "train_metrics": {
+        "accuracy": 0.88916,
+        "balanced_accuracy": 0.8432338638475638,
+        "f1": 0.28674388674388673,
+        "precision": 0.17493718592964824,
+        "recall": 0.7945791726105563
+      },
+      "val_metrics": {
+        "accuracy": 0.8588571428571429,
+        "balanced_accuracy": 0.855987951390091,
+        "f1": 0.26047904191616766,
+        "precision": 0.15371024734982333,
+        "recall": 0.8529411764705882
+      }
+    },
+    {
+      "concept_name": "cup",
+      "concept_index_80": 41,
+      "category_index_91": 47,
+      "threshold": 0.03772274666057082,
+      "train_metrics": {
+        "accuracy": 0.70408,
+        "balanced_accuracy": 0.7220059227751725,
+        "f1": 0.38216134959078,
+        "precision": 0.25690545699528405,
+        "recall": 0.7457627118644068
+      },
+      "val_metrics": {
+        "accuracy": 0.6271428571428571,
+        "balanced_accuracy": 0.6791862478357655,
+        "f1": 0.30842607313195547,
+        "precision": 0.19438877755511022,
+        "recall": 0.7461538461538462
+      }
+    },
+    {
+      "concept_name": "fork",
+      "concept_index_80": 42,
+      "category_index_91": 48,
+      "threshold": 0.05316764924055588,
+      "train_metrics": {
+        "accuracy": 0.86264,
+        "balanced_accuracy": 0.8940885020258433,
+        "f1": 0.37744742567077594,
+        "precision": 0.23686006825938566,
+        "recall": 0.928635147190009
+      },
+      "val_metrics": {
+        "accuracy": 0.8545714285714285,
+        "balanced_accuracy": 0.8820119605511646,
+        "f1": 0.3276089828269485,
+        "precision": 0.1996779388083736,
+        "recall": 0.9117647058823529
+      }
+    },
+    {
+      "concept_name": "knife",
+      "concept_index_80": 43,
+      "category_index_91": 49,
+      "threshold": 0.03769038934148623,
+      "train_metrics": {
+        "accuracy": 0.77304,
+        "balanced_accuracy": 0.8018916309122264,
+        "f1": 0.28249873545776427,
+        "precision": 0.17004110214644544,
+        "recall": 0.8342046303211351
+      },
+      "val_metrics": {
+        "accuracy": 0.7314285714285714,
+        "balanced_accuracy": 0.7670471556886227,
+        "f1": 0.21535893155258765,
+        "precision": 0.12427745664739884,
+        "recall": 0.80625
+      }
+    },
+    {
+      "concept_name": "spoon",
+      "concept_index_80": 44,
+      "category_index_91": 50,
+      "threshold": 0.04038177552317569,
+      "train_metrics": {
+        "accuracy": 0.83512,
+        "balanced_accuracy": 0.871314452945928,
+        "f1": 0.3055929919137466,
+        "precision": 0.18360323886639676,
+        "recall": 0.9106425702811245
+      },
+      "val_metrics": {
+        "accuracy": 0.8037142857142857,
+        "balanced_accuracy": 0.8558475552979938,
+        "f1": 0.26680896478121663,
+        "precision": 0.15625,
+        "recall": 0.9124087591240876
+      }
+    },
+    {
+      "concept_name": "bowl",
+      "concept_index_80": 45,
+      "category_index_91": 51,
+      "threshold": 0.03732309921948848,
+      "train_metrics": {
+        "accuracy": 0.75096,
+        "balanced_accuracy": 0.7873734118582307,
+        "f1": 0.3553530751708428,
+        "precision": 0.22599762939549586,
+        "recall": 0.8309927360774818
+      },
+      "val_metrics": {
+        "accuracy": 0.71,
+        "balanced_accuracy": 0.7502778877333558,
+        "f1": 0.3309162821357943,
+        "precision": 0.2086450540315877,
+        "recall": 0.7993630573248408
+      }
+    },
+    {
+      "concept_name": "banana",
+      "concept_index_80": 46,
+      "category_index_91": 52,
+      "threshold": 0.04191802663052965,
+      "train_metrics": {
+        "accuracy": 0.919,
+        "balanced_accuracy": 0.8482824134787872,
+        "f1": 0.19738406658739596,
+        "precision": 0.11307901907356949,
+        "recall": 0.7757009345794392
+      },
+      "val_metrics": {
+        "accuracy": 0.9131428571428571,
+        "balanced_accuracy": 0.8447688564476885,
+        "f1": 0.2761904761904762,
+        "precision": 0.1681159420289855,
+        "recall": 0.7733333333333333
+      }
+    },
+    {
+      "concept_name": "apple",
+      "concept_index_80": 47,
+      "category_index_91": 53,
+      "threshold": 0.040503785178393786,
+      "train_metrics": {
+        "accuracy": 0.89324,
+        "balanced_accuracy": 0.7831027047926421,
+        "f1": 0.10884808013355593,
+        "precision": 0.0592296511627907,
+        "recall": 0.6707818930041153
+      },
+      "val_metrics": {
+        "accuracy": 0.8597142857142858,
+        "balanced_accuracy": 0.7756376949074979,
+        "f1": 0.14608695652173914,
+        "precision": 0.08171206225680934,
+        "recall": 0.6885245901639344
+      }
+    },
+    {
+      "concept_name": "sandwich",
+      "concept_index_80": 48,
+      "category_index_91": 54,
+      "threshold": 0.04996246928890387,
+      "train_metrics": {
+        "accuracy": 0.91536,
+        "balanced_accuracy": 0.9301026263405915,
+        "f1": 0.2554539057002111,
+        "precision": 0.14768104149715217,
+        "recall": 0.9453125
+      },
+      "val_metrics": {
+        "accuracy": 0.9154285714285715,
+        "balanced_accuracy": 0.944659293201752,
+        "f1": 0.34801762114537443,
+        "precision": 0.21179624664879357,
+        "recall": 0.9753086419753086
+      }
+    },
+    {
+      "concept_name": "orange",
+      "concept_index_80": 49,
+      "category_index_91": 55,
+      "threshold": 0.043137854289912986,
+      "train_metrics": {
+        "accuracy": 0.86924,
+        "balanced_accuracy": 0.7788933184634808,
+        "f1": 0.10118229309870773,
+        "precision": 0.05461561294152568,
+        "recall": 0.6865671641791045
+      },
+      "val_metrics": {
+        "accuracy": 0.854,
+        "balanced_accuracy": 0.8231367195481956,
+        "f1": 0.17179902755267423,
+        "precision": 0.09636363636363636,
+        "recall": 0.7910447761194029
+      }
+    },
+    {
+      "concept_name": "broccoli",
+      "concept_index_80": 50,
+      "category_index_91": 56,
+      "threshold": 0.03067066838483294,
+      "train_metrics": {
+        "accuracy": 0.86048,
+        "balanced_accuracy": 0.8927315588449914,
+        "f1": 0.11382113821138211,
+        "precision": 0.06063887384948565,
+        "recall": 0.9256198347107438
+      },
+      "val_metrics": {
+        "accuracy": 0.9028571428571428,
+        "balanced_accuracy": 0.9404813634607956,
+        "f1": 0.21658986175115208,
+        "precision": 0.12176165803108809,
+        "recall": 0.9791666666666666
+      }
+    },
+    {
+      "concept_name": "carrot",
+      "concept_index_80": 51,
+      "category_index_91": 57,
+      "threshold": 0.03792234509436783,
+      "train_metrics": {
+        "accuracy": 0.883,
+        "balanced_accuracy": 0.8555854151827842,
+        "f1": 0.128686327077748,
+        "precision": 0.06976744186046512,
+        "recall": 0.8275862068965517
+      },
+      "val_metrics": {
+        "accuracy": 0.8848571428571429,
+        "balanced_accuracy": 0.8412706089722921,
+        "f1": 0.17586912065439672,
+        "precision": 0.09885057471264368,
+        "recall": 0.7962962962962963
+      }
+    },
+    {
+      "concept_name": "hot dog",
+      "concept_index_80": 52,
+      "category_index_91": 58,
+      "threshold": 0.056393614751781396,
+      "train_metrics": {
+        "accuracy": 0.94164,
+        "balanced_accuracy": 0.9141485223799846,
+        "f1": 0.13821618428824572,
+        "precision": 0.07495195387572069,
+        "recall": 0.8863636363636364
+      },
+      "val_metrics": {
+        "accuracy": 0.9408571428571428,
+        "balanced_accuracy": 0.920664739884393,
+        "f1": 0.25806451612903225,
+        "precision": 0.1506276150627615,
+        "recall": 0.9
+      }
+    },
+    {
+      "concept_name": "pizza",
+      "concept_index_80": 53,
+      "category_index_91": 59,
+      "threshold": 0.060230181248250136,
+      "train_metrics": {
+        "accuracy": 0.97732,
+        "balanced_accuracy": 0.9775029098145228,
+        "f1": 0.8638655462184874,
+        "precision": 0.7737634408602151,
+        "recall": 0.9777173913043479
+      },
+      "val_metrics": {
+        "accuracy": 0.9657142857142857,
+        "balanced_accuracy": 0.9540062215504665,
+        "f1": 0.7058823529411765,
+        "precision": 0.5647058823529412,
+        "recall": 0.9411764705882353
+      }
+    },
+    {
+      "concept_name": "donut",
+      "concept_index_80": 54,
+      "category_index_91": 60,
+      "threshold": 0.046058150698880626,
+      "train_metrics": {
+        "accuracy": 0.89896,
+        "balanced_accuracy": 0.9169127217082083,
+        "f1": 0.12047353760445682,
+        "precision": 0.06438407145515444,
+        "recall": 0.9351351351351351
+      },
+      "val_metrics": {
+        "accuracy": 0.8782857142857143,
+        "balanced_accuracy": 0.8948610026815111,
+        "f1": 0.12704918032786885,
+        "precision": 0.06828193832599119,
+        "recall": 0.9117647058823529
+      }
+    },
+    {
+      "concept_name": "cake",
+      "concept_index_80": 55,
+      "category_index_91": 61,
+      "threshold": 0.04985873356371938,
+      "train_metrics": {
+        "accuracy": 0.91532,
+        "balanced_accuracy": 0.9191349163906792,
+        "f1": 0.2600489339391821,
+        "precision": 0.15134255492270138,
+        "recall": 0.9230769230769231
+      },
+      "val_metrics": {
+        "accuracy": 0.9197142857142857,
+        "balanced_accuracy": 0.9390746631264126,
+        "f1": 0.4033970276008493,
+        "precision": 0.2553763440860215,
+        "recall": 0.9595959595959596
+      }
+    },
+    {
+      "concept_name": "chair",
+      "concept_index_80": 56,
+      "category_index_91": 62,
+      "threshold": 0.027063672544662368,
+      "train_metrics": {
+        "accuracy": 0.76288,
+        "balanced_accuracy": 0.7537839395450336,
+        "f1": 0.41038392679530533,
+        "precision": 0.2836128677481441,
+        "recall": 0.7420863309352518
+      },
+      "val_metrics": {
+        "accuracy": 0.7025714285714286,
+        "balanced_accuracy": 0.6984648694088208,
+        "f1": 0.4251794588625069,
+        "precision": 0.30677290836653387,
+        "recall": 0.6924460431654677
+      }
+    },
+    {
+      "concept_name": "couch",
+      "concept_index_80": 57,
+      "category_index_91": 63,
+      "threshold": 0.05912051019902698,
+      "train_metrics": {
+        "accuracy": 0.93336,
+        "balanced_accuracy": 0.9187524057190244,
+        "f1": 0.6343283582089553,
+        "precision": 0.48916723087339203,
+        "recall": 0.9019975031210986
+      },
+      "val_metrics": {
+        "accuracy": 0.91,
+        "balanced_accuracy": 0.9194031187912708,
+        "f1": 0.5023696682464455,
+        "precision": 0.34415584415584416,
+        "recall": 0.9298245614035088
+      }
+    },
+    {
+      "concept_name": "potted plant",
+      "concept_index_80": 58,
+      "category_index_91": 64,
+      "threshold": 0.02108117494590296,
+      "train_metrics": {
+        "accuracy": 0.798,
+        "balanced_accuracy": 0.761614924356332,
+        "f1": 0.2254601226993865,
+        "precision": 0.13358778625954199,
+        "recall": 0.7220039292730844
+      },
+      "val_metrics": {
+        "accuracy": 0.7491428571428571,
+        "balanced_accuracy": 0.7568334772907219,
+        "f1": 0.18703703703703703,
+        "precision": 0.10654008438818566,
+        "recall": 0.7651515151515151
+      }
+    },
+    {
+      "concept_name": "bed",
+      "concept_index_80": 59,
+      "category_index_91": 65,
+      "threshold": 0.051012074571095384,
+      "train_metrics": {
+        "accuracy": 0.94016,
+        "balanced_accuracy": 0.9379321574687707,
+        "f1": 0.3977455716586151,
+        "precision": 0.25255623721881393,
+        "recall": 0.9356060606060606
+      },
+      "val_metrics": {
+        "accuracy": 0.9431428571428572,
+        "balanced_accuracy": 0.9459771562946167,
+        "f1": 0.4831168831168831,
+        "precision": 0.3240418118466899,
+        "recall": 0.9489795918367347
+      }
+    },
+    {
+      "concept_name": "dining table",
+      "concept_index_80": 60,
+      "category_index_91": 67,
+      "threshold": 0.015324595964743282,
+      "train_metrics": {
+        "accuracy": 0.84856,
+        "balanced_accuracy": 0.8843078664820281,
+        "f1": 0.6111339359079704,
+        "precision": 0.45454545454545453,
+        "recall": 0.932309620808524
+      },
+      "val_metrics": {
+        "accuracy": 0.8037142857142857,
+        "balanced_accuracy": 0.8412213051442845,
+        "f1": 0.5342372881355932,
+        "precision": 0.3814133591481123,
+        "recall": 0.8914027149321267
+      }
+    },
+    {
+      "concept_name": "toilet",
+      "concept_index_80": 61,
+      "category_index_91": 70,
+      "threshold": 0.06571927777153695,
+      "train_metrics": {
+        "accuracy": 0.99104,
+        "balanced_accuracy": 0.9877419778532169,
+        "f1": 0.6923076923076923,
+        "precision": 0.5338983050847458,
+        "recall": 0.984375
+      },
+      "val_metrics": {
+        "accuracy": 0.9842857142857143,
+        "balanced_accuracy": 0.9919614147909968,
+        "f1": 0.7417840375586855,
+        "precision": 0.5895522388059702,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "tv",
+      "concept_index_80": 62,
+      "category_index_91": 72,
+      "threshold": 0.0475256009576077,
+      "train_metrics": {
+        "accuracy": 0.9078,
+        "balanced_accuracy": 0.908740169441626,
+        "f1": 0.39612260937909355,
+        "precision": 0.2531815137307435,
+        "recall": 0.9097472924187726
+      },
+      "val_metrics": {
+        "accuracy": 0.8788571428571429,
+        "balanced_accuracy": 0.8966295385505569,
+        "f1": 0.4011299435028249,
+        "precision": 0.25678119349005424,
+        "recall": 0.9161290322580645
+      }
+    },
+    {
+      "concept_name": "laptop",
+      "concept_index_80": 63,
+      "category_index_91": 73,
+      "threshold": 0.03931478932051956,
+      "train_metrics": {
+        "accuracy": 0.93492,
+        "balanced_accuracy": 0.9331139960956056,
+        "f1": 0.3811335108406238,
+        "precision": 0.23959827833572453,
+        "recall": 0.9312267657992565
+      },
+      "val_metrics": {
+        "accuracy": 0.9125714285714286,
+        "balanced_accuracy": 0.9040063776905882,
+        "f1": 0.4375,
+        "precision": 0.2895377128953771,
+        "recall": 0.8947368421052632
+      }
+    },
+    {
+      "concept_name": "mouse",
+      "concept_index_80": 64,
+      "category_index_91": 74,
+      "threshold": 0.04065380745636438,
+      "train_metrics": {
+        "accuracy": 0.88728,
+        "balanced_accuracy": 0.8723734824244245,
+        "f1": 0.13927916921197311,
+        "precision": 0.07579787234042554,
+        "recall": 0.8571428571428571
+      },
+      "val_metrics": {
+        "accuracy": 0.8745714285714286,
+        "balanced_accuracy": 0.9044784101784609,
+        "f1": 0.209009009009009,
+        "precision": 0.11764705882352941,
+        "recall": 0.9354838709677419
+      }
+    },
+    {
+      "concept_name": "remote",
+      "concept_index_80": 65,
+      "category_index_91": 75,
+      "threshold": 0.05272127717793107,
+      "train_metrics": {
+        "accuracy": 0.89576,
+        "balanced_accuracy": 0.8880655066530194,
+        "f1": 0.2797125483692648,
+        "precision": 0.16628327308577062,
+        "recall": 0.88
+      },
+      "val_metrics": {
+        "accuracy": 0.8814285714285715,
+        "balanced_accuracy": 0.8624288867472876,
+        "f1": 0.3163097199341021,
+        "precision": 0.1947261663286004,
+        "recall": 0.8421052631578947
+      }
+    },
+    {
+      "concept_name": "keyboard",
+      "concept_index_80": 66,
+      "category_index_91": 76,
+      "threshold": 0.04407007085954498,
+      "train_metrics": {
+        "accuracy": 0.94932,
+        "balanced_accuracy": 0.9208311849808514,
+        "f1": 0.28052243043725156,
+        "precision": 0.1664420485175202,
+        "recall": 0.8916967509025271
+      },
+      "val_metrics": {
+        "accuracy": 0.9285714285714286,
+        "balanced_accuracy": 0.9295426552573578,
+        "f1": 0.3489583333333333,
+        "precision": 0.21474358974358973,
+        "recall": 0.9305555555555556
+      }
+    },
+    {
+      "concept_name": "cell phone",
+      "concept_index_80": 67,
+      "category_index_91": 77,
+      "threshold": 0.037325842093250794,
+      "train_metrics": {
+        "accuracy": 0.80768,
+        "balanced_accuracy": 0.763565212456481,
+        "f1": 0.19328859060402684,
+        "precision": 0.11171450737005431,
+        "recall": 0.7164179104477612
+      },
+      "val_metrics": {
+        "accuracy": 0.7611428571428571,
+        "balanced_accuracy": 0.7920491685873146,
+        "f1": 0.2413793103448276,
+        "precision": 0.14133900106269925,
+        "recall": 0.8260869565217391
+      }
+    },
+    {
+      "concept_name": "microwave",
+      "concept_index_80": 68,
+      "category_index_91": 78,
+      "threshold": 0.05120245640526315,
+      "train_metrics": {
+        "accuracy": 0.90536,
+        "balanced_accuracy": 0.9322603659476194,
+        "f1": 0.20816599732262384,
+        "precision": 0.11674174174174175,
+        "recall": 0.9598765432098766
+      },
+      "val_metrics": {
+        "accuracy": 0.8794285714285714,
+        "balanced_accuracy": 0.9279626949670365,
+        "f1": 0.17254901960784313,
+        "precision": 0.09462365591397849,
+        "recall": 0.9777777777777777
+      }
+    },
+    {
+      "concept_name": "oven",
+      "concept_index_80": 69,
+      "category_index_91": 79,
+      "threshold": 0.05608276616714761,
+      "train_metrics": {
+        "accuracy": 0.93636,
+        "balanced_accuracy": 0.9457820860750126,
+        "f1": 0.4403798804080197,
+        "precision": 0.2861060329067642,
+        "recall": 0.9557251908396946
+      },
+      "val_metrics": {
+        "accuracy": 0.9337142857142857,
+        "balanced_accuracy": 0.9364714477916478,
+        "f1": 0.4449760765550239,
+        "precision": 0.29153605015673983,
+        "recall": 0.9393939393939394
+      }
+    },
+    {
+      "concept_name": "toaster",
+      "concept_index_80": 70,
+      "category_index_91": 80,
+      "threshold": 0.0383619106335487,
+      "train_metrics": {
+        "accuracy": 0.78916,
+        "balanced_accuracy": 0.8943306202638226,
+        "f1": 0.021896455743180554,
+        "precision": 0.011069418386491557,
+        "recall": 1.0
+      },
+      "val_metrics": {
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.874749498997996,
+        "f1": 0.015748031496062992,
+        "precision": 0.007936507936507936,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "sink",
+      "concept_index_80": 71,
+      "category_index_91": 81,
+      "threshold": 0.04949596840776278,
+      "train_metrics": {
+        "accuracy": 0.92512,
+        "balanced_accuracy": 0.9316605155098371,
+        "f1": 0.4236453201970443,
+        "precision": 0.273558648111332,
+        "recall": 0.9386084583901774
+      },
+      "val_metrics": {
+        "accuracy": 0.8988571428571429,
+        "balanced_accuracy": 0.9403283905714486,
+        "f1": 0.43086816720257237,
+        "precision": 0.2757201646090535,
+        "recall": 0.9852941176470589
+      }
+    },
+    {
+      "concept_name": "refrigerator",
+      "concept_index_80": 72,
+      "category_index_91": 82,
+      "threshold": 0.03838805501948378,
+      "train_metrics": {
+        "accuracy": 0.91656,
+        "balanced_accuracy": 0.9113323565440876,
+        "f1": 0.30697674418604654,
+        "precision": 0.1848,
+        "recall": 0.9058823529411765
+      },
+      "val_metrics": {
+        "accuracy": 0.898,
+        "balanced_accuracy": 0.9089377064904615,
+        "f1": 0.31213872832369943,
+        "precision": 0.18793503480278423,
+        "recall": 0.9204545454545454
+      }
+    },
+    {
+      "concept_name": "book",
+      "concept_index_80": 73,
+      "category_index_91": 84,
+      "threshold": 0.040887978443043496,
+      "train_metrics": {
+        "accuracy": 0.884,
+        "balanced_accuracy": 0.8538571601695231,
+        "f1": 0.37038645245332175,
+        "precision": 0.23913652929632745,
+        "recall": 0.8209817131857555
+      },
+      "val_metrics": {
+        "accuracy": 0.8557142857142858,
+        "balanced_accuracy": 0.8372489959839358,
+        "f1": 0.36795994993742176,
+        "precision": 0.23747980613893377,
+        "recall": 0.8166666666666667
+      }
+    },
+    {
+      "concept_name": "clock",
+      "concept_index_80": 74,
+      "category_index_91": 85,
+      "threshold": 0.03560143538969074,
+      "train_metrics": {
+        "accuracy": 0.7818,
+        "balanced_accuracy": 0.7696080177056877,
+        "f1": 0.16475271780738018,
+        "precision": 0.09243986254295533,
+        "recall": 0.7566807313642757
+      },
+      "val_metrics": {
+        "accuracy": 0.7502857142857143,
+        "balanced_accuracy": 0.7917651107746944,
+        "f1": 0.2126126126126126,
+        "precision": 0.1217750257997936,
+        "recall": 0.8368794326241135
+      }
+    },
+    {
+      "concept_name": "vase",
+      "concept_index_80": 75,
+      "category_index_91": 86,
+      "threshold": 0.02098520643605975,
+      "train_metrics": {
+        "accuracy": 0.78664,
+        "balanced_accuracy": 0.8294274059073874,
+        "f1": 0.1908373786407767,
+        "precision": 0.10710028946024179,
+        "recall": 0.874826147426982
+      },
+      "val_metrics": {
+        "accuracy": 0.7411428571428571,
+        "balanced_accuracy": 0.7939705882352941,
+        "f1": 0.1579925650557621,
+        "precision": 0.08709016393442623,
+        "recall": 0.85
+      }
+    },
+    {
+      "concept_name": "scissors",
+      "concept_index_80": 76,
+      "category_index_91": 87,
+      "threshold": 0.04325752286520415,
+      "train_metrics": {
+        "accuracy": 0.93292,
+        "balanced_accuracy": 0.8098186359180244,
+        "f1": 0.092041147807255,
+        "precision": 0.04933255948926291,
+        "recall": 0.6854838709677419
+      },
+      "val_metrics": {
+        "accuracy": 0.9171428571428571,
+        "balanced_accuracy": 0.792552173080605,
+        "f1": 0.07643312101910828,
+        "precision": 0.04054054054054054,
+        "recall": 0.6666666666666666
+      }
+    },
+    {
+      "concept_name": "teddy bear",
+      "concept_index_80": 77,
+      "category_index_91": 88,
+      "threshold": 0.04311033897475154,
+      "train_metrics": {
+        "accuracy": 0.92812,
+        "balanced_accuracy": 0.908931494037877,
+        "f1": 0.24336842105263157,
+        "precision": 0.14097560975609755,
+        "recall": 0.8892307692307693
+      },
+      "val_metrics": {
+        "accuracy": 0.9314285714285714,
+        "balanced_accuracy": 0.9178453507049795,
+        "f1": 0.281437125748503,
+        "precision": 0.16666666666666666,
+        "recall": 0.9038461538461539
+      }
+    },
+    {
+      "concept_name": "hair drier",
+      "concept_index_80": 78,
+      "category_index_91": 89,
+      "threshold": 0.04184793315096226,
+      "train_metrics": {
+        "accuracy": 0.93792,
+        "balanced_accuracy": 0.9332483333523917,
+        "f1": 0.016476552598225603,
+        "precision": 0.008312020460358057,
+        "recall": 0.9285714285714286
+      },
+      "val_metrics": {
+        "accuracy": 0.9037142857142857,
+        "balanced_accuracy": 0.951774470520893,
+        "f1": 0.034383954154727794,
+        "precision": 0.01749271137026239,
+        "recall": 1.0
+      }
+    },
+    {
+      "concept_name": "toothbrush",
+      "concept_index_80": 79,
+      "category_index_91": 90,
+      "threshold": 0.04781549912177489,
+      "train_metrics": {
+        "accuracy": 0.94596,
+        "balanced_accuracy": 0.9290858284595488,
+        "f1": 0.1094264996704021,
+        "precision": 0.05820476858345021,
+        "recall": 0.9120879120879121
+      },
+      "val_metrics": {
+        "accuracy": 0.9185714285714286,
+        "balanced_accuracy": 0.9398941588060759,
+        "f1": 0.14925373134328357,
+        "precision": 0.08090614886731391,
+        "recall": 0.9615384615384616
+      }
+    }
+  ],
+  "Standard Accuracy": [
+    {
+      "concept_name": "person",
+      "concept_index_80": 0,
+      "category_index_91": 1,
+      "threshold": 0.057291799077469265,
+      "train_metrics": {
+        "accuracy": 0.8536,
+        "balanced_accuracy": 0.8542219299753326,
+        "f1": 0.8562902465839485,
+        "precision": 0.874629020614422,
+        "recall": 0.8387047150219213
+      },
+      "val_metrics": {
+        "accuracy": 0.8525714285714285,
+        "balanced_accuracy": 0.853624270502443,
+        "f1": 0.8627659574468085,
+        "precision": 0.883442265795207,
+        "recall": 0.843035343035343
+      }
+    },
+    {
+      "concept_name": "bicycle",
+      "concept_index_80": 1,
+      "category_index_91": 2,
+      "threshold": 0.07630459965021912,
+      "train_metrics": {
+        "accuracy": 0.94916,
+        "balanced_accuracy": 0.7525598337891083,
+        "f1": 0.6466499860995274,
+        "precision": 0.8764129615674454,
+        "recall": 0.5123348017621145
+      },
+      "val_metrics": {
+        "accuracy": 0.9731428571428572,
+        "balanced_accuracy": 0.719835208962966,
+        "f1": 0.584070796460177,
+        "precision": 0.8571428571428571,
+        "recall": 0.4429530201342282
+      }
+    },
+    {
+      "concept_name": "car",
+      "concept_index_80": 2,
+      "category_index_91": 3,
+      "threshold": 0.07052564137206527,
+      "train_metrics": {
+        "accuracy": 0.879,
+        "balanced_accuracy": 0.6676937173341305,
+        "f1": 0.47727665457058926,
+        "precision": 0.6911911911911912,
+        "recall": 0.3644761150699393
+      },
+      "val_metrics": {
+        "accuracy": 0.8694285714285714,
+        "balanced_accuracy": 0.6318749901498795,
+        "f1": 0.4041720990873533,
+        "precision": 0.6681034482758621,
+        "recall": 0.2897196261682243
+      }
+    },
+    {
+      "concept_name": "motorcycle",
+      "concept_index_80": 3,
+      "category_index_91": 4,
+      "threshold": 0.07952408853895916,
+      "train_metrics": {
+        "accuracy": 0.97564,
+        "balanced_accuracy": 0.8660970068507742,
+        "f1": 0.8274298668177954,
+        "precision": 0.9449838187702265,
+        "recall": 0.7358870967741935
+      },
+      "val_metrics": {
+        "accuracy": 0.9837142857142858,
+        "balanced_accuracy": 0.8447147033521014,
+        "f1": 0.7942238267148014,
+        "precision": 0.9322033898305084,
+        "recall": 0.6918238993710691
+      }
+    },
+    {
+      "concept_name": "airplane",
+      "concept_index_80": 4,
+      "category_index_91": 5,
+      "threshold": 0.08090226797159306,
+      "train_metrics": {
+        "accuracy": 0.99792,
+        "balanced_accuracy": 0.9418630682171507,
+        "f1": 0.8984375,
+        "precision": 0.9126984126984127,
+        "recall": 0.8846153846153846
+      },
+      "val_metrics": {
+        "accuracy": 0.9974285714285714,
+        "balanced_accuracy": 0.9407415619190558,
+        "f1": 0.9090909090909091,
+        "precision": 0.9375,
+        "recall": 0.8823529411764706
+      }
+    },
+    {
+      "concept_name": "bus",
+      "concept_index_80": 5,
+      "category_index_91": 6,
+      "threshold": 0.08902978225945232,
+      "train_metrics": {
+        "accuracy": 0.97292,
+        "balanced_accuracy": 0.852343837342613,
+        "f1": 0.8042786932639491,
+        "precision": 0.9285714285714286,
+        "recall": 0.7093319734829169
+      },
+      "val_metrics": {
+        "accuracy": 0.982,
+        "balanced_accuracy": 0.8807286597984272,
+        "f1": 0.8215297450424929,
+        "precision": 0.8841463414634146,
+        "recall": 0.7671957671957672
+      }
+    },
+    {
+      "concept_name": "train",
+      "concept_index_80": 6,
+      "category_index_91": 7,
+      "threshold": 0.09436382904260573,
+      "train_metrics": {
+        "accuracy": 0.99512,
+        "balanced_accuracy": 0.9581299876639816,
+        "f1": 0.9324473975636767,
+        "precision": 0.9471316085489314,
+        "recall": 0.9182115594329335
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.963622056545572,
+        "f1": 0.9358974358974359,
+        "precision": 0.9419354838709677,
+        "recall": 0.9299363057324841
+      }
+    },
+    {
+      "concept_name": "truck",
+      "concept_index_80": 7,
+      "category_index_91": 8,
+      "threshold": 0.08831453362184917,
+      "train_metrics": {
+        "accuracy": 0.92548,
+        "balanced_accuracy": 0.6179798706209654,
+        "f1": 0.3729384045775833,
+        "precision": 0.8207407407407408,
+        "recall": 0.24128919860627177
+      },
+      "val_metrics": {
+        "accuracy": 0.9431428571428572,
+        "balanced_accuracy": 0.6315384615384616,
+        "f1": 0.4024024024024024,
+        "precision": 0.8072289156626506,
+        "recall": 0.268
+      }
+    },
+    {
+      "concept_name": "boat",
+      "concept_index_80": 8,
+      "category_index_91": 9,
+      "threshold": 0.08416290486414352,
+      "train_metrics": {
+        "accuracy": 0.98988,
+        "balanced_accuracy": 0.789554945115239,
+        "f1": 0.6910866910866911,
+        "precision": 0.8524096385542169,
+        "recall": 0.5811088295687885
+      },
+      "val_metrics": {
+        "accuracy": 0.9925714285714285,
+        "balanced_accuracy": 0.8301869891389542,
+        "f1": 0.7678571428571429,
+        "precision": 0.9148936170212766,
+        "recall": 0.6615384615384615
+      }
+    },
+    {
+      "concept_name": "traffic light",
+      "concept_index_80": 9,
+      "category_index_91": 10,
+      "threshold": 0.07917829017660663,
+      "train_metrics": {
+        "accuracy": 0.94016,
+        "balanced_accuracy": 0.695010411209178,
+        "f1": 0.5214331413947537,
+        "precision": 0.740236148955495,
+        "recall": 0.4024691358024691
+      },
+      "val_metrics": {
+        "accuracy": 0.9554285714285714,
+        "balanced_accuracy": 0.764291896287928,
+        "f1": 0.5737704918032787,
+        "precision": 0.6,
+        "recall": 0.5497382198952879
+      }
+    },
+    {
+      "concept_name": "fire hydrant",
+      "concept_index_80": 10,
+      "category_index_91": 11,
+      "threshold": 0.08857023602497124,
+      "train_metrics": {
+        "accuracy": 0.99184,
+        "balanced_accuracy": 0.7324511266471441,
+        "f1": 0.6061776061776062,
+        "precision": 0.8674033149171271,
+        "recall": 0.4658753709198813
+      },
+      "val_metrics": {
+        "accuracy": 0.9902857142857143,
+        "balanced_accuracy": 0.7795750163251619,
+        "f1": 0.6851851851851852,
+        "precision": 0.8809523809523809,
+        "recall": 0.5606060606060606
+      }
+    },
+    {
+      "concept_name": "stop sign",
+      "concept_index_80": 11,
+      "category_index_91": 13,
+      "threshold": 0.12893599909328984,
+      "train_metrics": {
+        "accuracy": 0.98996,
+        "balanced_accuracy": 0.6188821731359337,
+        "f1": 0.3832923832923833,
+        "precision": 0.9873417721518988,
+        "recall": 0.23780487804878048
+      },
+      "val_metrics": {
+        "accuracy": 0.9905714285714285,
+        "balanced_accuracy": 0.7035020904913689,
+        "f1": 0.547945205479452,
+        "precision": 0.8333333333333334,
+        "recall": 0.40816326530612246
+      }
+    },
+    {
+      "concept_name": "parking meter",
+      "concept_index_80": 12,
+      "category_index_91": 14,
+      "threshold": 0.13091363777259069,
+      "train_metrics": {
+        "accuracy": 0.99508,
+        "balanced_accuracy": 0.6419715620791819,
+        "f1": 0.4383561643835616,
+        "precision": 0.96,
+        "recall": 0.28402366863905326
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.7093891518425873,
+        "f1": 0.5652173913043478,
+        "precision": 0.8666666666666667,
+        "recall": 0.41935483870967744
+      }
+    },
+    {
+      "concept_name": "bench",
+      "concept_index_80": 13,
+      "category_index_91": 15,
+      "threshold": 0.08761297551567904,
+      "train_metrics": {
+        "accuracy": 0.96788,
+        "balanced_accuracy": 0.6291569212417318,
+        "f1": 0.398501872659176,
+        "precision": 0.8498402555910544,
+        "recall": 0.2602739726027397
+      },
+      "val_metrics": {
+        "accuracy": 0.9671428571428572,
+        "balanced_accuracy": 0.6563347696524409,
+        "f1": 0.46511627906976744,
+        "precision": 0.8928571428571429,
+        "recall": 0.31446540880503143
+      }
+    },
+    {
+      "concept_name": "bird",
+      "concept_index_80": 14,
+      "category_index_91": 16,
+      "threshold": 0.07445804413430437,
+      "train_metrics": {
+        "accuracy": 0.98692,
+        "balanced_accuracy": 0.7337697426434092,
+        "f1": 0.595797280593325,
+        "precision": 0.8141891891891891,
+        "recall": 0.4697855750487329
+      },
+      "val_metrics": {
+        "accuracy": 0.9908571428571429,
+        "balanced_accuracy": 0.8277458218578493,
+        "f1": 0.75,
+        "precision": 0.8727272727272727,
+        "recall": 0.6575342465753424
+      }
+    },
+    {
+      "concept_name": "cat",
+      "concept_index_80": 15,
+      "category_index_91": 17,
+      "threshold": 0.0843063123479396,
+      "train_metrics": {
+        "accuracy": 0.99336,
+        "balanced_accuracy": 0.9256096274564618,
+        "f1": 0.8853591160220995,
+        "precision": 0.9196556671449068,
+        "recall": 0.8535286284953395
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.9457216687438436,
+        "f1": 0.9099099099099099,
+        "precision": 0.926605504587156,
+        "recall": 0.8938053097345132
+      }
+    },
+    {
+      "concept_name": "dog",
+      "concept_index_80": 16,
+      "category_index_91": 18,
+      "threshold": 0.07942596612449637,
+      "train_metrics": {
+        "accuracy": 0.97788,
+        "balanced_accuracy": 0.8745920809746945,
+        "f1": 0.8298984927714549,
+        "precision": 0.9227086183310533,
+        "recall": 0.7540525433202907
+      },
+      "val_metrics": {
+        "accuracy": 0.9865714285714285,
+        "balanced_accuracy": 0.8993243461510343,
+        "f1": 0.8580060422960725,
+        "precision": 0.922077922077922,
+        "recall": 0.8022598870056498
+      }
+    },
+    {
+      "concept_name": "horse",
+      "concept_index_80": 17,
+      "category_index_91": 19,
+      "threshold": 0.08936452758843769,
+      "train_metrics": {
+        "accuracy": 0.99124,
+        "balanced_accuracy": 0.8422896077862332,
+        "f1": 0.7432590855803048,
+        "precision": 0.8086734693877551,
+        "recall": 0.6876355748373102
+      },
+      "val_metrics": {
+        "accuracy": 0.9925714285714285,
+        "balanced_accuracy": 0.8657907542579075,
+        "f1": 0.8088235294117647,
+        "precision": 0.9016393442622951,
+        "recall": 0.7333333333333333
+      }
+    },
+    {
+      "concept_name": "sheep",
+      "concept_index_80": 18,
+      "category_index_91": 20,
+      "threshold": 0.09833732855045246,
+      "train_metrics": {
+        "accuracy": 0.99276,
+        "balanced_accuracy": 0.9549675593284679,
+        "f1": 0.9340138534451331,
+        "precision": 0.9566840926064227,
+        "recall": 0.9123931623931624
+      },
+      "val_metrics": {
+        "accuracy": 0.9968571428571429,
+        "balanced_accuracy": 0.9328972868217054,
+        "f1": 0.9043478260869565,
+        "precision": 0.9454545454545454,
+        "recall": 0.8666666666666667
+      }
+    },
+    {
+      "concept_name": "cow",
+      "concept_index_80": 19,
+      "category_index_91": 21,
+      "threshold": 0.08758218228100298,
+      "train_metrics": {
+        "accuracy": 0.98792,
+        "balanced_accuracy": 0.9322479301806419,
+        "f1": 0.9075887392900857,
+        "precision": 0.9512508017960231,
+        "recall": 0.8677589233469866
+      },
+      "val_metrics": {
+        "accuracy": 0.9928571428571429,
+        "balanced_accuracy": 0.8892199118012245,
+        "f1": 0.8366013071895425,
+        "precision": 0.9014084507042254,
+        "recall": 0.7804878048780488
+      }
+    },
+    {
+      "concept_name": "elephant",
+      "concept_index_80": 20,
+      "category_index_91": 22,
+      "threshold": 0.0931450826356669,
+      "train_metrics": {
+        "accuracy": 0.9974,
+        "balanced_accuracy": 0.985550623452252,
+        "f1": 0.9807521468759254,
+        "precision": 0.9898386132695756,
+        "recall": 0.971830985915493
+      },
+      "val_metrics": {
+        "accuracy": 0.9991428571428571,
+        "balanced_accuracy": 0.987658593671952,
+        "f1": 0.9815950920245399,
+        "precision": 0.9876543209876543,
+        "recall": 0.975609756097561
+      }
+    },
+    {
+      "concept_name": "bear",
+      "concept_index_80": 21,
+      "category_index_91": 23,
+      "threshold": 0.11828506667771657,
+      "train_metrics": {
+        "accuracy": 0.99848,
+        "balanced_accuracy": 0.7920874214659073,
+        "f1": 0.703125,
+        "precision": 0.8823529411764706,
+        "recall": 0.5844155844155844
+      },
+      "val_metrics": {
+        "accuracy": 0.9977142857142857,
+        "balanced_accuracy": 0.8156458367982582,
+        "f1": 0.75,
+        "precision": 0.9230769230769231,
+        "recall": 0.631578947368421
+      }
+    },
+    {
+      "concept_name": "zebra",
+      "concept_index_80": 22,
+      "category_index_91": 24,
+      "threshold": 0.09333732831693126,
+      "train_metrics": {
+        "accuracy": 0.99916,
+        "balanced_accuracy": 0.969291020155101,
+        "f1": 0.9534368070953437,
+        "precision": 0.9684684684684685,
+        "recall": 0.9388646288209607
+      },
+      "val_metrics": {
+        "accuracy": 0.9988571428571429,
+        "balanced_accuracy": 0.9593150759769299,
+        "f1": 0.9444444444444444,
+        "precision": 0.9714285714285714,
+        "recall": 0.918918918918919
+      }
+    },
+    {
+      "concept_name": "giraffe",
+      "concept_index_80": 23,
+      "category_index_91": 25,
+      "threshold": 0.09559663191049514,
+      "train_metrics": {
+        "accuracy": 0.9994,
+        "balanced_accuracy": 0.9705478785404149,
+        "f1": 0.9651972157772621,
+        "precision": 0.9904761904761905,
+        "recall": 0.9411764705882353
+      },
+      "val_metrics": {
+        "accuracy": 0.9991428571428571,
+        "balanced_accuracy": 0.9865532548876524,
+        "f1": 0.961038961038961,
+        "precision": 0.9487179487179487,
+        "recall": 0.9736842105263158
+      }
+    },
+    {
+      "concept_name": "backpack",
+      "concept_index_80": 24,
+      "category_index_91": 27,
+      "threshold": 0.07647929273411364,
+      "train_metrics": {
+        "accuracy": 0.94908,
+        "balanced_accuracy": 0.534929060929416,
+        "f1": 0.12987012987012986,
+        "precision": 0.6985294117647058,
+        "recall": 0.07159005275056518
+      },
+      "val_metrics": {
+        "accuracy": 0.9522857142857143,
+        "balanced_accuracy": 0.5390977443609023,
+        "f1": 0.14358974358974358,
+        "precision": 0.7,
+        "recall": 0.08
+      }
+    },
+    {
+      "concept_name": "umbrella",
+      "concept_index_80": 25,
+      "category_index_91": 28,
+      "threshold": 0.08557089607796832,
+      "train_metrics": {
+        "accuracy": 0.98312,
+        "balanced_accuracy": 0.7308785451672689,
+        "f1": 0.6184448462929476,
+        "precision": 0.9318801089918256,
+        "recall": 0.462787550744249
+      },
+      "val_metrics": {
+        "accuracy": 0.9831428571428571,
+        "balanced_accuracy": 0.7715053073153879,
+        "f1": 0.700507614213198,
+        "precision": 0.9857142857142858,
+        "recall": 0.5433070866141733
+      }
+    },
+    {
+      "concept_name": "handbag",
+      "concept_index_80": 26,
+      "category_index_91": 31,
+      "threshold": 0.07680607060033956,
+      "train_metrics": {
+        "accuracy": 0.93284,
+        "balanced_accuracy": 0.5102815685029514,
+        "f1": 0.041119360365505425,
+        "precision": 0.72,
+        "recall": 0.021164021164021163
+      },
+      "val_metrics": {
+        "accuracy": 0.9305714285714286,
+        "balanced_accuracy": 0.5035356924138581,
+        "f1": 0.016194331983805668,
+        "precision": 0.3333333333333333,
+        "recall": 0.008298755186721992
+      }
+    },
+    {
+      "concept_name": "tie",
+      "concept_index_80": 27,
+      "category_index_91": 32,
+      "threshold": 0.07480925127475677,
+      "train_metrics": {
+        "accuracy": 0.98544,
+        "balanced_accuracy": 0.6312785531020562,
+        "f1": 0.39933993399339934,
+        "precision": 0.8231292517006803,
+        "recall": 0.2636165577342048
+      },
+      "val_metrics": {
+        "accuracy": 0.9817142857142858,
+        "balanced_accuracy": 0.6906085631114054,
+        "f1": 0.5294117647058824,
+        "precision": 0.8571428571428571,
+        "recall": 0.3829787234042553
+      }
+    },
+    {
+      "concept_name": "suitcase",
+      "concept_index_80": 28,
+      "category_index_91": 33,
+      "threshold": 0.09191997573227587,
+      "train_metrics": {
+        "accuracy": 0.98972,
+        "balanced_accuracy": 0.6805793919814462,
+        "f1": 0.5123339658444023,
+        "precision": 0.8766233766233766,
+        "recall": 0.36193029490616624
+      },
+      "val_metrics": {
+        "accuracy": 0.9862857142857143,
+        "balanced_accuracy": 0.6895575846446425,
+        "f1": 0.5294117647058824,
+        "precision": 0.8709677419354839,
+        "recall": 0.38028169014084506
+      }
+    },
+    {
+      "concept_name": "frisbee",
+      "concept_index_80": 29,
+      "category_index_91": 34,
+      "threshold": 0.11392033934772375,
+      "train_metrics": {
+        "accuracy": 0.99656,
+        "balanced_accuracy": 0.8854307126942331,
+        "f1": 0.8496503496503497,
+        "precision": 0.9455252918287937,
+        "recall": 0.7714285714285715
+      },
+      "val_metrics": {
+        "accuracy": 0.9954285714285714,
+        "balanced_accuracy": 0.8794202898550725,
+        "f1": 0.8260869565217391,
+        "precision": 0.9047619047619048,
+        "recall": 0.76
+      }
+    },
+    {
+      "concept_name": "skis",
+      "concept_index_80": 30,
+      "category_index_91": 35,
+      "threshold": 0.09981548093363851,
+      "train_metrics": {
+        "accuracy": 0.997,
+        "balanced_accuracy": 0.9346555814545887,
+        "f1": 0.8243559718969555,
+        "precision": 0.7822222222222223,
+        "recall": 0.8712871287128713
+      },
+      "val_metrics": {
+        "accuracy": 0.9982857142857143,
+        "balanced_accuracy": 0.9750315543051353,
+        "f1": 0.9285714285714286,
+        "precision": 0.9069767441860465,
+        "recall": 0.9512195121951219
+      }
+    },
+    {
+      "concept_name": "snowboard",
+      "concept_index_80": 31,
+      "category_index_91": 36,
+      "threshold": 0.11074927661993461,
+      "train_metrics": {
+        "accuracy": 0.9984,
+        "balanced_accuracy": 0.883359477631382,
+        "f1": 0.8165137614678899,
+        "precision": 0.8725490196078431,
+        "recall": 0.7672413793103449
+      },
+      "val_metrics": {
+        "accuracy": 0.9974285714285714,
+        "balanced_accuracy": 0.7852839931153184,
+        "f1": 0.64,
+        "precision": 0.7272727272727273,
+        "recall": 0.5714285714285714
+      }
+    },
+    {
+      "concept_name": "sports ball",
+      "concept_index_80": 32,
+      "category_index_91": 37,
+      "threshold": 0.08721709230500377,
+      "train_metrics": {
+        "accuracy": 0.98792,
+        "balanced_accuracy": 0.6024111395906377,
+        "f1": 0.32589285714285715,
+        "precision": 0.7849462365591398,
+        "recall": 0.2056338028169014
+      },
+      "val_metrics": {
+        "accuracy": 0.9708571428571429,
+        "balanced_accuracy": 0.5797532557638784,
+        "f1": 0.2608695652173913,
+        "precision": 0.6666666666666666,
+        "recall": 0.16216216216216217
+      }
+    },
+    {
+      "concept_name": "kite",
+      "concept_index_80": 33,
+      "category_index_91": 38,
+      "threshold": 0.11409413829475701,
+      "train_metrics": {
+        "accuracy": 0.99668,
+        "balanced_accuracy": 0.9284664680408504,
+        "f1": 0.8628099173553719,
+        "precision": 0.867109634551495,
+        "recall": 0.8585526315789473
+      },
+      "val_metrics": {
+        "accuracy": 0.996,
+        "balanced_accuracy": 0.8907253090304876,
+        "f1": 0.8372093023255814,
+        "precision": 0.9,
+        "recall": 0.782608695652174
+      }
+    },
+    {
+      "concept_name": "baseball bat",
+      "concept_index_80": 34,
+      "category_index_91": 39,
+      "threshold": 0.09016624170697046,
+      "train_metrics": {
+        "accuracy": 0.99832,
+        "balanced_accuracy": 0.9017193064693177,
+        "f1": 0.8541666666666666,
+        "precision": 0.9111111111111111,
+        "recall": 0.803921568627451
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.9085275456551896,
+        "f1": 0.8333333333333334,
+        "precision": 0.847457627118644,
+        "recall": 0.819672131147541
+      }
+    },
+    {
+      "concept_name": "baseball glove",
+      "concept_index_80": 35,
+      "category_index_91": 40,
+      "threshold": 0.06907331192481495,
+      "train_metrics": {
+        "accuracy": 0.99812,
+        "balanced_accuracy": 0.9520385021681478,
+        "f1": 0.8668555240793201,
+        "precision": 0.8315217391304348,
+        "recall": 0.9053254437869822
+      },
+      "val_metrics": {
+        "accuracy": 0.9945714285714286,
+        "balanced_accuracy": 0.9887645514837002,
+        "f1": 0.8571428571428571,
+        "precision": 0.76,
+        "recall": 0.9827586206896551
+      }
+    },
+    {
+      "concept_name": "skateboard",
+      "concept_index_80": 36,
+      "category_index_91": 41,
+      "threshold": 0.09557774412130307,
+      "train_metrics": {
+        "accuracy": 0.99748,
+        "balanced_accuracy": 0.9526493038046532,
+        "f1": 0.9294512877939529,
+        "precision": 0.9540229885057471,
+        "recall": 0.9061135371179039
+      },
+      "val_metrics": {
+        "accuracy": 0.9974285714285714,
+        "balanced_accuracy": 0.9584664089762602,
+        "f1": 0.9370629370629371,
+        "precision": 0.9571428571428572,
+        "recall": 0.9178082191780822
+      }
+    },
+    {
+      "concept_name": "surfboard",
+      "concept_index_80": 37,
+      "category_index_91": 42,
+      "threshold": 0.07703263006492225,
+      "train_metrics": {
+        "accuracy": 0.99384,
+        "balanced_accuracy": 0.9737764727571276,
+        "f1": 0.9563244469653999,
+        "precision": 0.9623287671232876,
+        "recall": 0.9503945885005637
+      },
+      "val_metrics": {
+        "accuracy": 0.994,
+        "balanced_accuracy": 0.9710338321615171,
+        "f1": 0.9302325581395349,
+        "precision": 0.9150326797385621,
+        "recall": 0.9459459459459459
+      }
+    },
+    {
+      "concept_name": "tennis racket",
+      "concept_index_80": 38,
+      "category_index_91": 43,
+      "threshold": 0.07329089730559943,
+      "train_metrics": {
+        "accuracy": 0.99904,
+        "balanced_accuracy": 0.9674399084058718,
+        "f1": 0.94,
+        "precision": 0.9447236180904522,
+        "recall": 0.9353233830845771
+      },
+      "val_metrics": {
+        "accuracy": 0.9988571428571429,
+        "balanced_accuracy": 0.9851469722674238,
+        "f1": 0.9801980198019802,
+        "precision": 0.99,
+        "recall": 0.9705882352941176
+      }
+    },
+    {
+      "concept_name": "bottle",
+      "concept_index_80": 39,
+      "category_index_91": 44,
+      "threshold": 0.06411373797423377,
+      "train_metrics": {
+        "accuracy": 0.90916,
+        "balanced_accuracy": 0.557204022018504,
+        "f1": 0.20455341506129598,
+        "precision": 0.6517857142857143,
+        "recall": 0.12131283755712505
+      },
+      "val_metrics": {
+        "accuracy": 0.896,
+        "balanced_accuracy": 0.5742645573141009,
+        "f1": 0.2540983606557377,
+        "precision": 0.5688073394495413,
+        "recall": 0.16358839050131926
+      }
+    },
+    {
+      "concept_name": "wine glass",
+      "concept_index_80": 40,
+      "category_index_91": 46,
+      "threshold": 0.06486495231130797,
+      "train_metrics": {
+        "accuracy": 0.97548,
+        "balanced_accuracy": 0.6008654131167466,
+        "f1": 0.3181312569521691,
+        "precision": 0.7222222222222222,
+        "recall": 0.20399429386590584
+      },
+      "val_metrics": {
+        "accuracy": 0.9757142857142858,
+        "balanced_accuracy": 0.6356363027847984,
+        "f1": 0.3971631205673759,
+        "precision": 0.717948717948718,
+        "recall": 0.27450980392156865
+      }
+    },
+    {
+      "concept_name": "cup",
+      "concept_index_80": 41,
+      "category_index_91": 47,
+      "threshold": 0.06893331499281292,
+      "train_metrics": {
+        "accuracy": 0.88568,
+        "balanced_accuracy": 0.5539889087070359,
+        "f1": 0.19719101123595506,
+        "precision": 0.7134146341463414,
+        "recall": 0.11440677966101695
+      },
+      "val_metrics": {
+        "accuracy": 0.8957142857142857,
+        "balanced_accuracy": 0.578023744744002,
+        "f1": 0.2655935613682093,
+        "precision": 0.616822429906542,
+        "recall": 0.16923076923076924
+      }
+    },
+    {
+      "concept_name": "fork",
+      "concept_index_80": 42,
+      "category_index_91": 48,
+      "threshold": 0.08498804766931131,
+      "train_metrics": {
+        "accuracy": 0.95908,
+        "balanced_accuracy": 0.575592829579131,
+        "f1": 0.2527392257121987,
+        "precision": 0.6975806451612904,
+        "recall": 0.1543264942016057
+      },
+      "val_metrics": {
+        "accuracy": 0.9642857142857143,
+        "balanced_accuracy": 0.5933587465901937,
+        "f1": 0.2937853107344633,
+        "precision": 0.6341463414634146,
+        "recall": 0.19117647058823528
+      }
+    },
+    {
+      "concept_name": "knife",
+      "concept_index_80": 43,
+      "category_index_91": 49,
+      "threshold": 0.07431501992987487,
+      "train_metrics": {
+        "accuracy": 0.94792,
+        "balanced_accuracy": 0.5381236818455001,
+        "f1": 0.14002642007926025,
+        "precision": 0.6057142857142858,
+        "recall": 0.07916355489171023
+      },
+      "val_metrics": {
+        "accuracy": 0.9502857142857143,
+        "balanced_accuracy": 0.5157559880239521,
+        "f1": 0.06451612903225806,
+        "precision": 0.23076923076923078,
+        "recall": 0.0375
+      }
+    },
+    {
+      "concept_name": "spoon",
+      "concept_index_80": 44,
+      "category_index_91": 50,
+      "threshold": 0.09268070802182138,
+      "train_metrics": {
+        "accuracy": 0.96048,
+        "balanced_accuracy": 0.5083466677909773,
+        "f1": 0.033268101761252444,
+        "precision": 0.6538461538461539,
+        "recall": 0.01706827309236948
+      },
+      "val_metrics": {
+        "accuracy": 0.9622857142857143,
+        "balanced_accuracy": 0.5287510499619084,
+        "f1": 0.10810810810810811,
+        "precision": 0.7272727272727273,
+        "recall": 0.058394160583941604
+      }
+    },
+    {
+      "concept_name": "bowl",
+      "concept_index_80": 45,
+      "category_index_91": 51,
+      "threshold": 0.06990130276294175,
+      "train_metrics": {
+        "accuracy": 0.92356,
+        "balanced_accuracy": 0.5756255572253621,
+        "f1": 0.2555512271133619,
+        "precision": 0.6533864541832669,
+        "recall": 0.15883777239709443
+      },
+      "val_metrics": {
+        "accuracy": 0.9234285714285714,
+        "balanced_accuracy": 0.6263589509838026,
+        "f1": 0.3824884792626728,
+        "precision": 0.6916666666666667,
+        "recall": 0.2643312101910828
+      }
+    },
+    {
+      "concept_name": "banana",
+      "concept_index_80": 46,
+      "category_index_91": 52,
+      "threshold": 0.07330649341633898,
+      "train_metrics": {
+        "accuracy": 0.99348,
+        "balanced_accuracy": 0.7860775977255121,
+        "f1": 0.6930320150659134,
+        "precision": 0.8761904761904762,
+        "recall": 0.573208722741433
+      },
+      "val_metrics": {
+        "accuracy": 0.9917142857142857,
+        "balanced_accuracy": 0.8523114355231143,
+        "f1": 0.7851851851851852,
+        "precision": 0.8833333333333333,
+        "recall": 0.7066666666666667
+      }
+    },
+    {
+      "concept_name": "apple",
+      "concept_index_80": 47,
+      "category_index_91": 53,
+      "threshold": 0.09680167104832393,
+      "train_metrics": {
+        "accuracy": 0.99108,
+        "balanced_accuracy": 0.5615264319805796,
+        "f1": 0.21201413427561838,
+        "precision": 0.75,
+        "recall": 0.12345679012345678
+      },
+      "val_metrics": {
+        "accuracy": 0.9842857142857143,
+        "balanced_accuracy": 0.5813856487064959,
+        "f1": 0.26666666666666666,
+        "precision": 0.7142857142857143,
+        "recall": 0.16393442622950818
+      }
+    },
+    {
+      "concept_name": "sandwich",
+      "concept_index_80": 48,
+      "category_index_91": 54,
+      "threshold": 0.0949696185802649,
+      "train_metrics": {
+        "accuracy": 0.99032,
+        "balanced_accuracy": 0.7182218882027949,
+        "f1": 0.5813148788927336,
+        "precision": 0.865979381443299,
+        "recall": 0.4375
+      },
+      "val_metrics": {
+        "accuracy": 0.9888571428571429,
+        "balanced_accuracy": 0.7833656509195166,
+        "f1": 0.7022900763358778,
+        "precision": 0.92,
+        "recall": 0.5679012345679012
+      }
+    },
+    {
+      "concept_name": "orange",
+      "concept_index_80": 49,
+      "category_index_91": 55,
+      "threshold": 0.08664070394539641,
+      "train_metrics": {
+        "accuracy": 0.99104,
+        "balanced_accuracy": 0.6171531956906395,
+        "f1": 0.36,
+        "precision": 0.7682926829268293,
+        "recall": 0.23507462686567165
+      },
+      "val_metrics": {
+        "accuracy": 0.9874285714285714,
+        "balanced_accuracy": 0.6789588324036676,
+        "f1": 0.5217391304347826,
+        "precision": 0.96,
+        "recall": 0.3582089552238806
+      }
+    },
+    {
+      "concept_name": "broccoli",
+      "concept_index_80": 50,
+      "category_index_91": 56,
+      "threshold": 0.07078759284887859,
+      "train_metrics": {
+        "accuracy": 0.99452,
+        "balanced_accuracy": 0.7803656752738408,
+        "f1": 0.6650366748166259,
+        "precision": 0.8143712574850299,
+        "recall": 0.5619834710743802
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.812210312862109,
+        "f1": 0.75,
+        "precision": 0.9375,
+        "recall": 0.625
+      }
+    },
+    {
+      "concept_name": "carrot",
+      "concept_index_80": 51,
+      "category_index_91": 57,
+      "threshold": 0.07532056839110138,
+      "train_metrics": {
+        "accuracy": 0.99216,
+        "balanced_accuracy": 0.64158055308145,
+        "f1": 0.43023255813953487,
+        "precision": 0.891566265060241,
+        "recall": 0.2835249042145594
+      },
+      "val_metrics": {
+        "accuracy": 0.9885714285714285,
+        "balanced_accuracy": 0.6569721201177963,
+        "f1": 0.4594594594594595,
+        "precision": 0.85,
+        "recall": 0.3148148148148148
+      }
+    },
+    {
+      "concept_name": "hot dog",
+      "concept_index_80": 52,
+      "category_index_91": 58,
+      "threshold": 0.10083287745296118,
+      "train_metrics": {
+        "accuracy": 0.9972,
+        "balanced_accuracy": 0.7913650742587529,
+        "f1": 0.6875,
+        "precision": 0.8369565217391305,
+        "recall": 0.5833333333333334
+      },
+      "val_metrics": {
+        "accuracy": 0.9942857142857143,
+        "balanced_accuracy": 0.7870664739884392,
+        "f1": 0.696969696969697,
+        "precision": 0.8846153846153846,
+        "recall": 0.575
+      }
+    },
+    {
+      "concept_name": "pizza",
+      "concept_index_80": 53,
+      "category_index_91": 59,
+      "threshold": 0.07855463816312128,
+      "train_metrics": {
+        "accuracy": 0.99224,
+        "balanced_accuracy": 0.9630420702861004,
+        "f1": 0.9462901439645626,
+        "precision": 0.9644469525959368,
+        "recall": 0.928804347826087
+      },
+      "val_metrics": {
+        "accuracy": 0.9914285714285714,
+        "balanced_accuracy": 0.9362652341087814,
+        "f1": 0.8993288590604027,
+        "precision": 0.9241379310344827,
+        "recall": 0.8758169934640523
+      }
+    },
+    {
+      "concept_name": "donut",
+      "concept_index_80": 54,
+      "category_index_91": 60,
+      "threshold": 0.09594501959596702,
+      "train_metrics": {
+        "accuracy": 0.99664,
+        "balanced_accuracy": 0.8158938305623777,
+        "f1": 0.7358490566037735,
+        "precision": 0.8796992481203008,
+        "recall": 0.6324324324324324
+      },
+      "val_metrics": {
+        "accuracy": 0.9934285714285714,
+        "balanced_accuracy": 0.734572825090798,
+        "f1": 0.5818181818181818,
+        "precision": 0.7619047619047619,
+        "recall": 0.47058823529411764
+      }
+    },
+    {
+      "concept_name": "cake",
+      "concept_index_80": 55,
+      "category_index_91": 61,
+      "threshold": 0.08953218469638863,
+      "train_metrics": {
+        "accuracy": 0.99256,
+        "balanced_accuracy": 0.8107232508634725,
+        "f1": 0.7296511627906976,
+        "precision": 0.8807017543859649,
+        "recall": 0.6228287841191067
+      },
+      "val_metrics": {
+        "accuracy": 0.9897142857142858,
+        "balanced_accuracy": 0.8426992655160841,
+        "f1": 0.7906976744186046,
+        "precision": 0.9315068493150684,
+        "recall": 0.6868686868686869
+      }
+    },
+    {
+      "concept_name": "chair",
+      "concept_index_80": 56,
+      "category_index_91": 62,
+      "threshold": 0.07783028517732163,
+      "train_metrics": {
+        "accuracy": 0.89256,
+        "balanced_accuracy": 0.5324845074435501,
+        "f1": 0.12565104166666666,
+        "precision": 0.660958904109589,
+        "recall": 0.06942446043165468
+      },
+      "val_metrics": {
+        "accuracy": 0.8488571428571429,
+        "balanced_accuracy": 0.5352222298248358,
+        "f1": 0.1370309951060359,
+        "precision": 0.7368421052631579,
+        "recall": 0.07553956834532374
+      }
+    },
+    {
+      "concept_name": "couch",
+      "concept_index_80": 57,
+      "category_index_91": 63,
+      "threshold": 0.08339477436456508,
+      "train_metrics": {
+        "accuracy": 0.9706,
+        "balanced_accuracy": 0.8252584677307908,
+        "f1": 0.7416520210896309,
+        "precision": 0.8487530168946098,
+        "recall": 0.6585518102372035
+      },
+      "val_metrics": {
+        "accuracy": 0.9708571428571429,
+        "balanced_accuracy": 0.7932891706586984,
+        "f1": 0.6666666666666666,
+        "precision": 0.7555555555555555,
+        "recall": 0.5964912280701754
+      }
+    },
+    {
+      "concept_name": "potted plant",
+      "concept_index_80": 58,
+      "category_index_91": 64,
+      "threshold": 0.08895591924149907,
+      "train_metrics": {
+        "accuracy": 0.96016,
+        "balanced_accuracy": 0.518800773795802,
+        "f1": 0.07262569832402235,
+        "precision": 0.6964285714285714,
+        "recall": 0.03831041257367387
+      },
+      "val_metrics": {
+        "accuracy": 0.9622857142857143,
+        "balanced_accuracy": 0.5145576909234867,
+        "f1": 0.05714285714285714,
+        "precision": 0.5,
+        "recall": 0.030303030303030304
+      }
+    },
+    {
+      "concept_name": "bed",
+      "concept_index_80": 59,
+      "category_index_91": 65,
+      "threshold": 0.08581599249749002,
+      "train_metrics": {
+        "accuracy": 0.99068,
+        "balanced_accuracy": 0.8275360461430256,
+        "f1": 0.7486515641855448,
+        "precision": 0.8696741854636592,
+        "recall": 0.6571969696969697
+      },
+      "val_metrics": {
+        "accuracy": 0.9888571428571429,
+        "balanced_accuracy": 0.8059754766103973,
+        "f1": 0.7547169811320755,
+        "precision": 0.9836065573770492,
+        "recall": 0.6122448979591837
+      }
+    },
+    {
+      "concept_name": "dining table",
+      "concept_index_80": 60,
+      "category_index_91": 67,
+      "threshold": 0.048404763510566426,
+      "train_metrics": {
+        "accuracy": 0.91404,
+        "balanced_accuracy": 0.7360395231562175,
+        "f1": 0.5961285472655515,
+        "precision": 0.7446009389671362,
+        "recall": 0.4970228768411156
+      },
+      "val_metrics": {
+        "accuracy": 0.9045714285714286,
+        "balanced_accuracy": 0.6957183738817255,
+        "f1": 0.5242165242165242,
+        "precision": 0.7076923076923077,
+        "recall": 0.416289592760181
+      }
+    },
+    {
+      "concept_name": "toilet",
+      "concept_index_80": 61,
+      "category_index_91": 70,
+      "threshold": 0.09743779805117475,
+      "train_metrics": {
+        "accuracy": 0.99716,
+        "balanced_accuracy": 0.9444436024894924,
+        "f1": 0.8652751423149905,
+        "precision": 0.8413284132841329,
+        "recall": 0.890625
+      },
+      "val_metrics": {
+        "accuracy": 0.9931428571428571,
+        "balanced_accuracy": 0.9099308441161997,
+        "f1": 0.8441558441558441,
+        "precision": 0.8666666666666667,
+        "recall": 0.8227848101265823
+      }
+    },
+    {
+      "concept_name": "tv",
+      "concept_index_80": 62,
+      "category_index_91": 72,
+      "threshold": 0.08353137753470866,
+      "train_metrics": {
+        "accuracy": 0.97832,
+        "balanced_accuracy": 0.7453495215873344,
+        "f1": 0.6032210834553441,
+        "precision": 0.7700934579439253,
+        "recall": 0.49578820697954273
+      },
+      "val_metrics": {
+        "accuracy": 0.9722857142857143,
+        "balanced_accuracy": 0.7147837407782438,
+        "f1": 0.5800865800865801,
+        "precision": 0.881578947368421,
+        "recall": 0.432258064516129
+      }
+    },
+    {
+      "concept_name": "laptop",
+      "concept_index_80": 63,
+      "category_index_91": 73,
+      "threshold": 0.0825015910880599,
+      "train_metrics": {
+        "accuracy": 0.98956,
+        "balanced_accuracy": 0.7937920707909301,
+        "f1": 0.7083798882681565,
+        "precision": 0.8879551820728291,
+        "recall": 0.5892193308550185
+      },
+      "val_metrics": {
+        "accuracy": 0.9828571428571429,
+        "balanced_accuracy": 0.8105450737029685,
+        "f1": 0.7345132743362832,
+        "precision": 0.8924731182795699,
+        "recall": 0.6240601503759399
+      }
+    },
+    {
+      "concept_name": "mouse",
+      "concept_index_80": 64,
+      "category_index_91": 74,
+      "threshold": 0.09032640073127403,
+      "train_metrics": {
+        "accuracy": 0.99004,
+        "balanced_accuracy": 0.5617066337712965,
+        "f1": 0.20952380952380953,
+        "precision": 0.673469387755102,
+        "recall": 0.12406015037593984
+      },
+      "val_metrics": {
+        "accuracy": 0.9848571428571429,
+        "balanced_accuracy": 0.5884188106363415,
+        "f1": 0.29333333333333333,
+        "precision": 0.8461538461538461,
+        "recall": 0.1774193548387097
+      }
+    },
+    {
+      "concept_name": "remote",
+      "concept_index_80": 65,
+      "category_index_91": 75,
+      "threshold": 0.0979720076363168,
+      "train_metrics": {
+        "accuracy": 0.9804,
+        "balanced_accuracy": 0.5849512705264563,
+        "f1": 0.2857142857142857,
+        "precision": 0.8828828828828829,
+        "recall": 0.17043478260869566
+      },
+      "val_metrics": {
+        "accuracy": 0.9708571428571429,
+        "balanced_accuracy": 0.5653464730935431,
+        "f1": 0.22727272727272727,
+        "precision": 0.8333333333333334,
+        "recall": 0.13157894736842105
+      }
+    },
+    {
+      "concept_name": "keyboard",
+      "concept_index_80": 66,
+      "category_index_91": 76,
+      "threshold": 0.09438209840374623,
+      "train_metrics": {
+        "accuracy": 0.99004,
+        "balanced_accuracy": 0.6076560784466619,
+        "f1": 0.3252032520325203,
+        "precision": 0.6521739130434783,
+        "recall": 0.21660649819494585
+      },
+      "val_metrics": {
+        "accuracy": 0.9831428571428571,
+        "balanced_accuracy": 0.6242707117852975,
+        "f1": 0.37894736842105264,
+        "precision": 0.782608695652174,
+        "recall": 0.25
+      }
+    },
+    {
+      "concept_name": "cell phone",
+      "concept_index_80": 67,
+      "category_index_91": 77,
+      "threshold": 0.08212586205624389,
+      "train_metrics": {
+        "accuracy": 0.9736,
+        "balanced_accuracy": 0.6268282492316068,
+        "f1": 0.3843283582089552,
+        "precision": 0.7686567164179104,
+        "recall": 0.2562189054726368
+      },
+      "val_metrics": {
+        "accuracy": 0.9711428571428572,
+        "balanced_accuracy": 0.715893850020183,
+        "f1": 0.5809128630705395,
+        "precision": 0.875,
+        "recall": 0.43478260869565216
+      }
+    },
+    {
+      "concept_name": "microwave",
+      "concept_index_80": 68,
+      "category_index_91": 78,
+      "threshold": 0.10570408366545886,
+      "train_metrics": {
+        "accuracy": 0.98844,
+        "balanced_accuracy": 0.5753336075038674,
+        "f1": 0.2532299741602067,
+        "precision": 0.7777777777777778,
+        "recall": 0.15123456790123457
+      },
+      "val_metrics": {
+        "accuracy": 0.99,
+        "balanced_accuracy": 0.6330438977327545,
+        "f1": 0.4067796610169492,
+        "precision": 0.8571428571428571,
+        "recall": 0.26666666666666666
+      }
+    },
+    {
+      "concept_name": "oven",
+      "concept_index_80": 69,
+      "category_index_91": 79,
+      "threshold": 0.08623571446042264,
+      "train_metrics": {
+        "accuracy": 0.9796,
+        "balanced_accuracy": 0.7050252493184017,
+        "f1": 0.5161290322580645,
+        "precision": 0.681704260651629,
+        "recall": 0.4152671755725191
+      },
+      "val_metrics": {
+        "accuracy": 0.9768571428571429,
+        "balanced_accuracy": 0.7429172643815396,
+        "f1": 0.547486033519553,
+        "precision": 0.6125,
+        "recall": 0.494949494949495
+      }
+    },
+    {
+      "concept_name": "toaster",
+      "concept_index_80": 70,
+      "category_index_91": 80,
+      "threshold": 0.12884479219127512,
+      "train_metrics": {
+        "accuracy": 0.99772,
+        "balanced_accuracy": 0.5254036815019039,
+        "f1": 0.09523809523809523,
+        "precision": 0.75,
+        "recall": 0.05084745762711865
+      },
+      "val_metrics": {
+        "accuracy": 0.9982857142857143,
+        "balanced_accuracy": 0.5714285714285714,
+        "f1": 0.25,
+        "precision": 1.0,
+        "recall": 0.14285714285714285
+      }
+    },
+    {
+      "concept_name": "sink",
+      "concept_index_80": 71,
+      "category_index_91": 81,
+      "threshold": 0.0843113637818602,
+      "train_metrics": {
+        "accuracy": 0.981,
+        "balanced_accuracy": 0.7626487466543616,
+        "f1": 0.6209098164405427,
+        "precision": 0.7480769230769231,
+        "recall": 0.5306957708049114
+      },
+      "val_metrics": {
+        "accuracy": 0.9788571428571429,
+        "balanced_accuracy": 0.837304154717773,
+        "f1": 0.7153846153846154,
+        "precision": 0.75,
+        "recall": 0.6838235294117647
+      }
+    },
+    {
+      "concept_name": "refrigerator",
+      "concept_index_80": 72,
+      "category_index_91": 82,
+      "threshold": 0.08008879732213661,
+      "train_metrics": {
+        "accuracy": 0.98672,
+        "balanced_accuracy": 0.7292284165605809,
+        "f1": 0.5860349127182045,
+        "precision": 0.8047945205479452,
+        "recall": 0.46078431372549017
+      },
+      "val_metrics": {
+        "accuracy": 0.9834285714285714,
+        "balanced_accuracy": 0.7866953532985186,
+        "f1": 0.6375,
+        "precision": 0.7083333333333334,
+        "recall": 0.5795454545454546
+      }
+    },
+    {
+      "concept_name": "book",
+      "concept_index_80": 73,
+      "category_index_91": 84,
+      "threshold": 0.06511846811833505,
+      "train_metrics": {
+        "accuracy": 0.96592,
+        "balanced_accuracy": 0.6581243526184011,
+        "f1": 0.44021024967148487,
+        "precision": 0.6935817805383023,
+        "recall": 0.3224254090471607
+      },
+      "val_metrics": {
+        "accuracy": 0.9565714285714285,
+        "balanced_accuracy": 0.661847389558233,
+        "f1": 0.4411764705882353,
+        "precision": 0.6521739130434783,
+        "recall": 0.3333333333333333
+      }
+    },
+    {
+      "concept_name": "clock",
+      "concept_index_80": 74,
+      "category_index_91": 85,
+      "threshold": 0.07527292128615007,
+      "train_metrics": {
+        "accuracy": 0.98112,
+        "balanced_accuracy": 0.6817261250324923,
+        "f1": 0.5232323232323233,
+        "precision": 0.9283154121863799,
+        "recall": 0.36427566807313644
+      },
+      "val_metrics": {
+        "accuracy": 0.974,
+        "balanced_accuracy": 0.7044829282609016,
+        "f1": 0.5603864734299517,
+        "precision": 0.8787878787878788,
+        "recall": 0.41134751773049644
+      }
+    },
+    {
+      "concept_name": "vase",
+      "concept_index_80": 75,
+      "category_index_91": 86,
+      "threshold": 0.06725262356306125,
+      "train_metrics": {
+        "accuracy": 0.97792,
+        "balanced_accuracy": 0.6276054257869398,
+        "f1": 0.4,
+        "precision": 0.9154228855721394,
+        "recall": 0.25591098748261476
+      },
+      "val_metrics": {
+        "accuracy": 0.9748571428571429,
+        "balanced_accuracy": 0.6279411764705882,
+        "f1": 0.37142857142857144,
+        "precision": 0.65,
+        "recall": 0.26
+      }
+    },
+    {
+      "concept_name": "scissors",
+      "concept_index_80": 76,
+      "category_index_91": 87,
+      "threshold": 0.09061570011661621,
+      "train_metrics": {
+        "accuracy": 0.99668,
+        "balanced_accuracy": 0.6733468973852244,
+        "f1": 0.5088757396449705,
+        "precision": 0.9555555555555556,
+        "recall": 0.3467741935483871
+      },
+      "val_metrics": {
+        "accuracy": 0.9965714285714286,
+        "balanced_accuracy": 0.6666666666666666,
+        "f1": 0.5,
+        "precision": 1.0,
+        "recall": 0.3333333333333333
+      }
+    },
+    {
+      "concept_name": "teddy bear",
+      "concept_index_80": 77,
+      "category_index_91": 88,
+      "threshold": 0.09089767501385274,
+      "train_metrics": {
+        "accuracy": 0.99472,
+        "balanced_accuracy": 0.8029958693788481,
+        "f1": 0.7490494296577946,
+        "precision": 0.9800995024875622,
+        "recall": 0.6061538461538462
+      },
+      "val_metrics": {
+        "accuracy": 0.994,
+        "balanced_accuracy": 0.8359584151347492,
+        "f1": 0.7692307692307693,
+        "precision": 0.8974358974358975,
+        "recall": 0.6730769230769231
+      }
+    },
+    {
+      "concept_name": "hair drier",
+      "concept_index_80": 78,
+      "category_index_91": 89,
+      "threshold": 0.10719038113085683,
+      "train_metrics": {
+        "accuracy": 0.99948,
+        "balanced_accuracy": 0.5714085602222959,
+        "f1": 0.23529411764705882,
+        "precision": 0.6666666666666666,
+        "recall": 0.14285714285714285
+      },
+      "val_metrics": {
+        "accuracy": 0.9988571428571429,
+        "balanced_accuracy": 0.7498568975386377,
+        "f1": 0.6,
+        "precision": 0.75,
+        "recall": 0.5
+      }
+    },
+    {
+      "concept_name": "toothbrush",
+      "concept_index_80": 79,
+      "category_index_91": 90,
+      "threshold": 0.0925551053278432,
+      "train_metrics": {
+        "accuracy": 0.99796,
+        "balanced_accuracy": 0.7526268143514921,
+        "f1": 0.6433566433566433,
+        "precision": 0.8846153846153846,
+        "recall": 0.5054945054945055
+      },
+      "val_metrics": {
+        "accuracy": 0.996,
+        "balanced_accuracy": 0.7307692307692308,
+        "f1": 0.631578947368421,
+        "precision": 1.0,
+        "recall": 0.46153846153846156
+      }
+    }
+  ]
+}
