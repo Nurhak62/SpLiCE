@@ -214,14 +214,35 @@ def train(
             balanced_accs.append(b_acc.item())
 
             # Hard negative accuracy for this rule
-            hard_neg_mask = neg_types_c != 0
-            num_hard = hard_neg_mask.sum().item()
-            hard_neg_counts.append(int(num_hard))
-            if num_hard > 0:
-                hard_neg_preds = preds_c[hard_neg_mask]
-                hard_neg_labels = labels_c[hard_neg_mask]
-                hard_neg_correct = (hard_neg_preds == hard_neg_labels).sum().float()
-                hard_neg_accs.append((hard_neg_correct / num_hard).item())
+            # --- OLD CODE (grouped hard negative accuracy) ---
+            # hard_neg_mask = neg_types_c != 0
+            # num_hard = hard_neg_mask.sum().item()
+            # hard_neg_counts.append(int(num_hard))
+            # if num_hard > 0:
+            #     hard_neg_preds = preds_c[hard_neg_mask]
+            #     hard_neg_labels = labels_c[hard_neg_mask]
+            #     hard_neg_correct = (hard_neg_preds == hard_neg_labels).sum().float()
+            #     hard_neg_accs.append((hard_neg_correct / num_hard).item())
+            # else:
+            #     hard_neg_accs.append(0.0)
+
+            # --- NEW CODE (accuracy per type, averaged over types) ---
+            unique_types = torch.unique(neg_types_c)
+            unique_types = unique_types[unique_types != 0]
+            
+            type_accs = []
+            total_hard_samples = 0
+            for t in unique_types:
+                mask_t = neg_types_c == t
+                num_t = mask_t.sum().item()
+                if num_t > 0:
+                    total_hard_samples += num_t
+                    correct_t = ((preds_c[mask_t] == labels_c[mask_t]).sum().float()).item()
+                    type_accs.append(correct_t / num_t)
+            
+            hard_neg_counts.append(int(total_hard_samples))
+            if len(type_accs) > 0:
+                hard_neg_accs.append(np.mean(type_accs))
             else:
                 hard_neg_accs.append(0.0)
             

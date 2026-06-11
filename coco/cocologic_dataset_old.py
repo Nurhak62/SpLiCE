@@ -52,9 +52,9 @@ class CocoLogicDataset(Dataset):
         self.track_logic_activations = False  # Flag to control counting
         if self.use_clip_features:
             if 'train' in json_path:
-                self.clip_features_dir = '/workspaces/SpLiCE/coco/siglip_features_80/train'
+                self.clip_features_dir = '/workspaces/SpLiCE/coco/clip_features/train'
             elif 'test' in json_path or 'val' in json_path:
-                self.clip_features_dir = '/workspaces/SpLiCE/coco/siglip_features_80/val'
+                self.clip_features_dir = '/workspaces/SpLiCE/coco/clip_features/val'
             else:
                 raise ValueError("Cannot determine split from json_path")
             # Initialize means (will be lazily loaded via _get_clip_means())
@@ -276,7 +276,7 @@ class CocoLogicDataset(Dataset):
             return self._cached_clip_means
 
         # Use the train directory for threshold computation
-        train_dir = '/workspaces/SpLiCE/coco/siglip_features_80/train' # ABC
+        train_dir = '/workspaces/SpLiCE/coco/clip_features/train' # ABC
         
 
         # Compute thresholds from training data

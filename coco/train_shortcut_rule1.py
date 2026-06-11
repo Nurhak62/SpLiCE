@@ -157,24 +157,24 @@ class Rule1Dataset(Dataset):
                 Augmented tensor of shape (96,) or (B, 96) with additional 16 logic component features.
             """
             # Indices based on COCO class names
-            # idx_person = 0
-            # idx_bicycle = 1
-            # idx_car = 2
-            # idx_motorcycle = 3
-            # idx_bus = 5
-            # idx_train = 6
-            # idx_traffic_light = 9
-            # idx_bottle = 39
-            # idx_cup = 41
-            # idx_pizza = 53
-            # idx_dog = 16
-            # idx_chair = 56
-            # idx_couch = 57
-
+            idx_person = 0
             idx_bicycle = 1
-            idx_bus = 2
-            idx_train = 3
-            idx_traffic_light = 0
+            idx_car = 2
+            idx_motorcycle = 3
+            idx_bus = 5
+            idx_train = 6
+            idx_traffic_light = 9
+            idx_bottle = 39
+            idx_cup = 41
+            idx_pizza = 53
+            idx_dog = 16
+            idx_chair = 56
+            idx_couch = 57
+
+            # idx_bicycle = 1
+            # idx_bus = 2
+            # idx_train = 3
+            # idx_traffic_light = 0
 
             means = self._get_clip_means().to(clip_concepts.device)
             
@@ -186,44 +186,44 @@ class Rule1Dataset(Dataset):
             r1_p2 = active[..., idx_traffic_light] & active[..., idx_bus]
             r1_p3 = active[..., idx_traffic_light] & active[..., idx_train]
             
-            # # Rule 2: Double Serving (3 components, exactly 2 present means the 3rd must be False)
-            # r2_p1 = active[..., idx_bottle] & active[..., idx_cup] & ~active[..., idx_pizza]
-            # r2_p2 = active[..., idx_bottle] & ~active[..., idx_cup] & active[..., idx_pizza]
-            # r2_p3 = ~active[..., idx_bottle] & active[..., idx_cup] & active[..., idx_pizza]
+            # Rule 2: Double Serving (3 components, exactly 2 present means the 3rd must be False)
+            r2_p1 = active[..., idx_bottle] & active[..., idx_cup] & ~active[..., idx_pizza]
+            r2_p2 = active[..., idx_bottle] & ~active[..., idx_cup] & active[..., idx_pizza]
+            r2_p3 = ~active[..., idx_bottle] & active[..., idx_cup] & active[..., idx_pizza]
             
-            # # Rule 4: Dog or Car (2 components, XOR)
-            # r4_p1 = active[..., idx_dog] & ~active[..., idx_car]
-            # r4_p2 = ~active[..., idx_dog] & active[..., idx_car]
+            # Rule 4: Dog or Car (2 components, XOR)
+            r4_p1 = active[..., idx_dog] & ~active[..., idx_car]
+            r4_p2 = ~active[..., idx_dog] & active[..., idx_car]
             
-            # # Rule 7: Empty Seat (2 components)
-            # r7_p1 = active[..., idx_couch] & ~active[..., idx_person]
-            # r7_p2 = active[..., idx_chair] & ~active[..., idx_person]
+            # Rule 7: Empty Seat (2 components)
+            r7_p1 = active[..., idx_couch] & ~active[..., idx_person]
+            r7_p2 = active[..., idx_chair] & ~active[..., idx_person]
             
-            # # Rule 8: Single Mode Traffic (4 components, exactly 1 present)
-            # # Helper masks to ensure the *other* 3 vehicles are absent
-            # no_motor_car_bus = ~active[..., idx_motorcycle] & ~active[..., idx_car] & ~active[..., idx_bus]
-            # no_bike_car_bus = ~active[..., idx_bicycle] & ~active[..., idx_car] & ~active[..., idx_bus]
-            # no_bike_motor_bus = ~active[..., idx_bicycle] & ~active[..., idx_motorcycle] & ~active[..., idx_bus]
-            # no_bike_motor_car = ~active[..., idx_bicycle] & ~active[..., idx_motorcycle] & ~active[..., idx_car]
+            # Rule 8: Single Mode Traffic (4 components, exactly 1 present)
+            # Helper masks to ensure the *other* 3 vehicles are absent
+            no_motor_car_bus = ~active[..., idx_motorcycle] & ~active[..., idx_car] & ~active[..., idx_bus]
+            no_bike_car_bus = ~active[..., idx_bicycle] & ~active[..., idx_car] & ~active[..., idx_bus]
+            no_bike_motor_bus = ~active[..., idx_bicycle] & ~active[..., idx_motorcycle] & ~active[..., idx_bus]
+            no_bike_motor_car = ~active[..., idx_bicycle] & ~active[..., idx_motorcycle] & ~active[..., idx_car]
             
-            # r8_p1 = active[..., idx_bicycle] & no_motor_car_bus
-            # r8_p2 = active[..., idx_motorcycle] & no_bike_car_bus
-            # r8_p3 = active[..., idx_car] & no_bike_motor_bus
-            # r8_p4 = active[..., idx_bus] & no_bike_motor_car
+            r8_p1 = active[..., idx_bicycle] & no_motor_car_bus
+            r8_p2 = active[..., idx_motorcycle] & no_bike_car_bus
+            r8_p3 = active[..., idx_car] & no_bike_motor_bus
+            r8_p4 = active[..., idx_bus] & no_bike_motor_car
             
-            # # Rule 9: Personal Transport (2 components, person AND (bike XOR car))
-            # r9_p1 = active[..., idx_person] & active[..., idx_bicycle] & ~active[..., idx_car]
-            # r9_p2 = active[..., idx_person] & ~active[..., idx_bicycle] & active[..., idx_car]
+            # Rule 9: Personal Transport (2 components, person AND (bike XOR car))
+            r9_p1 = active[..., idx_person] & active[..., idx_bicycle] & ~active[..., idx_car]
+            r9_p2 = active[..., idx_person] & ~active[..., idx_bicycle] & active[..., idx_car]
             
-            # # Stack all 16 logic features (dim=-1 handles both single and batch cases)
-            # logic_features = torch.stack([
-            #     r1_p1.float(), r1_p2.float(), r1_p3.float(),             # Rule 1
-            #     r2_p1.float(), r2_p2.float(), r2_p3.float(),             # Rule 2
-            #     r4_p1.float(), r4_p2.float(),                            # Rule 4
-            #     r7_p1.float(), r7_p2.float(),                            # Rule 7
-            #     r8_p1.float(), r8_p2.float(), r8_p3.float(), r8_p4.float(), # Rule 8
-            #     r9_p1.float(), r9_p2.float()                             # Rule 9
-            # ], dim=-1)
+            # Stack all 16 logic features (dim=-1 handles both single and batch cases)
+            logic_features = torch.stack([
+                r1_p1.float(), r1_p2.float(), r1_p3.float(),             # Rule 1
+                r2_p1.float(), r2_p2.float(), r2_p3.float(),             # Rule 2
+                r4_p1.float(), r4_p2.float(),                            # Rule 4
+                r7_p1.float(), r7_p2.float(),                            # Rule 7
+                r8_p1.float(), r8_p2.float(), r8_p3.float(), r8_p4.float(), # Rule 8
+                r9_p1.float(), r9_p2.float()                             # Rule 9
+            ], dim=-1)
             logic_features = torch.stack([
                 r1_p1.float(), r1_p2.float(), r1_p3.float(),
             ], dim=-1)
@@ -356,23 +356,43 @@ def evaluate(model, dataloader, criterion, device):
     balanced_acc = (sensitivity + specificity) / 2.0
 
     # --- Hard Negative metrics ---
-    # Hard negatives: negative_type != 0 (these are challenging negatives)
-    hard_neg_mask = all_neg_types != 0
-    num_hard_neg = hard_neg_mask.sum().item()
+    # --- OLD CODE (grouped hard negative accuracy) ---
+    # hard_neg_mask = all_neg_types != 0
+    # num_hard_neg = hard_neg_mask.sum().item()
+    # if num_hard_neg > 0:
+    #     hard_neg_preds = all_preds[hard_neg_mask]
+    #     hard_neg_labels = all_labels[hard_neg_mask]
+    #     # Hard negatives should have label=0. Correct prediction = model outputs 0.
+    #     hard_neg_correct = (hard_neg_preds == hard_neg_labels).sum().float()
+    #     hard_neg_acc = (hard_neg_correct / num_hard_neg).item()
+    #     # How many hard negatives did the model incorrectly predict as positive?
+    #     hard_neg_misclassified = (hard_neg_preds == 1).sum().item()
+    # else:
+    #     hard_neg_acc = 0.0
+    #     hard_neg_misclassified = 0
 
-    if num_hard_neg > 0:
-        hard_neg_preds = all_preds[hard_neg_mask]
-        hard_neg_labels = all_labels[hard_neg_mask]
+    # --- NEW CODE (accuracy per type, averaged over types) ---
+    unique_types = torch.unique(all_neg_types)
+    unique_types = unique_types[unique_types != 0]
 
-        # Hard negatives should have label=0. Correct prediction = model outputs 0.
-        hard_neg_correct = (hard_neg_preds == hard_neg_labels).sum().float()
-        hard_neg_acc = (hard_neg_correct / num_hard_neg).item()
+    type_accs = []
+    total_hard_samples = 0
+    total_misclassified = 0
+    for t in unique_types:
+        mask_t = all_neg_types == t
+        num_t = mask_t.sum().item()
+        if num_t > 0:
+            total_hard_samples += num_t
+            correct_t = ((all_preds[mask_t] == all_labels[mask_t]).sum().float()).item()
+            type_accs.append(correct_t / num_t)
+            total_misclassified += (all_preds[mask_t] == 1).sum().item()
 
-        # How many hard negatives did the model incorrectly predict as positive?
-        hard_neg_misclassified = (hard_neg_preds == 1).sum().item()
+    num_hard_neg = total_hard_samples
+    hard_neg_misclassified = total_misclassified
+    if len(type_accs) > 0:
+        hard_neg_acc = np.mean(type_accs)
     else:
         hard_neg_acc = 0.0
-        hard_neg_misclassified = 0
 
     # --- Easy Negative metrics ---
     # Easy negatives: negative_type == 0 AND label == 0
