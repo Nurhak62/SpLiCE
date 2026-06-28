@@ -57,7 +57,7 @@ class COCOLogicDetectorCountsDataset(Dataset):
     Dataset for loading precomputed Mask-R-CNN detector count tensors and rule labels.
     Used for training and evaluating CBM predictors.
     """
-    def __init__(self, json_path, counts_path):
+    def __init__(self, json_path, counts_path, problog_components_path=None):
         self.json_path = json_path
         self.counts_path = counts_path
         
@@ -72,6 +72,12 @@ class COCOLogicDetectorCountsDataset(Dataset):
         assert len(self.counts) == len(self.image_ids), \
             f"Counts length ({len(self.counts)}) does not match JSON length ({len(self.image_ids)})"
             
+        self.problog_components = None
+        if problog_components_path is not None:
+            self.problog_components = torch.load(problog_components_path, map_location="cpu")
+            assert len(self.problog_components) == len(self.image_ids), \
+                f"ProbLog components length ({len(self.problog_components)}) does not match JSON length ({len(self.image_ids)})"
+            
     def __len__(self):
         return len(self.image_ids)
         
@@ -83,4 +89,6 @@ class COCOLogicDetectorCountsDataset(Dataset):
         labels = torch.tensor(sample["labels"], dtype=torch.float32)
         negative_type = torch.tensor(sample.get("negative_type", [0]*10), dtype=torch.float32)
         
+        if self.problog_components is not None:
+            return counts, labels, negative_type, self.problog_components[idx]
         return counts, labels, negative_type

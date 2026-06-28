@@ -194,9 +194,12 @@ def train(
         all_labels = torch.cat(all_labels, dim=0)
         all_neg_types = torch.cat(all_neg_types, dim=0)
         
+        rule_comps_list = [item["rule_components"] for item in val_loader.dataset.items]
+        
         balanced_accs = []
         hard_neg_accs = []
         hard_neg_counts = []
+        rule_comp_accs = []
         for c in range(output_dim):
             preds_c = all_preds[:, c]
             labels_c = all_labels[:, c]
@@ -245,6 +248,29 @@ def train(
                 hard_neg_accs.append(np.mean(type_accs))
             else:
                 hard_neg_accs.append(0.0)
+                
+            # --- Rule Components Accuracy (accuracy per component type, averaged over types) ---
+            rule_comps_c = [comps_list[c] for comps_list in rule_comps_list]
+            unique_comps = set()
+            for comps_list in rule_comps_c:
+                for comp in comps_list:
+                    if comp > 0:
+                        unique_comps.add(comp)
+            unique_comps = sorted(list(unique_comps))
+            
+            comp_accs_c = []
+            for comp in unique_comps:
+                mask = [comp in comps_list for comps_list in rule_comps_c]
+                mask_tensor = torch.tensor(mask, dtype=torch.bool, device=preds_c.device)
+                num_samples = mask_tensor.sum().item()
+                if num_samples > 0:
+                    correct = (preds_c[mask_tensor] == 1.0).sum().item()
+                    comp_accs_c.append(correct / num_samples)
+            
+            if len(comp_accs_c) > 0:
+                rule_comp_accs.append(np.mean(comp_accs_c))
+            else:
+                rule_comp_accs.append(1.0) # vacuously correct
             
         # 3. Geometric Mean über alle Balanced Accuracies
         b_accs_arr = np.array(balanced_accs)
@@ -281,6 +307,9 @@ def train(
         per_rule_str_hard_neg = f"{line1_hard_neg}\n{line2_hard_neg}"
         print("Hard Negatives Accuracy:")
         print(per_rule_str_hard_neg)
+
+        mean_rule_comp_acc = np.mean(rule_comp_accs)
+        print(f"Rule Components Accuracy (Mean): {mean_rule_comp_acc*100:.2f}%")
         print()
         
         # 4. Early Stopping Logik

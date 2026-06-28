@@ -64,25 +64,29 @@ def process_split(json_path, base_path, detector, score_thresh, device, batch_si
 
 def main():
     parser = argparse.ArgumentParser(description="Precompute MaskRCNN detector category counts")
+    default_base_path = "/datasets/coco/images" if os.path.exists("/datasets/coco/images") else "../datasets/coco/images"
     parser.add_argument("--train_json", type=str, default="cocologic_train_final.json")
     parser.add_argument("--test_json", type=str, default="cocologic_test_final.json")
-    parser.add_argument("--base_path", type=str, default="../datasets/coco/images")
+    parser.add_argument("--base_path", type=str, default=default_base_path)
     parser.add_argument("--score_thresh", type=float, default=0.2)
     parser.add_argument("--output_dir", type=str, default="preprocessings/")
     parser.add_argument("--device", type=str, default=None)
-    parser.add_argument("--subsampled", action="store_true",
-                        help="Use subsampled dataset and name outputs accordingly")
     parser.add_argument("--batch_size", type=int, default=16, help="Batch size for MaskRCNN inference")
     args = parser.parse_args()
 
-    if args.subsampled:
-        args.train_json = "cocologic_train_subsampled_final.json"
-        args.test_json = "cocologic_test_subsampled_final.json"
-
-    suffix = "_subsampled" if args.subsampled else ""
+    # Resolve JSON paths to parent directory if not found locally
+    for path_attr in ["train_json", "test_json"]:
+        val = getattr(args, path_attr)
+        if not os.path.exists(val):
+            parent_val = os.path.join("..", val)
+            if os.path.exists(parent_val):
+                setattr(args, path_attr, parent_val)
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
+    print(f"Train JSON: {args.train_json}")
+    print(f"Test JSON: {args.test_json}")
+    print(f"Base path:  {args.base_path}")
 
     os.makedirs(args.output_dir, exist_ok=True)
 
@@ -91,7 +95,7 @@ def main():
     for split_name, json_path in [("train", args.train_json), ("test", args.test_json)]:
         print(f"\n--- Processing {split_name} split ---")
         counts = process_split(json_path, args.base_path, detector, args.score_thresh, device, args.batch_size)
-        out_path = os.path.join(args.output_dir, f"od_{split_name}{suffix}_category_counts.pt")
+        out_path = os.path.join(args.output_dir, f"od_{split_name}_category_counts.pt")
         torch.save(counts, out_path)
         print(f"Saved {out_path} — shape {counts.shape}")
 

@@ -64,6 +64,7 @@ class Rule1Dataset(Dataset):
                 "image_id": image_id,
                 "rule1_label": rule1_label,
                 "rule1_neg_type": rule1_neg_type,
+                "rule_components": sample.get("rule_components", [[] for _ in range(10)]),
             })
 
     
@@ -146,90 +147,36 @@ class Rule1Dataset(Dataset):
     #     return torch.cat([clip_concepts, soft_logic_features], dim=-1)
     
     def add_logic_to_clip(self, clip_concepts):
-            """Append logic constraints to the CLIP concept vector.
-            
-            Supports both single samples (80,) and batches (B, 80).
-            
-            Args:
-                clip_concepts: Tensor of shape (80,) or (B, 80) with CLIP concept values.
-            
-            Returns:
-                Augmented tensor of shape (96,) or (B, 96) with additional 16 logic component features.
-            """
-            # Indices based on COCO class names
-            idx_person = 0
-            idx_bicycle = 1
-            idx_car = 2
-            idx_motorcycle = 3
-            idx_bus = 5
-            idx_train = 6
-            idx_traffic_light = 9
-            idx_bottle = 39
-            idx_cup = 41
-            idx_pizza = 53
-            idx_dog = 16
-            idx_chair = 56
-            idx_couch = 57
+        """Append logic constraints to the CLIP concept vector.
+        
+        Supports both single samples (4,) and batches (B, 4).
+        
+        Args:
+            clip_concepts: Tensor of shape (4,) or (B, 4) with CLIP concept values.
+        
+        Returns:
+            Augmented tensor of shape (7,) or (B, 7) with additional 3 logic component features.
+        """
+        idx_traffic_light = 0
+        idx_bicycle = 1
+        idx_bus = 2
+        idx_train = 3
 
-            # idx_bicycle = 1
-            # idx_bus = 2
-            # idx_train = 3
-            # idx_traffic_light = 0
-
-            means = self._get_clip_means().to(clip_concepts.device)
+        means = self._get_clip_means().to(clip_concepts.device)
+        
+        # Determine active concepts: value > mean
+        active = clip_concepts > means
+        
+        # Rule 1: Signal and Ride (3 components)
+        r1_p1 = active[..., idx_traffic_light] & active[..., idx_bicycle]
+        r1_p2 = active[..., idx_traffic_light] & active[..., idx_bus]
+        r1_p3 = active[..., idx_traffic_light] & active[..., idx_train]
+        
+        logic_features = torch.stack([
+            r1_p1.float(), r1_p2.float(), r1_p3.float(),
+        ], dim=-1)
             
-            # Determine active concepts: value > mean (works for both single and batch)
-            active = clip_concepts > means
-            
-            # Rule 1: Signal and Ride (3 components)
-            r1_p1 = active[..., idx_traffic_light] & active[..., idx_bicycle]
-            r1_p2 = active[..., idx_traffic_light] & active[..., idx_bus]
-            r1_p3 = active[..., idx_traffic_light] & active[..., idx_train]
-            
-            # Rule 2: Double Serving (3 components, exactly 2 present means the 3rd must be False)
-            r2_p1 = active[..., idx_bottle] & active[..., idx_cup] & ~active[..., idx_pizza]
-            r2_p2 = active[..., idx_bottle] & ~active[..., idx_cup] & active[..., idx_pizza]
-            r2_p3 = ~active[..., idx_bottle] & active[..., idx_cup] & active[..., idx_pizza]
-            
-            # Rule 4: Dog or Car (2 components, XOR)
-            r4_p1 = active[..., idx_dog] & ~active[..., idx_car]
-            r4_p2 = ~active[..., idx_dog] & active[..., idx_car]
-            
-            # Rule 7: Empty Seat (2 components)
-            r7_p1 = active[..., idx_couch] & ~active[..., idx_person]
-            r7_p2 = active[..., idx_chair] & ~active[..., idx_person]
-            
-            # Rule 8: Single Mode Traffic (4 components, exactly 1 present)
-            # Helper masks to ensure the *other* 3 vehicles are absent
-            no_motor_car_bus = ~active[..., idx_motorcycle] & ~active[..., idx_car] & ~active[..., idx_bus]
-            no_bike_car_bus = ~active[..., idx_bicycle] & ~active[..., idx_car] & ~active[..., idx_bus]
-            no_bike_motor_bus = ~active[..., idx_bicycle] & ~active[..., idx_motorcycle] & ~active[..., idx_bus]
-            no_bike_motor_car = ~active[..., idx_bicycle] & ~active[..., idx_motorcycle] & ~active[..., idx_car]
-            
-            r8_p1 = active[..., idx_bicycle] & no_motor_car_bus
-            r8_p2 = active[..., idx_motorcycle] & no_bike_car_bus
-            r8_p3 = active[..., idx_car] & no_bike_motor_bus
-            r8_p4 = active[..., idx_bus] & no_bike_motor_car
-            
-            # Rule 9: Personal Transport (2 components, person AND (bike XOR car))
-            r9_p1 = active[..., idx_person] & active[..., idx_bicycle] & ~active[..., idx_car]
-            r9_p2 = active[..., idx_person] & ~active[..., idx_bicycle] & active[..., idx_car]
-            
-            # Stack all 16 logic features (dim=-1 handles both single and batch cases)
-            logic_features = torch.stack([
-                r1_p1.float(), r1_p2.float(), r1_p3.float(),             # Rule 1
-                r2_p1.float(), r2_p2.float(), r2_p3.float(),             # Rule 2
-                r4_p1.float(), r4_p2.float(),                            # Rule 4
-                r7_p1.float(), r7_p2.float(),                            # Rule 7
-                r8_p1.float(), r8_p2.float(), r8_p3.float(), r8_p4.float(), # Rule 8
-                r9_p1.float(), r9_p2.float()                             # Rule 9
-            ], dim=-1)
-            logic_features = torch.stack([
-                r1_p1.float(), r1_p2.float(), r1_p3.float(),
-            ], dim=-1)
-                
-            # Append to concept vector (dim=-1 handles both single and batch cases)
-            return torch.cat([clip_concepts, logic_features], dim=-1) # torch.cat([clip_concepts, logic_features], dim=-1)
+        return torch.cat([clip_concepts, logic_features], dim=-1)
 
     def __len__(self):
         return len(self.items)
@@ -394,6 +341,30 @@ def evaluate(model, dataloader, criterion, device):
     else:
         hard_neg_acc = 0.0
 
+    # --- Rule Components Accuracy (accuracy per component type, averaged over types) ---
+    rule_comps_list = [item["rule_components"] for item in dataloader.dataset.items]
+    rule_comps_c = [comps_list[0] for comps_list in rule_comps_list]
+    unique_comps = set()
+    for comps_list in rule_comps_c:
+        for comp in comps_list:
+            if comp > 0:
+                unique_comps.add(comp)
+    unique_comps = sorted(list(unique_comps))
+    
+    comp_accs_c = []
+    for comp in unique_comps:
+        mask = [comp in comps_list for comps_list in rule_comps_c]
+        mask_tensor = torch.tensor(mask, dtype=torch.bool, device=all_preds.device)
+        num_samples = mask_tensor.sum().item()
+        if num_samples > 0:
+            correct = (all_preds[mask_tensor] == 1.0).sum().item()
+            comp_accs_c.append(correct / num_samples)
+            
+    if len(comp_accs_c) > 0:
+        rule_comp_acc = np.mean(comp_accs_c)
+    else:
+        rule_comp_acc = 1.0 # vacuously correct
+
     # --- Easy Negative metrics ---
     # Easy negatives: negative_type == 0 AND label == 0
     easy_neg_mask = (all_neg_types == 0) & (all_labels == 0)
@@ -417,6 +388,8 @@ def evaluate(model, dataloader, criterion, device):
         "hard_neg_acc": hard_neg_acc,
         "hard_neg_total": int(num_hard_neg),
         "hard_neg_misclassified": int(hard_neg_misclassified),
+        # Rule components metrics
+        "rule_comp_acc": rule_comp_acc,
         # Easy negative metrics
         "easy_neg_acc": easy_neg_acc,
         "easy_neg_total": int(num_easy_neg),
@@ -507,7 +480,8 @@ def train(
             f"Bal.Acc={val_metrics['balanced_acc']*100:.2f}%, "
             f"Sens={val_metrics['sensitivity']*100:.1f}%, "
             f"Spec={val_metrics['specificity']*100:.1f}%, "
-            f"HardNeg.Acc={val_metrics['hard_neg_acc']*100:.1f}%"
+            f"HardNeg.Acc={val_metrics['hard_neg_acc']*100:.1f}%, "
+            f"RuleComp.Acc={val_metrics['rule_comp_acc']*100:.1f}%"
         )
 
         # Track the best accuracy achieved (for reporting)                                                        
@@ -535,6 +509,7 @@ def train(
     print(f"  TP={final_metrics['tp']}, TN={final_metrics['tn']}, "
           f"FP={final_metrics['fp']}, FN={final_metrics['fn']}")
     print(f"  Hard Negative Accuracy:         {final_metrics['hard_neg_acc']*100:.2f}%")
+    print(f"  Rule Components Accuracy:       {final_metrics['rule_comp_acc']*100:.2f}%")
     print(f"  Easy Negative Accuracy:         {final_metrics['easy_neg_acc']*100:.2f}%")
     print()
     print(f"  Best Balanced Accuracy: {best_balanced_acc*100:.2f}%")
