@@ -15,7 +15,8 @@ This directory contains scripts and datasets for using a supervised **Mask-R-CNN
   - `COCOLogicDetectorCountsDataset`: A lightweight dataset that loads precomputed count tensors and target rule labels for fast training.
 - **[simple_cbm.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/simple_cbm.py)**: Trains a Concept Bottleneck Model (CBM) using either a Linear or MLP layer to predict the 10 COCOLogic rules from the Mask-R-CNN concept counts. Supports loading precomputed ProbLog components.
 - **[accuracy_component.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/accuracy_component.py)**: Measures the accuracy, balanced accuracy, F1-score, TPR, TNR, and confusion matrix counts for all 23 logic rule components directly from the Mask-R-CNN concept counts against ground-truth JSON labels.
-- **[problog/generate_problog_components.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/problog/generate_problog_components.py)**: Evaluates the 23 logic rule components using exact probabilistic logic over raw Mask R-CNN detections via ProbLog. Outputs continuous `(N, 23)` probability tensors saved in `preprocessings_raw/`.
+- **[problog/generate_problog_components.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/problog/generate_problog_components.py)**: Evaluates the 23 logic rule components or 10 rule probabilities using exact probabilistic logic over raw Mask R-CNN detections via ProbLog. Outputs continuous probability tensors saved in `preprocessings_raw/`.
+- **[problog/evaluate_problog_rules.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/problog/evaluate_problog_rules.py)**: Evaluates direct ProbLog rule predictions (without training a downstream model) against ground truth rules and hard negative splits.
 
 ---
 
@@ -167,3 +168,53 @@ python problog/evaluate_problog_rules.py --find_best_threshold
 > * **Type-Averaged Approach**: Calculates accuracy separately for each unique, non-zero `negative_type` value for a given rule (e.g. type `1`, `2`, `3`), averages those type-level accuracies to obtain the rule's hard negative accuracy, and then takes the macro-average of those rule-level scores across all rules.
 >
 > Please ensure any new evaluation scripts added to this directory follow this correct type-averaged metric structure.
+
+---
+
+## Zero-Shot & Transformer-based Concept Encoders
+
+To overcome the recall limits of supervised Mask R-CNN, we integrated modern zero-shot and transformer-based object detection models (**Grounding DINO**, **OWLv2**, and **RF-DETR**) as the concept representation layers. We also implemented **Platt Scaling** score calibration to align confidence values with empirical probabilities.
+
+### 1. File Descriptions
+
+#### Grounding DINO
+*   **[generate_detector_raw_dino.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/generate_detector_raw_dino.py)**: Performs zero-shot object detection using `IDEA-Research/grounding-dino-base`, prompting with COCO classes separated by periods. Mapped detections are saved to `preprocessings_dino_raw/`.
+*   **[run_dino_extraction_parallel.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_dino_extraction_parallel.py)**: Multi-process process-launcher that parallelizes Grounding DINO extraction across the 4 active GPUs.
+*   **[merge_dino_chunks.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/merge_dino_chunks.py)**: Merges train/test chunks produced by the parallel processes.
+*   **[run_all_dino_downstream.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_all_dino_downstream.py)**: Automates the entire downstream evaluation sweeps (F1 optimization, MLP prediction, Linear CBMs, ProbLog, and Direct Symbolic prediction) and generates a comparative report.
+
+#### OWLv2
+*   **[generate_detector_raw_owl.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/generate_detector_raw_owl.py)**: Runs zero-shot detection using `google/owlv2-base-patch16-ensemble` with standard prompt lists. Detections are saved to `preprocessings_owl_raw/`.
+*   **[run_owl_extraction_parallel.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_owl_extraction_parallel.py)**: Parallel process loader that extracts OWLv2 features across GPUs.
+*   **[merge_owl_chunks.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/merge_owl_chunks.py)**: Merges OWLv2 prediction chunks.
+*   **[run_all_owl_evals.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_all_owl_evals.py)**: Runs score calibration, downstream sweeps, and parses stdout to extract complete Precision and Recall tables.
+
+#### RF-DETR
+*   **[generate_detector_raw_rf_detr.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/generate_detector_raw_rf_detr.py)**: Runs real-time transformer detection using `Roboflow/rf-detr-medium` (DINOv2 backbone). Bypasses local PyTorch version check issues with importlib metadata spoofing. Saves outputs to `preprocessings_rf_detr_raw/`.
+*   **[run_rf_detr_extraction_parallel.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_rf_detr_extraction_parallel.py)**: Parallel process launcher that extracts RF-DETR features across GPUs.
+*   **[merge_rf_detr_chunks.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/merge_rf_detr_chunks.py)**: Merges RF-DETR prediction chunks.
+*   **[run_all_rf_detr_evals.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_all_rf_detr_evals.py)**: Runs calibration, downstream sweeps, and parses stdout to extract complete Precision and Recall tables.
+
+#### Calibration & Baselines
+*   **[calibrate_dino_scores.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/calibrate_dino_scores.py)**: Calibrates raw detector confidence scores using Platt Scaling (class-specific Logistic Regression) fitted on the training split via a count-budget surrogate strategy.
+*   **[run_calibrated_mask_rcnn_evals.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_calibrated_mask_rcnn_evals.py)**: Calibrates Mask R-CNN scores and evaluates them on ProbLog configs.
+*   **[run_continuous_sum_baselines.py](file:///workspaces/SpLiCE/coco/mask_r_cnn/run_continuous_sum_baselines.py)**: Trains downstream Linear CBMs directly on the 80-dimensional raw continuous sum features across all 4 encoders.
+
+---
+
+### 2. Execution Guide
+
+#### Step A: Parallel Feature Extraction
+To run parallel extraction across GPUs (e.g. for RF-DETR):
+```bash
+python run_rf_detr_extraction_parallel.py --num_gpus 4 --batch_size 16
+```
+This automatically runs the extraction processes, saves logs, and merges the chunks into `preprocessings_rf_detr_raw/od_train_raw.pt` and `preprocessings_rf_detr_raw/od_test_raw.pt`.
+
+#### Step B: Calibration and Downstream Sweeps
+To calibrate the raw scores and run all downstream configurations:
+```bash
+python run_all_rf_detr_evals.py
+```
+This fits Platt Scaling parameters on the train split, outputs calibrated features, trains CBMs, runs the Symbolic Predictor, and writes summary reports with full Precision and Recall tables.
+
