@@ -1,0 +1,16 @@
+{
+  "detector": "rf_detr",
+  "formulation": "classification",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.029842857142857143,
+    "mse": 0.07965714285714286,
+    "exact_match_pct": 33.22857142857143,
+    "derived_macro_f1": 0.8570627313212285,
+    "derived_micro_f1": 0.8749293078696655,
+    "derived_macro_precision": 0.8788738900071162,
+    "derived_macro_recall": 0.8431937891350229,
+    "derived_macro_accuracy": 0.9897321428571428
+  }
+}

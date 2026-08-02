@@ -1,0 +1,16 @@
+{
+  "detector": "maskrcnn",
+  "formulation": "corn",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.04588571428571429,
+    "mse": 0.11486428571428571,
+    "exact_match_pct": 18.371428571428574,
+    "derived_macro_f1": 0.7602516739315607,
+    "derived_micro_f1": 0.7931973912325601,
+    "derived_macro_precision": 0.7408444711919455,
+    "derived_macro_recall": 0.7877978187439775,
+    "derived_macro_accuracy": 0.9821071428571428
+  }
+}

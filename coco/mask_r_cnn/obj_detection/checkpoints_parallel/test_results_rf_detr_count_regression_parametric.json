@@ -1,0 +1,16 @@
+{
+  "detector": "rf_detr",
+  "formulation": "regression",
+  "arch": "parametric",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.03221071428571429,
+    "mse": 0.06654642857142858,
+    "exact_match_pct": 27.314285714285713,
+    "derived_macro_f1": 0.0737113442486252,
+    "derived_micro_f1": 0.07920533980915533,
+    "derived_macro_precision": 0.041235714285714285,
+    "derived_macro_recall": 1.0,
+    "derived_macro_accuracy": 0.041235714285714285
+  }
+}

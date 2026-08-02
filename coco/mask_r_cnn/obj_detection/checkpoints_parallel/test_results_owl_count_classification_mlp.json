@@ -1,0 +1,16 @@
+{
+  "detector": "owl",
+  "formulation": "classification",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.039785714285714285,
+    "mse": 0.12087142857142857,
+    "exact_match_pct": 26.200000000000003,
+    "derived_macro_f1": 0.8198278224724765,
+    "derived_micro_f1": 0.8384522992450241,
+    "derived_macro_precision": 0.8396950407409589,
+    "derived_macro_recall": 0.8115088505284207,
+    "derived_macro_accuracy": 0.98655
+  }
+}

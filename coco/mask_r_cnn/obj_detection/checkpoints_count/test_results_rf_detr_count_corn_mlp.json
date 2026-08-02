@@ -1,0 +1,16 @@
+{
+  "detector": "rf_detr",
+  "formulation": "corn",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.029775,
+    "mse": 0.07101785714285715,
+    "exact_match_pct": 31.514285714285716,
+    "derived_macro_f1": 0.8513121393812021,
+    "derived_micro_f1": 0.8741668530530082,
+    "derived_macro_precision": 0.9019924582015808,
+    "derived_macro_recall": 0.8177093654274324,
+    "derived_macro_accuracy": 0.9899535714285714
+  }
+}

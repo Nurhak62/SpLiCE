@@ -1,0 +1,16 @@
+{
+  "detector": "dino",
+  "formulation": "corn",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.050567857142857144,
+    "mse": 0.13463214285714287,
+    "exact_match_pct": 21.17142857142857,
+    "derived_macro_f1": 0.7525150587314142,
+    "derived_micro_f1": 0.7770726060751207,
+    "derived_macro_precision": 0.7288030490792086,
+    "derived_macro_recall": 0.7941409393096339,
+    "derived_macro_accuracy": 0.9800535714285714
+  }
+}

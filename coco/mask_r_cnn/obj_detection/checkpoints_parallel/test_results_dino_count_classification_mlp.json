@@ -1,0 +1,16 @@
+{
+  "detector": "dino",
+  "formulation": "classification",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.04566785714285714,
+    "mse": 0.14785357142857142,
+    "exact_match_pct": 24.857142857142858,
+    "derived_macro_f1": 0.7542375176104692,
+    "derived_micro_f1": 0.7891647462933171,
+    "derived_macro_precision": 0.791135627706398,
+    "derived_macro_recall": 0.7358554310018486,
+    "derived_macro_accuracy": 0.9826821428571428
+  }
+}

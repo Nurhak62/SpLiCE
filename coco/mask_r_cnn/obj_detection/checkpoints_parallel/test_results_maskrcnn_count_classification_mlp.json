@@ -1,0 +1,16 @@
+{
+  "detector": "maskrcnn",
+  "formulation": "classification",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.041671428571428575,
+    "mse": 0.11634285714285714,
+    "exact_match_pct": 21.37142857142857,
+    "derived_macro_f1": 0.7697624163607731,
+    "derived_micro_f1": 0.8045715286596313,
+    "derived_macro_precision": 0.7997923032650738,
+    "derived_macro_recall": 0.7499289597994168,
+    "derived_macro_accuracy": 0.9840607142857143
+  }
+}

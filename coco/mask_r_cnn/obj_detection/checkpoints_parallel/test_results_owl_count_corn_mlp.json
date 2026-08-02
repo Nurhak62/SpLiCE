@@ -1,0 +1,16 @@
+{
+  "detector": "owl",
+  "formulation": "corn",
+  "arch": "mlp",
+  "top_k": 20,
+  "test_metrics": {
+    "mae": 0.046142857142857145,
+    "mse": 0.12445,
+    "exact_match_pct": 22.8,
+    "derived_macro_f1": 0.8147047316826945,
+    "derived_micro_f1": 0.8264999594056994,
+    "derived_macro_precision": 0.7842460819800039,
+    "derived_macro_recall": 0.8551251972454672,
+    "derived_macro_accuracy": 0.9847357142857143
+  }
+}
